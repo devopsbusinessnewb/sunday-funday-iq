@@ -5,14 +5,14 @@
   "week": 12,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-11-29T22:09:22.039418Z",
+  "exportedAt": "2026-11-29T22:54:25.754521Z",
   "source": "Automated local CBS browser capture",
   "privacy": "Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.",
   "confidenceStatus": "unsubmitted",
   "cardIntentConfirmed": false,
   "cardIntentSource": null,
   "confidenceSource": "Complete CBS controls detected but no intentional save/submission confirmed",
-  "marketCapturedAt": "2026-11-29T22:09:22.039388Z",
+  "marketCapturedAt": "2026-11-29T22:54:25.754471Z",
   "marketSource": "CBS Sports odds \u2014 Week 12",
   "market": [
     {
@@ -81,9 +81,9 @@
     {
       "away": "LV",
       "home": "CLE",
-      "awayML": 212,
+      "awayML": 215,
       "homeML": -255,
-      "total": 38.0
+      "total": 37.5
     },
     {
       "away": "GB",
@@ -134,21 +134,21 @@
       "home": "LAC",
       "completed": false,
       "winner": null,
-      "statusText": "8:14 - 2nd"
+      "statusText": "12:28 - 3rd"
     },
     {
       "away": "WAS",
       "home": "ARI",
       "completed": false,
       "winner": null,
-      "statusText": "9:15 - 2nd"
+      "statusText": "Halftime"
     },
     {
       "away": "SEA",
       "home": "SF",
       "completed": false,
       "winner": null,
-      "statusText": "11:54 - 2nd"
+      "statusText": "Halftime"
     },
     {
       "away": "NO",
@@ -244,7 +244,7 @@
   ],
   "fieldModel": {
     "source": "Sanitized CBS revealed-pool observations",
-    "capturedAt": "2026-11-29T22:09:00.852081Z",
+    "capturedAt": "2026-11-29T22:54:03.606552Z",
     "observedEntries": 86,
     "locked": [
       {
@@ -259,19 +259,19 @@
           },
           {
             "pick": "NE",
+            "weight": 16
+          },
+          {
+            "pick": "NE",
             "weight": 6
           },
           {
             "pick": "NE",
+            "weight": 8
+          },
+          {
+            "pick": "NE",
             "weight": 4
-          },
-          {
-            "pick": "NE",
-            "weight": 11
-          },
-          {
-            "pick": "NE",
-            "weight": 16
           },
           {
             "pick": "NE",
@@ -279,27 +279,19 @@
           },
           {
             "pick": "NE",
-            "weight": 6
+            "weight": 11
           },
           {
             "pick": "NE",
-            "weight": 8
+            "weight": 5
+          },
+          {
+            "pick": "NE",
+            "weight": 5
           },
           {
             "pick": "NE",
             "weight": 7
-          },
-          {
-            "pick": "NE",
-            "weight": 6
-          },
-          {
-            "pick": "LAC",
-            "weight": 3
-          },
-          {
-            "pick": "NE",
-            "weight": 8
           },
           {
             "pick": "NE",
@@ -315,43 +307,7 @@
           },
           {
             "pick": "NE",
-            "weight": 5
-          },
-          {
-            "pick": "NE",
-            "weight": 4
-          },
-          {
-            "pick": "NE",
-            "weight": 5
-          },
-          {
-            "pick": "NE",
-            "weight": 7
-          },
-          {
-            "pick": "NE",
-            "weight": 1
-          },
-          {
-            "pick": "LAC",
-            "weight": 2
-          },
-          {
-            "pick": "NE",
-            "weight": 4
-          },
-          {
-            "pick": "NE",
-            "weight": 4
-          },
-          {
-            "pick": "NE",
-            "weight": 3
-          },
-          {
-            "pick": "NE",
-            "weight": 1
+            "weight": 6
           },
           {
             "pick": "NE",
@@ -359,7 +315,19 @@
           },
           {
             "pick": "NE",
-            "weight": 5
+            "weight": 8
+          },
+          {
+            "pick": "NE",
+            "weight": 6
+          },
+          {
+            "pick": "LAC",
+            "weight": 2
+          },
+          {
+            "pick": "LAC",
+            "weight": 3
           },
           {
             "pick": "NE",
@@ -367,67 +335,7 @@
           },
           {
             "pick": "NE",
-            "weight": 3
-          },
-          {
-            "pick": "NE",
             "weight": 5
-          },
-          {
-            "pick": "LAC",
-            "weight": 1
-          },
-          {
-            "pick": "LAC",
-            "weight": 1
-          },
-          {
-            "pick": "LAC",
-            "weight": 1
-          },
-          {
-            "pick": "NE",
-            "weight": 10
-          },
-          {
-            "pick": "LAC",
-            "weight": 5
-          },
-          {
-            "pick": "NE",
-            "weight": 2
-          },
-          {
-            "pick": "NE",
-            "weight": 1
-          },
-          {
-            "pick": "NE",
-            "weight": 9
-          },
-          {
-            "pick": "NE",
-            "weight": 8
-          },
-          {
-            "pick": "NE",
-            "weight": 14
-          },
-          {
-            "pick": "LAC",
-            "weight": 2
-          },
-          {
-            "pick": "NE",
-            "weight": 8
-          },
-          {
-            "pick": "LAC",
-            "weight": 1
-          },
-          {
-            "pick": "NE",
-            "weight": 2
           },
           {
             "pick": "NE",
@@ -435,15 +343,11 @@
           },
           {
             "pick": "NE",
-            "weight": 7
-          },
-          {
-            "pick": "NE",
-            "weight": 7
-          },
-          {
-            "pick": "NE",
             "weight": 4
+          },
+          {
+            "pick": "NE",
+            "weight": 3
           },
           {
             "pick": "NE",
@@ -451,7 +355,67 @@
           },
           {
             "pick": "NE",
+            "weight": 7
+          },
+          {
+            "pick": "NE",
             "weight": 4
+          },
+          {
+            "pick": "NE",
+            "weight": 1
+          },
+          {
+            "pick": "NE",
+            "weight": 4
+          },
+          {
+            "pick": "NE",
+            "weight": 1
+          },
+          {
+            "pick": "NE",
+            "weight": 5
+          },
+          {
+            "pick": "NE",
+            "weight": 8
+          },
+          {
+            "pick": "NE",
+            "weight": 8
+          },
+          {
+            "pick": "NE",
+            "weight": 4
+          },
+          {
+            "pick": "NE",
+            "weight": 7
+          },
+          {
+            "pick": "NE",
+            "weight": 7
+          },
+          {
+            "pick": "LAC",
+            "weight": 5
+          },
+          {
+            "pick": "NE",
+            "weight": 14
+          },
+          {
+            "pick": "NE",
+            "weight": 5
+          },
+          {
+            "pick": "NE",
+            "weight": 4
+          },
+          {
+            "pick": "LAC",
+            "weight": 2
           },
           {
             "pick": "LAC",
@@ -459,19 +423,19 @@
           },
           {
             "pick": "NE",
+            "weight": 4
+          },
+          {
+            "pick": "NE",
             "weight": 2
           },
           {
-            "pick": "LAC",
-            "weight": 3
+            "pick": "NE",
+            "weight": 1
           },
           {
             "pick": "LAC",
-            "weight": 2
-          },
-          {
-            "pick": "LAC",
-            "weight": 2
+            "weight": 1
           },
           {
             "pick": "NE",
@@ -479,7 +443,35 @@
           },
           {
             "pick": "LAC",
+            "weight": 1
+          },
+          {
+            "pick": "NE",
             "weight": 3
+          },
+          {
+            "pick": "NE",
+            "weight": 2
+          },
+          {
+            "pick": "NE",
+            "weight": 9
+          },
+          {
+            "pick": "LAC",
+            "weight": 1
+          },
+          {
+            "pick": "NE",
+            "weight": 10
+          },
+          {
+            "pick": "NE",
+            "weight": 2
+          },
+          {
+            "pick": "LAC",
+            "weight": 1
           },
           {
             "pick": "NE",
@@ -491,15 +483,15 @@
           },
           {
             "pick": "LAC",
+            "weight": 2
+          },
+          {
+            "pick": "LAC",
             "weight": 3
           },
           {
-            "pick": "NE",
-            "weight": 4
-          },
-          {
-            "pick": "NE",
-            "weight": 5
+            "pick": "LAC",
+            "weight": 2
           },
           {
             "pick": "NE",
@@ -511,6 +503,26 @@
           },
           {
             "pick": "NE",
+            "weight": 6
+          },
+          {
+            "pick": "LAC",
+            "weight": 6
+          },
+          {
+            "pick": "LAC",
+            "weight": 3
+          },
+          {
+            "pick": "LAC",
+            "weight": 3
+          },
+          {
+            "pick": "NE",
+            "weight": 5
+          },
+          {
+            "pick": "LAC",
             "weight": 2
           },
           {
@@ -519,19 +531,23 @@
           },
           {
             "pick": "NE",
-            "weight": 6
-          },
-          {
-            "pick": "NE",
             "weight": 3
           },
           {
-            "pick": "LAC",
-            "weight": 6
+            "pick": "NE",
+            "weight": 7
           },
           {
             "pick": "LAC",
+            "weight": 3
+          },
+          {
+            "pick": "NE",
             "weight": 2
+          },
+          {
+            "pick": "NE",
+            "weight": 7
           },
           {
             "pick": "NE",
@@ -539,14 +555,6 @@
           },
           {
             "pick": "LAC",
-            "weight": 3
-          },
-          {
-            "pick": "NE",
-            "weight": 7
-          },
-          {
-            "pick": "NE",
             "weight": 5
           },
           {
@@ -554,8 +562,12 @@
             "weight": 2
           },
           {
-            "pick": "NE",
-            "weight": 7
+            "pick": "LAC",
+            "weight": 6
+          },
+          {
+            "pick": "LAC",
+            "weight": 4
           },
           {
             "pick": "LAC",
@@ -566,28 +578,16 @@
             "weight": 6
           },
           {
-            "pick": "LAC",
+            "pick": "NE",
             "weight": 5
           },
           {
             "pick": "LAC",
             "weight": 4
-          },
-          {
-            "pick": "LAC",
-            "weight": 6
-          },
-          {
-            "pick": "NE",
-            "weight": 5
           },
           {
             "pick": "NE",
             "weight": 7
-          },
-          {
-            "pick": "LAC",
-            "weight": 4
           },
           {
             "pick": "LAC",
@@ -608,27 +608,11 @@
           },
           {
             "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 15
-          },
-          {
-            "pick": "WAS",
-            "weight": 8
-          },
-          {
-            "pick": "WAS",
             "weight": 2
           },
           {
             "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
+            "weight": 5
           },
           {
             "pick": "WAS",
@@ -636,27 +620,11 @@
           },
           {
             "pick": "WAS",
-            "weight": 9
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
+            "weight": 3
           },
           {
             "pick": "WAS",
             "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 10
-          },
-          {
-            "pick": "WAS",
-            "weight": 3
           },
           {
             "pick": "WAS",
@@ -665,46 +633,6 @@
           {
             "pick": "WAS",
             "weight": 4
-          },
-          {
-            "pick": "WAS",
-            "weight": 11
-          },
-          {
-            "pick": "WAS",
-            "weight": 15
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
-          },
-          {
-            "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 9
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
           },
           {
             "pick": "ARI",
@@ -712,7 +640,11 @@
           },
           {
             "pick": "WAS",
-            "weight": 6
+            "weight": 9
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
           },
           {
             "pick": "WAS",
@@ -720,167 +652,11 @@
           },
           {
             "pick": "WAS",
-            "weight": 4
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
-          },
-          {
-            "pick": "WAS",
-            "weight": 10
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 11
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 9
-          },
-          {
-            "pick": "WAS",
-            "weight": 13
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 11
-          },
-          {
-            "pick": "WAS",
-            "weight": 9
-          },
-          {
-            "pick": "ARI",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "ARI",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
             "weight": 8
           },
           {
             "pick": "WAS",
-            "weight": 9
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 8
-          },
-          {
-            "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
             "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 4
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 3
-          },
-          {
-            "pick": "WAS",
-            "weight": 4
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 12
-          },
-          {
-            "pick": "WAS",
-            "weight": 8
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 8
-          },
-          {
-            "pick": "WAS",
-            "weight": 5
-          },
-          {
-            "pick": "WAS",
-            "weight": 7
           },
           {
             "pick": "WAS",
@@ -892,15 +668,7 @@
           },
           {
             "pick": "WAS",
-            "weight": 6
-          },
-          {
-            "pick": "WAS",
-            "weight": 4
-          },
-          {
-            "pick": "WAS",
-            "weight": 11
+            "weight": 5
           },
           {
             "pick": "WAS",
@@ -912,7 +680,79 @@
           },
           {
             "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 4
+          },
+          {
+            "pick": "ARI",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 11
+          },
+          {
+            "pick": "WAS",
+            "weight": 9
+          },
+          {
+            "pick": "ARI",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 15
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
             "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 10
+          },
+          {
+            "pick": "WAS",
+            "weight": 9
           },
           {
             "pick": "WAS",
@@ -920,7 +760,167 @@
           },
           {
             "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 3
+          },
+          {
+            "pick": "WAS",
+            "weight": 9
+          },
+          {
+            "pick": "WAS",
+            "weight": 11
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
+          },
+          {
+            "pick": "WAS",
+            "weight": 15
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
+          },
+          {
+            "pick": "WAS",
             "weight": 8
+          },
+          {
+            "pick": "WAS",
+            "weight": 11
+          },
+          {
+            "pick": "WAS",
+            "weight": 4
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 8
+          },
+          {
+            "pick": "WAS",
+            "weight": 9
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 4
+          },
+          {
+            "pick": "WAS",
+            "weight": 7
+          },
+          {
+            "pick": "WAS",
+            "weight": 8
+          },
+          {
+            "pick": "WAS",
+            "weight": 8
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 10
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 6
+          },
+          {
+            "pick": "WAS",
+            "weight": 12
+          },
+          {
+            "pick": "WAS",
+            "weight": 4
+          },
+          {
+            "pick": "WAS",
+            "weight": 11
+          },
+          {
+            "pick": "WAS",
+            "weight": 5
+          },
+          {
+            "pick": "WAS",
+            "weight": 8
+          },
+          {
+            "pick": "WAS",
+            "weight": 13
           },
           {
             "pick": "WAS",
@@ -932,11 +932,11 @@
           },
           {
             "pick": "WAS",
-            "weight": 6
+            "weight": 3
           },
           {
             "pick": "WAS",
-            "weight": 3
+            "weight": 6
           },
           {
             "pick": "WAS",
@@ -957,50 +957,14 @@
           },
           {
             "pick": "SF",
-            "weight": 4
-          },
-          {
-            "pick": "SEA",
-            "weight": 5
-          },
-          {
-            "pick": "SF",
-            "weight": 10
-          },
-          {
-            "pick": "SF",
             "weight": 6
           },
           {
             "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SEA",
             "weight": 4
           },
           {
             "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SEA",
-            "weight": 3
-          },
-          {
-            "pick": "SEA",
-            "weight": 2
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SEA",
-            "weight": 3
-          },
-          {
-            "pick": "SEA",
             "weight": 7
           },
           {
@@ -1013,11 +977,99 @@
           },
           {
             "pick": "SF",
+            "weight": 10
+          },
+          {
+            "pick": "SF",
             "weight": 3
           },
           {
             "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SEA",
+            "weight": 3
+          },
+          {
+            "pick": "SEA",
+            "weight": 3
+          },
+          {
+            "pick": "SEA",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SEA",
+            "weight": 4
+          },
+          {
+            "pick": "SEA",
             "weight": 2
+          },
+          {
+            "pick": "SEA",
+            "weight": 7
+          },
+          {
+            "pick": "SF",
+            "weight": 3
+          },
+          {
+            "pick": "SF",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SF",
+            "weight": 3
+          },
+          {
+            "pick": "SEA",
+            "weight": 3
+          },
+          {
+            "pick": "SEA",
+            "weight": 6
+          },
+          {
+            "pick": "SF",
+            "weight": 2
+          },
+          {
+            "pick": "SF",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 14
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SF",
+            "weight": 10
+          },
+          {
+            "pick": "SF",
+            "weight": 7
+          },
+          {
+            "pick": "SF",
+            "weight": 9
+          },
+          {
+            "pick": "SF",
+            "weight": 3
           },
           {
             "pick": "SEA",
@@ -1029,7 +1081,39 @@
           },
           {
             "pick": "SF",
-            "weight": 7
+            "weight": 13
+          },
+          {
+            "pick": "SF",
+            "weight": 13
+          },
+          {
+            "pick": "SF",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 2
+          },
+          {
+            "pick": "SEA",
+            "weight": 3
+          },
+          {
+            "pick": "SF",
+            "weight": 3
+          },
+          {
+            "pick": "SF",
+            "weight": 9
+          },
+          {
+            "pick": "SF",
+            "weight": 4
           },
           {
             "pick": "SF",
@@ -1041,135 +1125,15 @@
           },
           {
             "pick": "SF",
-            "weight": 9
+            "weight": 7
           },
           {
             "pick": "SF",
-            "weight": 5
-          },
-          {
-            "pick": "SF",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SF",
-            "weight": 3
-          },
-          {
-            "pick": "SEA",
-            "weight": 8
-          },
-          {
-            "pick": "SEA",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 8
+            "weight": 2
           },
           {
             "pick": "SF",
             "weight": 4
-          },
-          {
-            "pick": "SF",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SF",
-            "weight": 2
-          },
-          {
-            "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SF",
-            "weight": 2
-          },
-          {
-            "pick": "SEA",
-            "weight": 2
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SEA",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SF",
-            "weight": 13
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SEA",
-            "weight": 6
-          },
-          {
-            "pick": "SF",
-            "weight": 5
-          },
-          {
-            "pick": "SF",
-            "weight": 5
-          },
-          {
-            "pick": "SF",
-            "weight": 9
-          },
-          {
-            "pick": "SF",
-            "weight": 14
-          },
-          {
-            "pick": "SF",
-            "weight": 13
-          },
-          {
-            "pick": "SF",
-            "weight": 5
-          },
-          {
-            "pick": "SF",
-            "weight": 6
-          },
-          {
-            "pick": "SF",
-            "weight": 11
-          },
-          {
-            "pick": "SF",
-            "weight": 4
-          },
-          {
-            "pick": "SF",
-            "weight": 5
           },
           {
             "pick": "SF",
@@ -1177,9 +1141,37 @@
           },
           {
             "pick": "SF",
+            "weight": 8
+          },
+          {
+            "pick": "SEA",
+            "weight": 8
+          },
+          {
+            "pick": "SF",
             "weight": 7
           },
           {
+            "pick": "SEA",
+            "weight": 2
+          },
+          {
+            "pick": "SF",
+            "weight": 3
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
+            "pick": "SF",
+            "weight": 6
+          },
+          {
             "pick": "SF",
             "weight": 3
           },
@@ -1189,15 +1181,15 @@
           },
           {
             "pick": "SF",
-            "weight": 9
+            "weight": 5
           },
           {
             "pick": "SF",
-            "weight": 10
+            "weight": 11
           },
           {
             "pick": "SF",
-            "weight": 3
+            "weight": 7
           },
           {
             "pick": "SF",
@@ -1209,39 +1201,19 @@
           },
           {
             "pick": "SF",
+            "weight": 4
+          },
+          {
+            "pick": "SF",
+            "weight": 4
+          },
+          {
+            "pick": "SF",
+            "weight": 7
+          },
+          {
+            "pick": "SF",
             "weight": 9
-          },
-          {
-            "pick": "SEA",
-            "weight": 3
-          },
-          {
-            "pick": "SF",
-            "weight": 4
-          },
-          {
-            "pick": "SF",
-            "weight": 2
-          },
-          {
-            "pick": "SF",
-            "weight": 4
-          },
-          {
-            "pick": "SF",
-            "weight": 10
-          },
-          {
-            "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SF",
-            "weight": 7
-          },
-          {
-            "pick": "SF",
-            "weight": 5
           },
           {
             "pick": "SF",
@@ -1249,11 +1221,11 @@
           },
           {
             "pick": "SF",
-            "weight": 15
+            "weight": 10
           },
           {
-            "pick": "SF",
-            "weight": 5
+            "pick": "SEA",
+            "weight": 3
           },
           {
             "pick": "SF",
@@ -1261,7 +1233,23 @@
           },
           {
             "pick": "SF",
-            "weight": 15
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 7
+          },
+          {
+            "pick": "SF",
+            "weight": 9
+          },
+          {
+            "pick": "SF",
+            "weight": 5
+          },
+          {
+            "pick": "SF",
+            "weight": 7
           },
           {
             "pick": "SF",
@@ -1269,7 +1257,19 @@
           },
           {
             "pick": "SF",
+            "weight": 15
+          },
+          {
+            "pick": "SF",
+            "weight": 15
+          },
+          {
+            "pick": "SF",
             "weight": 7
+          },
+          {
+            "pick": "SF",
+            "weight": 2
           },
           {
             "pick": "SF",
@@ -1280,12 +1280,12 @@
             "weight": 3
           },
           {
-            "pick": "SF",
-            "weight": 5
-          },
-          {
             "pick": "SEA",
             "weight": 2
+          },
+          {
+            "pick": "SF",
+            "weight": 5
           },
           {
             "pick": "SF",
@@ -1306,47 +1306,11 @@
           },
           {
             "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
             "weight": 12
-          },
-          {
-            "pick": "CIN",
-            "weight": 16
-          },
-          {
-            "pick": "CIN",
-            "weight": 16
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
           },
           {
             "pick": "CIN",
@@ -1362,6 +1326,22 @@
           },
           {
             "pick": "CIN",
+            "weight": 16
+          },
+          {
+            "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
             "weight": 11
           },
           {
@@ -1374,39 +1354,27 @@
           },
           {
             "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
             "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
           },
           {
             "pick": "CIN",
@@ -1414,7 +1382,55 @@
           },
           {
             "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
             "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 16
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 16
+          },
+          {
+            "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
           },
           {
             "pick": "CIN",
@@ -1422,11 +1438,11 @@
           },
           {
             "pick": "CIN",
-            "weight": 15
+            "weight": 13
           },
           {
             "pick": "CIN",
-            "weight": 15
+            "weight": 13
           },
           {
             "pick": "CIN",
@@ -1438,55 +1454,7 @@
           },
           {
             "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 16
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
-          },
-          {
-            "pick": "CIN",
-            "weight": 13
-          },
-          {
-            "pick": "CIN",
-            "weight": 13
+            "weight": 11
           },
           {
             "pick": "CIN",
@@ -1494,11 +1462,35 @@
           },
           {
             "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
             "weight": 16
           },
           {
             "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
             "weight": 11
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
           },
           {
             "pick": "CIN",
@@ -1518,11 +1510,7 @@
           },
           {
             "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
+            "weight": 16
           },
           {
             "pick": "CIN",
@@ -1530,11 +1518,27 @@
           },
           {
             "pick": "CIN",
-            "weight": 11
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
           },
           {
             "pick": "CIN",
             "weight": 13
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
           },
           {
             "pick": "CIN",
@@ -1546,6 +1550,14 @@
           },
           {
             "pick": "CIN",
+            "weight": 12
+          },
+          {
+            "pick": "CIN",
+            "weight": 12
+          },
+          {
+            "pick": "CIN",
             "weight": 15
           },
           {
@@ -1554,7 +1566,27 @@
           },
           {
             "pick": "CIN",
+            "weight": 14
+          },
+          {
+            "pick": "CIN",
+            "weight": 15
+          },
+          {
+            "pick": "CIN",
             "weight": 16
+          },
+          {
+            "pick": "CIN",
+            "weight": 11
+          },
+          {
+            "pick": "CIN",
+            "weight": 12
+          },
+          {
+            "pick": "CIN",
+            "weight": 13
           },
           {
             "pick": "CIN",
@@ -1562,39 +1594,15 @@
           },
           {
             "pick": "CIN",
-            "weight": 16
+            "weight": 13
           },
           {
             "pick": "CIN",
-            "weight": 12
+            "weight": 13
           },
           {
             "pick": "CIN",
             "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 12
-          },
-          {
-            "pick": "CIN",
-            "weight": 15
-          },
-          {
-            "pick": "CIN",
-            "weight": 13
-          },
-          {
-            "pick": "CIN",
-            "weight": 13
-          },
-          {
-            "pick": "CIN",
-            "weight": 12
-          },
-          {
-            "pick": "CIN",
-            "weight": 14
           },
           {
             "pick": "CIN",
@@ -1606,35 +1614,27 @@
           },
           {
             "pick": "CIN",
+            "weight": 12
+          },
+          {
+            "pick": "CIN",
             "weight": 15
           },
           {
             "pick": "CIN",
-            "weight": 13
-          },
-          {
-            "pick": "CIN",
-            "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 12
-          },
-          {
-            "pick": "CIN",
             "weight": 12
           },
           {
             "pick": "CIN",
             "weight": 11
-          },
-          {
-            "pick": "CIN",
-            "weight": 10
           },
           {
             "pick": "CIN",
             "weight": 8
+          },
+          {
+            "pick": "CIN",
+            "weight": 10
           },
           {
             "pick": "CIN",
@@ -1655,18 +1655,6 @@
           },
           {
             "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 14
-          },
-          {
-            "pick": "NYG",
             "weight": 11
           },
           {
@@ -1675,7 +1663,7 @@
           },
           {
             "pick": "NYG",
-            "weight": 13
+            "weight": 14
           },
           {
             "pick": "NYG",
@@ -1683,7 +1671,11 @@
           },
           {
             "pick": "NYG",
-            "weight": 13
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 14
           },
           {
             "pick": "NYG",
@@ -1691,11 +1683,7 @@
           },
           {
             "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 15
+            "weight": 11
           },
           {
             "pick": "NYG",
@@ -1703,7 +1691,11 @@
           },
           {
             "pick": "NYG",
-            "weight": 14
+            "weight": 15
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
           },
           {
             "pick": "NYG",
@@ -1711,7 +1703,7 @@
           },
           {
             "pick": "NYG",
-            "weight": 9
+            "weight": 13
           },
           {
             "pick": "NYG",
@@ -1723,31 +1715,11 @@
           },
           {
             "pick": "NYG",
-            "weight": 15
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
+            "weight": 12
           },
           {
             "pick": "NYG",
             "weight": 8
-          },
-          {
-            "pick": "NYG",
-            "weight": 13
-          },
-          {
-            "pick": "NYG",
-            "weight": 13
-          },
-          {
-            "pick": "NYG",
-            "weight": 14
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
           },
           {
             "pick": "NYG",
@@ -1759,7 +1731,19 @@
           },
           {
             "pick": "NYG",
-            "weight": 11
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 8
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 14
           },
           {
             "pick": "IND",
@@ -1767,27 +1751,7 @@
           },
           {
             "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 7
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
+            "weight": 15
           },
           {
             "pick": "NYG",
@@ -1795,7 +1759,95 @@
           },
           {
             "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
+            "weight": 13
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 13
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
             "weight": 8
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 13
+          },
+          {
+            "pick": "NYG",
+            "weight": 14
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 6
+          },
+          {
+            "pick": "NYG",
+            "weight": 15
+          },
+          {
+            "pick": "NYG",
+            "weight": 8
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
+          },
+          {
+            "pick": "NYG",
+            "weight": 8
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "IND",
+            "weight": 5
+          },
+          {
+            "pick": "NYG",
+            "weight": 13
           },
           {
             "pick": "NYG",
@@ -1803,147 +1855,7 @@
           },
           {
             "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 15
-          },
-          {
-            "pick": "NYG",
-            "weight": 8
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 13
-          },
-          {
-            "pick": "IND",
-            "weight": 5
-          },
-          {
-            "pick": "NYG",
-            "weight": 8
-          },
-          {
-            "pick": "NYG",
             "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 14
-          },
-          {
-            "pick": "NYG",
-            "weight": 11
-          },
-          {
-            "pick": "NYG",
-            "weight": 8
-          },
-          {
-            "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 6
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 15
-          },
-          {
-            "pick": "NYG",
-            "weight": 13
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 14
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 6
-          },
-          {
-            "pick": "NYG",
-            "weight": 8
-          },
-          {
-            "pick": "NYG",
-            "weight": 9
-          },
-          {
-            "pick": "NYG",
-            "weight": 10
-          },
-          {
-            "pick": "NYG",
-            "weight": 12
           },
           {
             "pick": "NYG",
@@ -1951,11 +1863,87 @@
           },
           {
             "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
             "weight": 11
           },
           {
             "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 15
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
             "weight": 6
+          },
+          {
+            "pick": "NYG",
+            "weight": 12
+          },
+          {
+            "pick": "NYG",
+            "weight": 14
+          },
+          {
+            "pick": "NYG",
+            "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 9
+          },
+          {
+            "pick": "NYG",
+            "weight": 13
+          },
+          {
+            "pick": "NYG",
+            "weight": 11
           },
           {
             "pick": "NYG",
@@ -1967,7 +1955,19 @@
           },
           {
             "pick": "NYG",
+            "weight": 7
+          },
+          {
+            "pick": "NYG",
+            "weight": 8
+          },
+          {
+            "pick": "NYG",
             "weight": 10
+          },
+          {
+            "pick": "NYG",
+            "weight": 6
           },
           {
             "pick": "NYG",
@@ -1978,12 +1978,12 @@
             "weight": 9
           },
           {
-            "pick": "IND",
-            "weight": 15
-          },
-          {
             "pick": "NYG",
             "weight": 6
+          },
+          {
+            "pick": "IND",
+            "weight": 15
           },
           {
             "pick": "NYG",
@@ -2004,23 +2004,7 @@
           },
           {
             "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 3
-          },
-          {
-            "pick": "NYJ",
-            "weight": 6
-          },
-          {
-            "pick": "NYJ",
             "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
           },
           {
             "pick": "NYJ",
@@ -2032,15 +2016,27 @@
           },
           {
             "pick": "NYJ",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
+            "weight": 6
+          },
+          {
+            "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "NYJ",
             "weight": 4
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
           },
           {
             "pick": "NYJ",
@@ -2048,131 +2044,43 @@
           },
           {
             "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 11
-          },
-          {
-            "pick": "NYJ",
-            "weight": 11
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 4
-          },
-          {
-            "pick": "MIA",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 6
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "MIA",
-            "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
-          },
-          {
-            "pick": "NYJ",
-            "weight": 6
-          },
-          {
-            "pick": "NYJ",
-            "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 10
-          },
-          {
-            "pick": "NYJ",
-            "weight": 10
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
             "weight": 3
           },
           {
             "pick": "NYJ",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
             "weight": 7
           },
           {
             "pick": "NYJ",
-            "weight": 11
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "MIA",
+            "weight": 8
           },
           {
             "pick": "NYJ",
@@ -2180,15 +2088,15 @@
           },
           {
             "pick": "NYJ",
-            "weight": 10
+            "weight": 7
           },
           {
             "pick": "NYJ",
-            "weight": 10
+            "weight": 8
           },
           {
             "pick": "NYJ",
-            "weight": 6
+            "weight": 11
           },
           {
             "pick": "NYJ",
@@ -2204,11 +2112,23 @@
           },
           {
             "pick": "NYJ",
-            "weight": 3
+            "weight": 7
           },
           {
             "pick": "NYJ",
-            "weight": 7
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
+            "weight": 11
+          },
+          {
+            "pick": "NYJ",
+            "weight": 10
+          },
+          {
+            "pick": "NYJ",
+            "weight": 3
           },
           {
             "pick": "NYJ",
@@ -2220,11 +2140,83 @@
           },
           {
             "pick": "NYJ",
+            "weight": 10
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "NYJ",
+            "weight": 10
+          },
+          {
+            "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 6
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "MIA",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 11
+          },
+          {
+            "pick": "NYJ",
+            "weight": 6
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "NYJ",
             "weight": 7
           },
           {
             "pick": "NYJ",
             "weight": 6
+          },
+          {
+            "pick": "NYJ",
+            "weight": 4
+          },
+          {
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "MIA",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 3
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
           },
           {
             "pick": "NYJ",
@@ -2236,11 +2228,11 @@
           },
           {
             "pick": "NYJ",
-            "weight": 16
+            "weight": 10
           },
           {
-            "pick": "MIA",
-            "weight": 5
+            "pick": "NYJ",
+            "weight": 7
           },
           {
             "pick": "NYJ",
@@ -2256,55 +2248,31 @@
           },
           {
             "pick": "NYJ",
-            "weight": 1
+            "weight": 9
           },
           {
-            "pick": "MIA",
+            "pick": "NYJ",
+            "weight": 9
+          },
+          {
+            "pick": "NYJ",
             "weight": 6
           },
           {
             "pick": "NYJ",
-            "weight": 9
+            "weight": 16
           },
           {
-            "pick": "NYJ",
-            "weight": 7
-          },
-          {
-            "pick": "NYJ",
-            "weight": 9
+            "pick": "MIA",
+            "weight": 1
           },
           {
             "pick": "MIA",
             "weight": 4
           },
           {
-            "pick": "NYJ",
-            "weight": 5
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
-            "pick": "NYJ",
-            "weight": 8
-          },
-          {
             "pick": "MIA",
-            "weight": 1
-          },
-          {
-            "pick": "NYJ",
-            "weight": 10
-          },
-          {
-            "pick": "NYJ",
-            "weight": 10
-          },
-          {
-            "pick": "NYJ",
-            "weight": 5
+            "weight": 6
           },
           {
             "pick": "NYJ",
@@ -2316,7 +2284,39 @@
           },
           {
             "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 1
+          },
+          {
+            "pick": "NYJ",
+            "weight": 10
+          },
+          {
+            "pick": "NYJ",
+            "weight": 5
+          },
+          {
+            "pick": "NYJ",
+            "weight": 8
+          },
+          {
+            "pick": "NYJ",
+            "weight": 10
+          },
+          {
+            "pick": "NYJ",
+            "weight": 7
+          },
+          {
+            "pick": "NYJ",
             "weight": 3
+          },
+          {
+            "pick": "NYJ",
+            "weight": 5
           },
           {
             "pick": "NYJ",
@@ -2327,12 +2327,12 @@
             "weight": 8
           },
           {
-            "pick": "MIA",
-            "weight": 16
-          },
-          {
             "pick": "NYJ",
             "weight": 5
+          },
+          {
+            "pick": "MIA",
+            "weight": 16
           },
           {
             "pick": "MIA",
@@ -2353,99 +2353,7 @@
           },
           {
             "pick": "MIN",
-            "weight": 8
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
-          },
-          {
-            "pick": "MIN",
             "weight": 7
-          },
-          {
-            "pick": "MIN",
-            "weight": 16
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 12
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 10
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 15
-          },
-          {
-            "pick": "MIN",
-            "weight": 12
-          },
-          {
-            "pick": "MIN",
-            "weight": 7
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
-          },
-          {
-            "pick": "MIN",
-            "weight": 9
-          },
-          {
-            "pick": "MIN",
-            "weight": 16
-          },
-          {
-            "pick": "MIN",
-            "weight": 12
-          },
-          {
-            "pick": "MIN",
-            "weight": 10
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 12
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
           },
           {
             "pick": "MIN",
@@ -2453,7 +2361,11 @@
           },
           {
             "pick": "MIN",
-            "weight": 13
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 15
           },
           {
             "pick": "MIN",
@@ -2461,7 +2373,59 @@
           },
           {
             "pick": "MIN",
-            "weight": 2
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 7
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 12
+          },
+          {
+            "pick": "MIN",
+            "weight": 10
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 12
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 8
+          },
+          {
+            "pick": "MIN",
+            "weight": 10
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 16
           },
           {
             "pick": "MIN",
@@ -2477,43 +2441,7 @@
           },
           {
             "pick": "MIN",
-            "weight": 10
-          },
-          {
-            "pick": "MIN",
-            "weight": 15
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 10
-          },
-          {
-            "pick": "MIN",
-            "weight": 9
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 9
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 11
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
+            "weight": 12
           },
           {
             "pick": "MIN",
@@ -2521,7 +2449,11 @@
           },
           {
             "pick": "MIN",
-            "weight": 10
+            "weight": 16
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
           },
           {
             "pick": "MIN",
@@ -2529,6 +2461,14 @@
           },
           {
             "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
             "weight": 9
           },
           {
@@ -2538,10 +2478,6 @@
           {
             "pick": "MIN",
             "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
           },
           {
             "pick": "MIN",
@@ -2549,11 +2485,23 @@
           },
           {
             "pick": "MIN",
-            "weight": 15
+            "weight": 9
           },
           {
             "pick": "MIN",
-            "weight": 13
+            "weight": 9
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 7
           },
           {
             "pick": "MIN",
@@ -2565,26 +2513,6 @@
           },
           {
             "pick": "MIN",
-            "weight": 7
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
-          },
-          {
-            "pick": "MIN",
-            "weight": 7
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
             "weight": 15
           },
           {
@@ -2593,39 +2521,15 @@
           },
           {
             "pick": "MIN",
-            "weight": 7
+            "weight": 10
           },
           {
             "pick": "MIN",
-            "weight": 16
-          },
-          {
-            "pick": "MIN",
-            "weight": 14
-          },
-          {
-            "pick": "MIN",
-            "weight": 16
+            "weight": 9
           },
           {
             "pick": "MIN",
             "weight": 13
-          },
-          {
-            "pick": "MIN",
-            "weight": 8
-          },
-          {
-            "pick": "MIN",
-            "weight": 13
-          },
-          {
-            "pick": "MIN",
-            "weight": 8
-          },
-          {
-            "pick": "MIN",
-            "weight": 12
           },
           {
             "pick": "MIN",
@@ -2637,7 +2541,11 @@
           },
           {
             "pick": "MIN",
-            "weight": 11
+            "weight": 2
+          },
+          {
+            "pick": "MIN",
+            "weight": 10
           },
           {
             "pick": "MIN",
@@ -2645,11 +2553,103 @@
           },
           {
             "pick": "MIN",
-            "weight": 9
+            "weight": 10
+          },
+          {
+            "pick": "MIN",
+            "weight": 15
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 7
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 7
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 16
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 8
+          },
+          {
+            "pick": "MIN",
+            "weight": 8
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 15
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 12
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 13
+          },
+          {
+            "pick": "MIN",
+            "weight": 11
+          },
+          {
+            "pick": "MIN",
+            "weight": 12
+          },
+          {
+            "pick": "MIN",
+            "weight": 16
           },
           {
             "pick": "MIN",
             "weight": 9
+          },
+          {
+            "pick": "MIN",
+            "weight": 14
+          },
+          {
+            "pick": "MIN",
+            "weight": 7
           },
           {
             "pick": "MIN",
@@ -2661,7 +2661,7 @@
           },
           {
             "pick": "MIN",
-            "weight": 7
+            "weight": 9
           },
           {
             "pick": "MIN",
@@ -2677,11 +2677,11 @@
           },
           {
             "pick": "MIN",
-            "weight": 8
+            "weight": 16
           },
           {
             "pick": "MIN",
-            "weight": 16
+            "weight": 8
           },
           {
             "pick": "MIN",
@@ -2702,27 +2702,11 @@
           },
           {
             "pick": "JAX",
-            "weight": 7
-          },
-          {
-            "pick": "JAX",
-            "weight": 2
-          },
-          {
-            "pick": "JAX",
-            "weight": 12
-          },
-          {
-            "pick": "JAX",
             "weight": 14
           },
           {
             "pick": "JAX",
-            "weight": 15
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
+            "weight": 7
           },
           {
             "pick": "JAX",
@@ -2734,7 +2718,15 @@
           },
           {
             "pick": "JAX",
-            "weight": 16
+            "weight": 15
+          },
+          {
+            "pick": "JAX",
+            "weight": 12
+          },
+          {
+            "pick": "JAX",
+            "weight": 6
           },
           {
             "pick": "JAX",
@@ -2750,7 +2742,7 @@
           },
           {
             "pick": "JAX",
-            "weight": 16
+            "weight": 2
           },
           {
             "pick": "JAX",
@@ -2758,7 +2750,39 @@
           },
           {
             "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 7
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 14
+          },
+          {
+            "pick": "JAX",
             "weight": 6
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
           },
           {
             "pick": "JAX",
@@ -2767,6 +2791,10 @@
           {
             "pick": "JAX",
             "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 15
           },
           {
             "pick": "JAX",
@@ -2794,11 +2822,7 @@
           },
           {
             "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 7
+            "weight": 15
           },
           {
             "pick": "JAX",
@@ -2810,7 +2834,19 @@
           },
           {
             "pick": "JAX",
+            "weight": 8
+          },
+          {
+            "pick": "JAX",
+            "weight": 8
+          },
+          {
+            "pick": "JAX",
             "weight": 16
+          },
+          {
+            "pick": "TEN",
+            "weight": 1
           },
           {
             "pick": "JAX",
@@ -2830,15 +2866,11 @@
           },
           {
             "pick": "JAX",
-            "weight": 14
+            "weight": 15
           },
           {
             "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
+            "weight": 6
           },
           {
             "pick": "JAX",
@@ -2850,11 +2882,11 @@
           },
           {
             "pick": "JAX",
-            "weight": 15
+            "weight": 16
           },
           {
-            "pick": "TEN",
-            "weight": 1
+            "pick": "JAX",
+            "weight": 16
           },
           {
             "pick": "JAX",
@@ -2866,31 +2898,11 @@
           },
           {
             "pick": "JAX",
-            "weight": 15
-          },
-          {
-            "pick": "JAX",
-            "weight": 6
-          },
-          {
-            "pick": "JAX",
             "weight": 16
           },
           {
             "pick": "JAX",
-            "weight": 8
-          },
-          {
-            "pick": "JAX",
-            "weight": 8
-          },
-          {
-            "pick": "JAX",
             "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 15
           },
           {
             "pick": "JAX",
@@ -2902,47 +2914,27 @@
           },
           {
             "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 16
-          },
-          {
-            "pick": "JAX",
-            "weight": 6
-          },
-          {
-            "pick": "JAX",
-            "weight": 15
-          },
-          {
-            "pick": "JAX",
-            "weight": 14
-          },
-          {
-            "pick": "JAX",
             "weight": 15
           },
           {
             "pick": "TEN",
             "weight": 6
+          },
+          {
+            "pick": "JAX",
+            "weight": 15
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
           },
           {
             "pick": "JAX",
@@ -2954,7 +2946,27 @@
           },
           {
             "pick": "JAX",
-            "weight": 15
+            "weight": 7
+          },
+          {
+            "pick": "JAX",
+            "weight": 7
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
+          },
+          {
+            "pick": "JAX",
+            "weight": 14
+          },
+          {
+            "pick": "JAX",
+            "weight": 6
+          },
+          {
+            "pick": "JAX",
+            "weight": 16
           },
           {
             "pick": "JAX",
@@ -2962,19 +2974,15 @@
           },
           {
             "pick": "JAX",
-            "weight": 7
-          },
-          {
-            "pick": "JAX",
             "weight": 12
           },
           {
             "pick": "JAX",
-            "weight": 7
+            "weight": 15
           },
           {
             "pick": "JAX",
-            "weight": 16
+            "weight": 15
           },
           {
             "pick": "JAX",
@@ -2982,7 +2990,7 @@
           },
           {
             "pick": "JAX",
-            "weight": 15
+            "weight": 8
           },
           {
             "pick": "JAX",
@@ -2998,19 +3006,11 @@
           },
           {
             "pick": "JAX",
-            "weight": 8
-          },
-          {
-            "pick": "JAX",
-            "weight": 14
-          },
-          {
-            "pick": "JAX",
             "weight": 16
           },
           {
             "pick": "JAX",
-            "weight": 6
+            "weight": 14
           },
           {
             "pick": "JAX",
@@ -3023,14 +3023,14 @@
           {
             "pick": "JAX",
             "weight": 6
+          },
+          {
+            "pick": "JAX",
+            "weight": 15
           },
           {
             "pick": "JAX",
             "weight": 3
-          },
-          {
-            "pick": "JAX",
-            "weight": 15
           },
           {
             "pick": "JAX",
@@ -3051,7 +3051,19 @@
           },
           {
             "pick": "HOU",
+            "weight": 4
+          },
+          {
+            "pick": "HOU",
             "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 6
+          },
+          {
+            "pick": "HOU",
+            "weight": 6
           },
           {
             "pick": "HOU",
@@ -3063,7 +3075,19 @@
           },
           {
             "pick": "HOU",
-            "weight": 4
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 14
+          },
+          {
+            "pick": "HOU",
+            "weight": 14
+          },
+          {
+            "pick": "HOU",
+            "weight": 13
           },
           {
             "pick": "HOU",
@@ -3071,27 +3095,15 @@
           },
           {
             "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 6
-          },
-          {
-            "pick": "HOU",
-            "weight": 14
-          },
-          {
-            "pick": "HOU",
-            "weight": 14
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
             "weight": 13
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 14
           },
           {
             "pick": "BAL",
@@ -3099,30 +3111,6 @@
           },
           {
             "pick": "HOU",
-            "weight": 6
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 8
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 8
-          },
-          {
-            "pick": "HOU",
             "weight": 10
           },
           {
@@ -3131,27 +3119,7 @@
           },
           {
             "pick": "HOU",
-            "weight": 9
-          },
-          {
-            "pick": "HOU",
             "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 11
-          },
-          {
-            "pick": "HOU",
-            "weight": 11
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 14
           },
           {
             "pick": "HOU",
@@ -3159,11 +3127,15 @@
           },
           {
             "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
             "weight": 13
           },
           {
             "pick": "HOU",
-            "weight": 10
+            "weight": 8
           },
           {
             "pick": "HOU",
@@ -3171,11 +3143,7 @@
           },
           {
             "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 14
+            "weight": 12
           },
           {
             "pick": "HOU",
@@ -3187,59 +3155,7 @@
           },
           {
             "pick": "HOU",
-            "weight": 11
-          },
-          {
-            "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
             "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 4
-          },
-          {
-            "pick": "HOU",
-            "weight": 8
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
-            "weight": 13
-          },
-          {
-            "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 12
           },
           {
             "pick": "HOU",
@@ -3251,23 +3167,11 @@
           },
           {
             "pick": "HOU",
-            "weight": 11
-          },
-          {
-            "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
             "weight": 10
           },
           {
             "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
+            "weight": 13
           },
           {
             "pick": "HOU",
@@ -3279,11 +3183,35 @@
           },
           {
             "pick": "HOU",
-            "weight": 11
+            "weight": 12
           },
           {
-            "pick": "BAL",
-            "weight": 4
+            "pick": "HOU",
+            "weight": 12
+          },
+          {
+            "pick": "HOU",
+            "weight": 9
+          },
+          {
+            "pick": "HOU",
+            "weight": 13
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 11
           },
           {
             "pick": "HOU",
@@ -3291,7 +3219,71 @@
           },
           {
             "pick": "HOU",
+            "weight": 13
+          },
+          {
+            "pick": "HOU",
+            "weight": 12
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
+          },
+          {
+            "pick": "HOU",
             "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 13
+          },
+          {
+            "pick": "HOU",
+            "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 13
+          },
+          {
+            "pick": "HOU",
+            "weight": 14
+          },
+          {
+            "pick": "HOU",
+            "weight": 8
+          },
+          {
+            "pick": "HOU",
+            "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 8
+          },
+          {
+            "pick": "HOU",
+            "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 12
+          },
+          {
+            "pick": "HOU",
+            "weight": 12
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
           },
           {
             "pick": "HOU",
@@ -3303,14 +3295,10 @@
           },
           {
             "pick": "HOU",
-            "weight": 8
+            "weight": 11
           },
           {
-            "pick": "HOU",
-            "weight": 14
-          },
-          {
-            "pick": "HOU",
+            "pick": "BAL",
             "weight": 11
           },
           {
@@ -3319,11 +3307,23 @@
           },
           {
             "pick": "BAL",
-            "weight": 11
+            "weight": 4
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
           },
           {
             "pick": "HOU",
             "weight": 8
+          },
+          {
+            "pick": "HOU",
+            "weight": 14
+          },
+          {
+            "pick": "HOU",
+            "weight": 4
           },
           {
             "pick": "HOU",
@@ -3332,6 +3332,14 @@
           {
             "pick": "HOU",
             "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 8
+          },
+          {
+            "pick": "HOU",
+            "weight": 12
           },
           {
             "pick": "HOU",
@@ -3347,23 +3355,7 @@
           },
           {
             "pick": "HOU",
-            "weight": 12
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
             "weight": 9
-          },
-          {
-            "pick": "HOU",
-            "weight": 10
-          },
-          {
-            "pick": "HOU",
-            "weight": 11
           },
           {
             "pick": "HOU",
@@ -3375,11 +3367,19 @@
           },
           {
             "pick": "HOU",
-            "weight": 9
+            "weight": 11
+          },
+          {
+            "pick": "HOU",
+            "weight": 10
           },
           {
             "pick": "BAL",
             "weight": 7
+          },
+          {
+            "pick": "HOU",
+            "weight": 9
           },
           {
             "pick": "HOU",
@@ -3396,39 +3396,11 @@
         "observations": [
           {
             "pick": "LAR",
-            "weight": 13
-          },
-          {
-            "pick": "LAR",
             "weight": 12
           },
           {
             "pick": "LAR",
-            "weight": 1
-          },
-          {
-            "pick": "LAR",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
             "weight": 4
-          },
-          {
-            "pick": "GB",
-            "weight": 5
-          },
-          {
-            "pick": "GB",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
-            "weight": 1
-          },
-          {
-            "pick": "LAR",
-            "weight": 1
           },
           {
             "pick": "LAR",
@@ -3436,171 +3408,23 @@
           },
           {
             "pick": "LAR",
-            "weight": 9
-          },
-          {
-            "pick": "LAR",
-            "weight": 16
-          },
-          {
-            "pick": "LAR",
-            "weight": 15
-          },
-          {
-            "pick": "GB",
-            "weight": 2
-          },
-          {
-            "pick": "LAR",
             "weight": 1
           },
           {
             "pick": "LAR",
-            "weight": 5
-          },
-          {
-            "pick": "LAR",
-            "weight": 15
-          },
-          {
-            "pick": "LAR",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
-            "weight": 2
-          },
-          {
-            "pick": "LAR",
-            "weight": 4
-          },
-          {
-            "pick": "LAR",
-            "weight": 4
-          },
-          {
-            "pick": "LAR",
-            "weight": 9
-          },
-          {
-            "pick": "LAR",
-            "weight": 15
-          },
-          {
-            "pick": "GB",
-            "weight": 7
-          },
-          {
-            "pick": "LAR",
             "weight": 16
           },
           {
             "pick": "LAR",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
-            "weight": 5
-          },
-          {
-            "pick": "LAR",
-            "weight": 4
-          },
-          {
-            "pick": "LAR",
-            "weight": 9
-          },
-          {
-            "pick": "GB",
-            "weight": 1
-          },
-          {
-            "pick": "GB",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
-            "weight": 16
-          },
-          {
-            "pick": "LAR",
-            "weight": 6
-          },
-          {
-            "pick": "LAR",
-            "weight": 2
-          },
-          {
-            "pick": "GB",
-            "weight": 7
-          },
-          {
-            "pick": "GB",
-            "weight": 10
-          },
-          {
-            "pick": "GB",
-            "weight": 2
-          },
-          {
-            "pick": "LAR",
-            "weight": 8
-          },
-          {
-            "pick": "GB",
-            "weight": 3
-          },
-          {
-            "pick": "GB",
-            "weight": 3
-          },
-          {
-            "pick": "LAR",
-            "weight": 5
-          },
-          {
-            "pick": "LAR",
-            "weight": 9
-          },
-          {
-            "pick": "GB",
-            "weight": 2
-          },
-          {
-            "pick": "GB",
             "weight": 9
           },
           {
             "pick": "GB",
             "weight": 5
-          },
-          {
-            "pick": "LAR",
-            "weight": 6
           },
           {
             "pick": "LAR",
             "weight": 1
-          },
-          {
-            "pick": "LAR",
-            "weight": 5
-          },
-          {
-            "pick": "GB",
-            "weight": 16
-          },
-          {
-            "pick": "GB",
-            "weight": 16
-          },
-          {
-            "pick": "GB",
-            "weight": 1
-          },
-          {
-            "pick": "LAR",
-            "weight": 8
           },
           {
             "pick": "LAR",
@@ -3608,46 +3432,66 @@
           },
           {
             "pick": "LAR",
-            "weight": 14
+            "weight": 9
           },
           {
-            "pick": "GB",
-            "weight": 4
+            "pick": "LAR",
+            "weight": 3
           },
           {
             "pick": "GB",
             "weight": 3
           },
           {
-            "pick": "GB",
-            "weight": 10
+            "pick": "LAR",
+            "weight": 4
           },
           {
             "pick": "LAR",
-            "weight": 14
+            "weight": 15
           },
           {
-            "pick": "GB",
+            "pick": "LAR",
             "weight": 1
           },
           {
-            "pick": "GB",
-            "weight": 6
-          },
-          {
-            "pick": "GB",
-            "weight": 16
+            "pick": "LAR",
+            "weight": 15
           },
           {
             "pick": "LAR",
-            "weight": 8
+            "weight": 16
           },
           {
             "pick": "GB",
-            "weight": 6
+            "weight": 3
           },
           {
-            "pick": "GB",
+            "pick": "LAR",
+            "weight": 15
+          },
+          {
+            "pick": "LAR",
+            "weight": 9
+          },
+          {
+            "pick": "LAR",
+            "weight": 1
+          },
+          {
+            "pick": "LAR",
+            "weight": 3
+          },
+          {
+            "pick": "LAR",
+            "weight": 5
+          },
+          {
+            "pick": "LAR",
+            "weight": 2
+          },
+          {
+            "pick": "LAR",
             "weight": 4
           },
           {
@@ -3655,12 +3499,168 @@
             "weight": 2
           },
           {
+            "pick": "LAR",
+            "weight": 2
+          },
+          {
+            "pick": "GB",
+            "weight": 10
+          },
+          {
+            "pick": "GB",
+            "weight": 3
+          },
+          {
+            "pick": "GB",
+            "weight": 1
+          },
+          {
+            "pick": "GB",
+            "weight": 7
+          },
+          {
+            "pick": "GB",
+            "weight": 16
+          },
+          {
+            "pick": "LAR",
+            "weight": 5
+          },
+          {
+            "pick": "LAR",
+            "weight": 6
+          },
+          {
+            "pick": "GB",
+            "weight": 2
+          },
+          {
+            "pick": "LAR",
+            "weight": 8
+          },
+          {
+            "pick": "LAR",
+            "weight": 8
+          },
+          {
+            "pick": "LAR",
+            "weight": 16
+          },
+          {
+            "pick": "LAR",
+            "weight": 5
+          },
+          {
+            "pick": "LAR",
+            "weight": 1
+          },
+          {
+            "pick": "LAR",
+            "weight": 3
+          },
+          {
+            "pick": "GB",
+            "weight": 7
+          },
+          {
+            "pick": "GB",
+            "weight": 3
+          },
+          {
+            "pick": "LAR",
+            "weight": 6
+          },
+          {
+            "pick": "LAR",
+            "weight": 4
+          },
+          {
+            "pick": "LAR",
+            "weight": 9
+          },
+          {
+            "pick": "GB",
+            "weight": 9
+          },
+          {
+            "pick": "GB",
+            "weight": 2
+          },
+          {
+            "pick": "LAR",
+            "weight": 13
+          },
+          {
             "pick": "GB",
             "weight": 16
           },
           {
             "pick": "GB",
+            "weight": 5
+          },
+          {
+            "pick": "LAR",
+            "weight": 14
+          },
+          {
+            "pick": "GB",
+            "weight": 4
+          },
+          {
+            "pick": "LAR",
+            "weight": 5
+          },
+          {
+            "pick": "GB",
             "weight": 1
+          },
+          {
+            "pick": "LAR",
+            "weight": 8
+          },
+          {
+            "pick": "LAR",
+            "weight": 14
+          },
+          {
+            "pick": "GB",
+            "weight": 10
+          },
+          {
+            "pick": "GB",
+            "weight": 16
+          },
+          {
+            "pick": "GB",
+            "weight": 6
+          },
+          {
+            "pick": "GB",
+            "weight": 3
+          },
+          {
+            "pick": "GB",
+            "weight": 1
+          },
+          {
+            "pick": "GB",
+            "weight": 16
+          },
+          {
+            "pick": "GB",
+            "weight": 6
+          },
+          {
+            "pick": "GB",
+            "weight": 2
+          },
+          {
+            "pick": "GB",
+            "weight": 1
+          },
+          {
+            "pick": "GB",
+            "weight": 4
           },
           {
             "pick": "GB",
@@ -3697,23 +3697,11 @@
           },
           {
             "pick": "CHI",
-            "weight": 16
-          },
-          {
-            "pick": "CHI",
-            "weight": 12
-          },
-          {
-            "pick": "CHI",
             "weight": 10
           },
           {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "DET",
-            "weight": 1
+            "pick": "CHI",
+            "weight": 16
           },
           {
             "pick": "CHI",
@@ -3721,31 +3709,11 @@
           },
           {
             "pick": "CHI",
-            "weight": 6
-          },
-          {
-            "pick": "CHI",
-            "weight": 10
-          },
-          {
-            "pick": "CHI",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
-            "weight": 5
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
             "weight": 10
           },
           {
             "pick": "DET",
-            "weight": 3
+            "weight": 2
           },
           {
             "pick": "CHI",
@@ -3753,51 +3721,15 @@
           },
           {
             "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
             "weight": 6
           },
           {
             "pick": "CHI",
-            "weight": 3
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
-            "weight": 3
-          },
-          {
-            "pick": "CHI",
-            "weight": 14
-          },
-          {
-            "pick": "CHI",
-            "weight": 1
-          },
-          {
-            "pick": "CHI",
-            "weight": 1
-          },
-          {
-            "pick": "CHI",
-            "weight": 4
-          },
-          {
-            "pick": "CHI",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
-            "weight": 14
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
-            "weight": 2
+            "weight": 5
           },
           {
             "pick": "CHI",
@@ -3805,31 +3737,11 @@
           },
           {
             "pick": "DET",
-            "weight": 15
-          },
-          {
-            "pick": "CHI",
-            "weight": 4
-          },
-          {
-            "pick": "CHI",
-            "weight": 2
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "DET",
-            "weight": 1
-          },
-          {
-            "pick": "DET",
             "weight": 3
           },
           {
             "pick": "DET",
-            "weight": 4
+            "weight": 1
           },
           {
             "pick": "CHI",
@@ -3837,6 +3749,54 @@
           },
           {
             "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
+            "weight": 14
+          },
+          {
+            "pick": "CHI",
+            "weight": 14
+          },
+          {
+            "pick": "CHI",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
+            "weight": 2
+          },
+          {
+            "pick": "DET",
+            "weight": 15
+          },
+          {
+            "pick": "CHI",
+            "weight": 5
+          },
+          {
+            "pick": "DET",
+            "weight": 6
+          },
+          {
+            "pick": "CHI",
+            "weight": 4
+          },
+          {
+            "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
+            "weight": 1
+          },
+          {
+            "pick": "CHI",
             "weight": 3
           },
           {
@@ -3845,11 +3805,15 @@
           },
           {
             "pick": "CHI",
-            "weight": 5
+            "weight": 2
           },
           {
             "pick": "CHI",
             "weight": 3
+          },
+          {
+            "pick": "CHI",
+            "weight": 1
           },
           {
             "pick": "CHI",
@@ -3857,15 +3821,7 @@
           },
           {
             "pick": "CHI",
-            "weight": 3
-          },
-          {
-            "pick": "DET",
-            "weight": 5
-          },
-          {
-            "pick": "CHI",
-            "weight": 5
+            "weight": 16
           },
           {
             "pick": "DET",
@@ -3873,18 +3829,6 @@
           },
           {
             "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
-            "weight": 16
-          },
-          {
-            "pick": "DET",
             "weight": 3
           },
           {
@@ -3893,7 +3837,43 @@
           },
           {
             "pick": "CHI",
-            "weight": 6
+            "weight": 15
+          },
+          {
+            "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
+            "weight": 12
+          },
+          {
+            "pick": "DET",
+            "weight": 3
+          },
+          {
+            "pick": "DET",
+            "weight": 9
+          },
+          {
+            "pick": "DET",
+            "weight": 5
+          },
+          {
+            "pick": "CHI",
+            "weight": 10
+          },
+          {
+            "pick": "CHI",
+            "weight": 2
+          },
+          {
+            "pick": "DET",
+            "weight": 2
+          },
+          {
+            "pick": "CHI",
+            "weight": 4
           },
           {
             "pick": "CHI",
@@ -3905,7 +3885,59 @@
           },
           {
             "pick": "DET",
+            "weight": 3
+          },
+          {
+            "pick": "DET",
             "weight": 2
+          },
+          {
+            "pick": "DET",
+            "weight": 1
+          },
+          {
+            "pick": "CHI",
+            "weight": 5
+          },
+          {
+            "pick": "CHI",
+            "weight": 3
+          },
+          {
+            "pick": "DET",
+            "weight": 9
+          },
+          {
+            "pick": "CHI",
+            "weight": 2
+          },
+          {
+            "pick": "DET",
+            "weight": 4
+          },
+          {
+            "pick": "CHI",
+            "weight": 6
+          },
+          {
+            "pick": "CHI",
+            "weight": 3
+          },
+          {
+            "pick": "DET",
+            "weight": 10
+          },
+          {
+            "pick": "DET",
+            "weight": 12
+          },
+          {
+            "pick": "DET",
+            "weight": 16
+          },
+          {
+            "pick": "CHI",
+            "weight": 16
           },
           {
             "pick": "CHI",
@@ -3913,31 +3945,31 @@
           },
           {
             "pick": "CHI",
-            "weight": 15
-          },
-          {
-            "pick": "CHI",
-            "weight": 2
-          },
-          {
-            "pick": "CHI",
             "weight": 2
           },
           {
             "pick": "DET",
+            "weight": 16
+          },
+          {
+            "pick": "DET",
+            "weight": 13
+          },
+          {
+            "pick": "DET",
+            "weight": 7
+          },
+          {
+            "pick": "CHI",
             "weight": 9
           },
           {
-            "pick": "DET",
-            "weight": 9
+            "pick": "CHI",
+            "weight": 1
           },
           {
             "pick": "DET",
-            "weight": 10
-          },
-          {
-            "pick": "DET",
-            "weight": 12
+            "weight": 1
           },
           {
             "pick": "CHI",
@@ -3945,43 +3977,23 @@
           },
           {
             "pick": "DET",
-            "weight": 7
-          },
-          {
-            "pick": "DET",
-            "weight": 16
+            "weight": 2
           },
           {
             "pick": "CHI",
-            "weight": 9
+            "weight": 15
           },
           {
             "pick": "CHI",
-            "weight": 16
-          },
-          {
-            "pick": "DET",
             "weight": 13
+          },
+          {
+            "pick": "DET",
+            "weight": 10
           },
           {
             "pick": "DET",
             "weight": 2
-          },
-          {
-            "pick": "DET",
-            "weight": 1
-          },
-          {
-            "pick": "CHI",
-            "weight": 1
-          },
-          {
-            "pick": "DET",
-            "weight": 16
-          },
-          {
-            "pick": "CHI",
-            "weight": 13
           },
           {
             "pick": "DET",
@@ -3989,18 +4001,6 @@
           },
           {
             "pick": "DET",
-            "weight": 10
-          },
-          {
-            "pick": "CHI",
-            "weight": 15
-          },
-          {
-            "pick": "DET",
-            "weight": 2
-          },
-          {
-            "pick": "DET",
             "weight": 16
           },
           {
@@ -4008,12 +4008,12 @@
             "weight": 15
           },
           {
-            "pick": "CHI",
-            "weight": 1
-          },
-          {
             "pick": "DET",
             "weight": 13
+          },
+          {
+            "pick": "CHI",
+            "weight": 1
           },
           {
             "pick": "DET",
@@ -4037,20 +4037,48 @@
             "weight": 9
           },
           {
+            "pick": "PHI",
+            "weight": 3
+          },
+          {
             "pick": "DAL",
             "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 3
+          },
+          {
+            "pick": "DAL",
+            "weight": 9
+          },
+          {
+            "pick": "DAL",
+            "weight": 3
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
           },
           {
             "pick": "DAL",
             "weight": 10
           },
           {
-            "pick": "PHI",
-            "weight": 3
-          },
-          {
             "pick": "DAL",
-            "weight": 3
+            "weight": 16
           },
           {
             "pick": "DAL",
@@ -4058,19 +4086,99 @@
           },
           {
             "pick": "DAL",
-            "weight": 3
+            "weight": 13
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
           },
           {
             "pick": "DAL",
             "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "PHI",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 7
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
           },
           {
             "pick": "DAL",
             "weight": 13
           },
           {
-            "pick": "PHI",
-            "weight": 15
+            "pick": "DAL",
+            "weight": 3
+          },
+          {
+            "pick": "DAL",
+            "weight": 10
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 16
+          },
+          {
+            "pick": "DAL",
+            "weight": 16
+          },
+          {
+            "pick": "DAL",
+            "weight": 13
+          },
+          {
+            "pick": "DAL",
+            "weight": 6
           },
           {
             "pick": "DAL",
@@ -4086,87 +4194,19 @@
           },
           {
             "pick": "DAL",
+            "weight": 13
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
             "weight": 16
           },
           {
             "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 10
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 13
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 7
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 13
+            "weight": 5
           },
           {
             "pick": "DAL",
@@ -4182,7 +4222,35 @@
           },
           {
             "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
             "weight": 12
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 16
+          },
+          {
+            "pick": "DAL",
+            "weight": 16
           },
           {
             "pick": "DAL",
@@ -4194,87 +4262,11 @@
           },
           {
             "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 3
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
-          },
-          {
-            "pick": "DAL",
             "weight": 13
           },
           {
             "pick": "DAL",
             "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 13
-          },
-          {
-            "pick": "DAL",
-            "weight": 9
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 5
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 6
-          },
-          {
-            "pick": "DAL",
-            "weight": 7
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
           },
           {
             "pick": "DAL",
@@ -4286,31 +4278,39 @@
           },
           {
             "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 7
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
+            "weight": 15
+          },
+          {
+            "pick": "DAL",
             "weight": 14
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 15
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
-          },
-          {
-            "pick": "DAL",
-            "weight": 11
           },
           {
             "pick": "DAL",
@@ -4322,7 +4322,15 @@
           },
           {
             "pick": "DAL",
-            "weight": 15
+            "weight": 16
+          },
+          {
+            "pick": "DAL",
+            "weight": 11
+          },
+          {
+            "pick": "DAL",
+            "weight": 14
           },
           {
             "pick": "DAL",
@@ -4330,19 +4338,11 @@
           },
           {
             "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
-            "weight": 16
-          },
-          {
-            "pick": "DAL",
             "weight": 14
           },
           {
             "pick": "DAL",
-            "weight": 14
+            "weight": 16
           },
           {
             "pick": "DAL",
@@ -4355,14 +4355,14 @@
           {
             "pick": "DAL",
             "weight": 14
+          },
+          {
+            "pick": "DAL",
+            "weight": 12
           },
           {
             "pick": "DAL",
             "weight": 13
-          },
-          {
-            "pick": "DAL",
-            "weight": 12
           },
           {
             "pick": "DAL",
@@ -4387,11 +4387,127 @@
           },
           {
             "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "BUF",
             "weight": 14
           },
           {
             "pick": "BUF",
+            "weight": 12
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 12
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "KC",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
             "weight": 7
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "KC",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 12
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 1
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 1
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 7
+          },
+          {
+            "pick": "KC",
+            "weight": 1
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
           },
           {
             "pick": "BUF",
@@ -4403,39 +4519,7 @@
           },
           {
             "pick": "BUF",
-            "weight": 12
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 12
-          },
-          {
-            "pick": "BUF",
-            "weight": 10
-          },
-          {
-            "pick": "KC",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "KC",
-            "weight": 6
-          },
-          {
-            "pick": "BUF",
-            "weight": 12
-          },
-          {
-            "pick": "BUF",
-            "weight": 8
+            "weight": 15
           },
           {
             "pick": "BUF",
@@ -4443,43 +4527,11 @@
           },
           {
             "pick": "BUF",
-            "weight": 13
+            "weight": 11
           },
           {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
+            "pick": "KC",
             "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 6
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 7
-          },
-          {
-            "pick": "BUF",
-            "weight": 6
           },
           {
             "pick": "BUF",
@@ -4487,11 +4539,11 @@
           },
           {
             "pick": "BUF",
-            "weight": 8
+            "weight": 3
           },
           {
-            "pick": "BUF",
-            "weight": 1
+            "pick": "KC",
+            "weight": 11
           },
           {
             "pick": "BUF",
@@ -4503,11 +4555,35 @@
           },
           {
             "pick": "BUF",
-            "weight": 5
+            "weight": 4
           },
           {
             "pick": "BUF",
             "weight": 3
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "KC",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "KC",
+            "weight": 1
           },
           {
             "pick": "BUF",
@@ -4519,117 +4595,33 @@
           },
           {
             "pick": "BUF",
-            "weight": 11
-          },
-          {
-            "pick": "BUF",
-            "weight": 6
-          },
-          {
-            "pick": "BUF",
-            "weight": 3
-          },
-          {
-            "pick": "KC",
-            "weight": 1
-          },
-          {
-            "pick": "BUF",
-            "weight": 3
-          },
-          {
-            "pick": "KC",
             "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
           },
           {
             "pick": "BUF",
             "weight": 9
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 1
-          },
-          {
-            "pick": "BUF",
-            "weight": 15
-          },
-          {
-            "pick": "BUF",
-            "weight": 15
-          },
-          {
-            "pick": "BUF",
-            "weight": 3
-          },
-          {
-            "pick": "KC",
-            "weight": 1
-          },
-          {
-            "pick": "BUF",
-            "weight": 9
-          },
-          {
-            "pick": "BUF",
-            "weight": 10
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "KC",
-            "weight": 4
-          },
-          {
-            "pick": "KC",
-            "weight": 11
-          },
-          {
-            "pick": "BUF",
-            "weight": 9
-          },
-          {
-            "pick": "KC",
-            "weight": 4
-          },
-          {
-            "pick": "KC",
-            "weight": 10
-          },
-          {
-            "pick": "BUF",
-            "weight": 13
-          },
-          {
-            "pick": "BUF",
-            "weight": 4
-          },
-          {
-            "pick": "BUF",
-            "weight": 5
-          },
-          {
-            "pick": "BUF",
-            "weight": 13
           },
           {
             "pick": "BUF",
             "weight": 12
           },
           {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "KC",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
             "pick": "KC",
             "weight": 3
           },
@@ -4638,48 +4630,68 @@
             "weight": 6
           },
           {
-            "pick": "KC",
-            "weight": 4
-          },
-          {
-            "pick": "KC",
-            "weight": 4
+            "pick": "BUF",
+            "weight": 14
           },
           {
             "pick": "BUF",
             "weight": 14
+          },
+          {
+            "pick": "KC",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "KC",
+            "weight": 4
           },
           {
             "pick": "KC",
             "weight": 5
           },
           {
-            "pick": "BUF",
-            "weight": 14
+            "pick": "KC",
+            "weight": 4
           },
           {
             "pick": "BUF",
-            "weight": 3
+            "weight": 2
+          },
+          {
+            "pick": "KC",
+            "weight": 4
+          },
+          {
+            "pick": "KC",
+            "weight": 15
           },
           {
             "pick": "KC",
             "weight": 16
           },
           {
-            "pick": "BUF",
-            "weight": 2
+            "pick": "KC",
+            "weight": 13
           },
           {
             "pick": "KC",
             "weight": 4
           },
           {
-            "pick": "BUF",
-            "weight": 9
-          },
-          {
             "pick": "KC",
-            "weight": 4
+            "weight": 3
           },
           {
             "pick": "KC",
@@ -4691,18 +4703,6 @@
           },
           {
             "pick": "KC",
-            "weight": 3
-          },
-          {
-            "pick": "KC",
-            "weight": 13
-          },
-          {
-            "pick": "KC",
-            "weight": 15
-          },
-          {
-            "pick": "KC",
             "weight": 14
           },
           {
@@ -4711,11 +4711,11 @@
           },
           {
             "pick": "KC",
-            "weight": 12
+            "weight": 11
           },
           {
             "pick": "KC",
-            "weight": 11
+            "weight": 12
           },
           {
             "pick": "KC",
@@ -4739,12 +4739,24 @@
             "weight": 12
           },
           {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
             "pick": "PIT",
             "weight": 13
           },
           {
             "pick": "DEN",
-            "weight": 6
+            "weight": 16
+          },
+          {
+            "pick": "DEN",
+            "weight": 7
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
           },
           {
             "pick": "PIT",
@@ -4752,19 +4764,11 @@
           },
           {
             "pick": "DEN",
-            "weight": 13
+            "weight": 12
           },
           {
             "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 16
+            "weight": 10
           },
           {
             "pick": "PIT",
@@ -4776,19 +4780,7 @@
           },
           {
             "pick": "DEN",
-            "weight": 7
-          },
-          {
-            "pick": "PIT",
-            "weight": 4
-          },
-          {
-            "pick": "DEN",
-            "weight": 5
-          },
-          {
-            "pick": "DEN",
-            "weight": 7
+            "weight": 6
           },
           {
             "pick": "DEN",
@@ -4796,43 +4788,15 @@
           },
           {
             "pick": "DEN",
-            "weight": 12
-          },
-          {
-            "pick": "DEN",
-            "weight": 10
-          },
-          {
-            "pick": "DEN",
             "weight": 8
           },
           {
-            "pick": "DEN",
-            "weight": 9
-          },
-          {
-            "pick": "DEN",
+            "pick": "PIT",
             "weight": 4
           },
           {
             "pick": "DEN",
-            "weight": 13
-          },
-          {
-            "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 10
-          },
-          {
-            "pick": "DEN",
-            "weight": 7
+            "weight": 5
           },
           {
             "pick": "DEN",
@@ -4840,23 +4804,135 @@
           },
           {
             "pick": "DEN",
-            "weight": 10
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 7
           },
           {
             "pick": "DEN",
             "weight": 10
-          },
-          {
-            "pick": "DEN",
-            "weight": 9
           },
           {
             "pick": "PIT",
             "weight": 12
           },
           {
+            "pick": "PIT",
+            "weight": 4
+          },
+          {
+            "pick": "DEN",
+            "weight": 10
+          },
+          {
+            "pick": "DEN",
+            "weight": 10
+          },
+          {
+            "pick": "PIT",
+            "weight": 4
+          },
+          {
+            "pick": "DEN",
+            "weight": 9
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
+            "weight": 4
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
             "pick": "DEN",
             "weight": 7
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
+            "weight": 16
+          },
+          {
+            "pick": "DEN",
+            "weight": 6
+          },
+          {
+            "pick": "DEN",
+            "weight": 15
+          },
+          {
+            "pick": "DEN",
+            "weight": 14
+          },
+          {
+            "pick": "DEN",
+            "weight": 14
+          },
+          {
+            "pick": "DEN",
+            "weight": 6
+          },
+          {
+            "pick": "DEN",
+            "weight": 15
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 15
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 15
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 7
+          },
+          {
+            "pick": "DEN",
+            "weight": 9
+          },
+          {
+            "pick": "DEN",
+            "weight": 5
           },
           {
             "pick": "DEN",
@@ -4872,35 +4948,7 @@
           },
           {
             "pick": "DEN",
-            "weight": 6
-          },
-          {
-            "pick": "DEN",
-            "weight": 5
-          },
-          {
-            "pick": "DEN",
-            "weight": 15
-          },
-          {
-            "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 16
-          },
-          {
-            "pick": "DEN",
-            "weight": 15
-          },
-          {
-            "pick": "DEN",
-            "weight": 4
-          },
-          {
-            "pick": "DEN",
-            "weight": 6
+            "weight": 7
           },
           {
             "pick": "DEN",
@@ -4908,11 +4956,39 @@
           },
           {
             "pick": "DEN",
-            "weight": 12
+            "weight": 14
           },
           {
-            "pick": "PIT",
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
             "weight": 4
+          },
+          {
+            "pick": "DEN",
+            "weight": 9
+          },
+          {
+            "pick": "DEN",
+            "weight": 9
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
           },
           {
             "pick": "DEN",
@@ -4920,23 +4996,7 @@
           },
           {
             "pick": "DEN",
-            "weight": 14
-          },
-          {
-            "pick": "DEN",
-            "weight": 15
-          },
-          {
-            "pick": "PIT",
-            "weight": 4
-          },
-          {
-            "pick": "DEN",
-            "weight": 15
-          },
-          {
-            "pick": "DEN",
-            "weight": 12
+            "weight": 11
           },
           {
             "pick": "DEN",
@@ -4944,15 +5004,15 @@
           },
           {
             "pick": "DEN",
-            "weight": 8
+            "weight": 9
           },
           {
             "pick": "DEN",
-            "weight": 13
+            "weight": 9
           },
           {
             "pick": "DEN",
-            "weight": 13
+            "weight": 16
           },
           {
             "pick": "DEN",
@@ -4961,34 +5021,6 @@
           {
             "pick": "DEN",
             "weight": 14
-          },
-          {
-            "pick": "DEN",
-            "weight": 12
-          },
-          {
-            "pick": "DEN",
-            "weight": 8
-          },
-          {
-            "pick": "DEN",
-            "weight": 11
-          },
-          {
-            "pick": "DEN",
-            "weight": 12
-          },
-          {
-            "pick": "DEN",
-            "weight": 14
-          },
-          {
-            "pick": "DEN",
-            "weight": 9
-          },
-          {
-            "pick": "DEN",
-            "weight": 9
           },
           {
             "pick": "DEN",
@@ -4996,23 +5028,7 @@
           },
           {
             "pick": "DEN",
-            "weight": 9
-          },
-          {
-            "pick": "DEN",
-            "weight": 13
-          },
-          {
-            "pick": "DEN",
-            "weight": 16
-          },
-          {
-            "pick": "DEN",
-            "weight": 13
-          },
-          {
-            "pick": "DEN",
-            "weight": 9
+            "weight": 14
           },
           {
             "pick": "DEN",
@@ -5020,15 +5036,7 @@
           },
           {
             "pick": "DEN",
-            "weight": 14
-          },
-          {
-            "pick": "DEN",
-            "weight": 13
-          },
-          {
-            "pick": "DEN",
-            "weight": 7
+            "weight": 12
           },
           {
             "pick": "DEN",
@@ -5036,23 +5044,15 @@
           },
           {
             "pick": "DEN",
-            "weight": 14
-          },
-          {
-            "pick": "DEN",
             "weight": 11
-          },
-          {
-            "pick": "DEN",
-            "weight": 11
-          },
-          {
-            "pick": "DEN",
-            "weight": 12
           },
           {
             "pick": "DEN",
             "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 11
           },
           {
             "pick": "DEN",
@@ -5061,14 +5061,14 @@
           {
             "pick": "DEN",
             "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 10
           },
           {
             "pick": "PIT",
             "weight": 11
-          },
-          {
-            "pick": "DEN",
-            "weight": 10
           },
           {
             "pick": "DEN",
@@ -5087,14 +5087,14 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-12",
-      "ts": "2026-11-29T22:08:54.072033Z",
+      "ts": "2026-11-29T22:53:55.654293Z",
       "text": "CBS Pickem sanitized ownership\n0-0\nNE\n70%\n0-0\nLAC\n30%\n0-0\nWAS\n93%\n0-0\nARI\n7%\n0-0\nSEA\n16%\n0-0\nSF\n84%\n0-0\nNO\n2%\n0-0\nCIN\n98%\n0-0\nNYG\n96%\n0-0\nIND\n4%\n0-0\nNYJ\n85%\n0-0\nMIA\n15%\n0-0\nATL\n2%\n0-0\nMIN\n98%\n0-0\nTEN\n1%\n0-0\nJAX\n99%\n0-0\nBAL\n9%\n0-0\nHOU\n91%\n0-0\nLV\n16%\n0-0\nCLE\n84%\n0-0\nGB\n42%\n0-0\nLAR\n58%\n0-0\nCHI\n48%\n0-0\nDET\n52%\n0-0\nPHI\n7%\n0-0\nDAL\n93%\n0-0\nKC\n23%\n0-0\nBUF\n77%\n0-0\nDEN\n91%\n0-0\nPIT\n9%\n0-0\nCAR\n42%\n0-0\nTB\n58%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-12/standings/weekly",
-      "ts": "2026-11-29T22:09:00.852081Z",
-      "text": "Weekly Standings\nSanitized observations\nSUN\nNE\nLAC\nSUN\nWAS\nARI\nSUN\nSEA\nSF\nSUN\nNO\nCIN\nSUN\nNYG\nIND\nSUN\nNYJ\nMIA\nSUN\nATL\nMIN\nSUN\nTEN\nJAX\nSUN\nBAL\nHOU\nSUN\nLV\nCLE\nSUN\nGB\nLAR\nSUN\nCHI\nDET\nSUN\nPHI\nDAL\nSUN\nKC\nBUF\nSUN\nDEN\nPIT\nSUN\nCAR\nTB\nNE\n(4)\nNE\n(6)\nNE\n(4)\nNE\n(11)\nNE\n(16)\nNE\n(13)\nNE\n(6)\nNE\n(8)\nNE\n(7)\nNE\n(6)\nLAC\n(3)\nNE\n(8)\nNE\n(8)\nNE\n(4)\nNE\n(10)\nNE\n(5)\nNE\n(4)\nNE\n(5)\nNE\n(7)\nNE\n(1)\nLAC\n(2)\nNE\n(4)\nNE\n(4)\nNE\n(3)\nNE\n(1)\nNE\n(6)\nNE\n(5)\nNE\n(4)\nNE\n(3)\nNE\n(5)\nLAC\n(1)\nLAC\n(1)\nLAC\n(1)\nNE\n(10)\nLAC\n(5)\nNE\n(2)\nNE\n(1)\nNE\n(9)\nNE\n(8)\nNE\n(14)\nLAC\n(2)\nNE\n(8)\nLAC\n(1)\nNE\n(2)\nNE\n(11)\nNE\n(7)\nNE\n(7)\nNE\n(4)\nNE\n(10)\nNE\n(4)\nLAC\n(7)\nNE\n(2)\nLAC\n(3)\nLAC\n(2)\nLAC\n(2)\nNE\n(15)\nLAC\n(3)\nNE\n(5)\nNE\n(9)\nLAC\n(3)\nNE\n(4)\nNE\n(5)\nNE\n(4)\nNE\n(1)\nNE\n(2)\nNE\n(5)\nNE\n(6)\nNE\n(3)\nLAC\n(6)\nLAC\n(2)\nNE\n(4)\nLAC\n(3)\nNE\n(7)\nNE\n(5)\nLAC\n(2)\nNE\n(7)\nLAC\n(1)\nLAC\n(6)\nLAC\n(5)\nLAC\n(4)\nLAC\n(6)\nNE\n(5)\nNE\n(7)\nLAC\n(4)\nLAC\n(4)\nARI\n(3)\nWAS\n(5)\nWAS\n(15)\nWAS\n(8)\nWAS\n(2)\nWAS\n(7)\nWAS\n(12)\nWAS\n(5)\nWAS\n(9)\nWAS\n(12)\nWAS\n(13)\nWAS\n(7)\nWAS\n(10)\nWAS\n(3)\nWAS\n(8)\nWAS\n(4)\nWAS\n(11)\nWAS\n(15)\nWAS\n(12)\nWAS\n(13)\nWAS\n(6)\nWAS\n(12)\nWAS\n(12)\nWAS\n(9)\nWAS\n(12)\nWAS\n(5)\nARI\n(1)\nWAS\n(6)\nWAS\n(15)\nWAS\n(4)\nWAS\n(13)\nWAS\n(12)\nWAS\n(13)\nWAS\n(13)\nWAS\n(10)\nWAS\n(12)\nWAS\n(11)\nWAS\n(12)\nWAS\n(7)\nWAS\n(9)\nWAS\n(13)\nWAS\n(7)\nWAS\n(11)\nWAS\n(9)\nARI\n(7)\nWAS\n(6)\nWAS\n(6)\nWAS\n(7)\nARI\n(6)\nWAS\n(5)\nWAS\n(6)\nWAS\n(8)\nWAS\n(9)\nWAS\n(5)\nWAS\n(8)\nWAS\n(6)\nWAS\n(12)\nWAS\n(4)\nWAS\n(7)\nWAS\n(12)\nWAS\n(3)\nWAS\n(4)\nWAS\n(7)\nWAS\n(5)\nWAS\n(12)\nWAS\n(8)\nWAS\n(5)\nWAS\n(8)\nWAS\n(5)\nWAS\n(7)\nWAS\n(12)\nWAS\n(10)\nWAS\n(6)\nWAS\n(4)\nWAS\n(11)\nWAS\n(6)\nWAS\n(13)\nWAS\n(5)\nWAS\n(4)\nWAS\n(8)\nWAS\n(5)\nARI\n(4)\nWAS\n(6)\nWAS\n(3)\nWAS\n(3)\nSEA\n(13)\nSF\n(4)\nSEA\n(5)\nSF\n(10)\nSF\n(6)\nSF\n(6)\nSEA\n(4)\nSF\n(7)\nSEA\n(3)\nSEA\n(2)\nSF\n(6)\nSEA\n(3)\nSEA\n(7)\nSF\n(13)\nSF\n(6)\nSF\n(3)\nSF\n(2)\nSEA\n(1)\nSF\n(6)\nSF\n(7)\nSF\n(5)\nSF\n(10)\nSF\n(9)\nSF\n(5)\nSF\n(3)\nSF\n(3)\nSF\n(6)\nSF\n(3)\nSEA\n(8)\nSEA\n(3)\nSF\n(8)\nSF\n(4)\nSF\n(3)\nSF\n(6)\nSF\n(2)\nSF\n(7)\nSF\n(2)\nSEA\n(2)\nSF\n(6)\nSEA\n(3)\nSF\n(7)\nSF\n(13)\nSF\n(6)\nSF\n(7)\nSEA\n(6)\nSF\n(5)\nSF\n(5)\nSF\n(9)\nSF\n(14)\nSF\n(13)\nSF\n(5)\nSF\n(6)\nSF\n(11)\nSF\n(4)\nSF\n(5)\nSF\n(12)\nSF\n(7)\nSF\n(3)\nSF\n(10)\nSF\n(9)\nSF\n(10)\nSF\n(3)\nSF\n(15)\nSF\n(13)\nSF\n(9)\nSEA\n(3)\nSF\n(4)\nSF\n(2)\nSF\n(4)\nSF\n(10)\nSF\n(7)\nSF\n(7)\nSF\n(5)\nSF\n(13)\nSF\n(15)\nSF\n(5)\nSF\n(2)\nSF\n(15)\nSF\n(3)\nSF\n(7)\nSF\n(4)\nSF\n(3)\nSF\n(5)\nSEA\n(2)\nSF\n(2)\nCIN\n(16)\nCIN\n(12)\nCIN\n(16)\nCIN\n(16)\nCIN\n(15)\nCIN\n(14)\nCIN\n(15)\nCIN\n(15)\nCIN\n(11)\nCIN\n(15)\nCIN\n(14)\nCIN\n(11)\nCIN\n(15)\nCIN\n(12)\nCIN\n(14)\nCIN\n(11)\nCIN\n(16)\nCIN\n(14)\nCIN\n(14)\nCIN\n(15)\nCIN\n(11)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(11)\nCIN\n(15)\nCIN\n(12)\nCIN\n(14)\nCIN\n(11)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(16)\nCIN\n(15)\nCIN\n(15)\nCIN\n(14)\nCIN\n(15)\nCIN\n(14)\nCIN\n(16)\nCIN\n(15)\nCIN\n(15)\nCIN\n(14)\nCIN\n(14)\nCIN\n(14)\nCIN\n(13)\nCIN\n(13)\nCIN\n(12)\nCIN\n(16)\nCIN\n(11)\nCIN\n(14)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(11)\nCIN\n(15)\nCIN\n(11)\nCIN\n(13)\nCIN\n(13)\nCIN\n(16)\nCIN\n(15)\nCIN\n(13)\nCIN\n(16)\nCIN\n(10)\nCIN\n(16)\nCIN\n(12)\nCIN\n(11)\nCIN\n(12)\nCIN\n(15)\nCIN\n(13)\nCIN\n(13)\nCIN\n(12)\nCIN\n(14)\nCIN\n(14)\nCIN\n(13)\nCIN\n(15)\nCIN\n(13)\nCIN\n(11)\nCIN\n(12)\nCIN\n(12)\nCIN\n(11)\nCIN\n(10)\nCIN\n(8)\nCIN\n(10)\nNYG\n(8)\nNYG\n(10)\nNYG\n(9)\nNYG\n(14)\nNYG\n(11)\nNYG\n(10)\nNYG\n(13)\nNYG\n(14)\nNYG\n(13)\nNYG\n(9)\nNYG\n(12)\nNYG\n(15)\nNYG\n(13)\nNYG\n(14)\nNYG\n(7)\nNYG\n(9)\nNYG\n(9)\nNYG\n(13)\nNYG\n(15)\nNYG\n(11)\nNYG\n(8)\nNYG\n(13)\nNYG\n(13)\nNYG\n(14)\nNYG\n(10)\nNYG\n(12)\nNYG\n(11)\nNYG\n(11)\nIND\n(5)\nNYG\n(9)\nNYG\n(10)\nNYG\n(11)\nNYG\n(9)\nNYG\n(7)\nNYG\n(12)\nNYG\n(13)\nNYG\n(8)\nNYG\n(4)\nNYG\n(11)\nNYG\n(12)\nNYG\n(12)\nNYG\n(11)\nNYG\n(12)\nNYG\n(15)\nNYG\n(8)\nNYG\n(11)\nNYG\n(11)\nNYG\n(13)\nIND\n(5)\nNYG\n(8)\nNYG\n(9)\nNYG\n(12)\nNYG\n(10)\nNYG\n(14)\nNYG\n(11)\nNYG\n(8)\nNYG\n(9)\nNYG\n(9)\nNYG\n(12)\nNYG\n(10)\nNYG\n(6)\nNYG\n(10)\nNYG\n(12)\nNYG\n(15)\nNYG\n(13)\nNYG\n(12)\nNYG\n(10)\nNYG\n(14)\nNYG\n(10)\nNYG\n(6)\nNYG\n(8)\nNYG\n(9)\nNYG\n(10)\nNYG\n(12)\nNYG\n(7)\nNYG\n(11)\nNYG\n(6)\nNYG\n(8)\nNYG\n(9)\nNYG\n(10)\nNYG\n(10)\nNYG\n(9)\nIND\n(15)\nNYG\n(6)\nNYG\n(8)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(3)\nNYJ\n(6)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(9)\nNYJ\n(10)\nNYJ\n(4)\nNYJ\n(8)\nNYJ\n(8)\nNYJ\n(12)\nNYJ\n(9)\nNYJ\n(5)\nNYJ\n(5)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(11)\nNYJ\n(11)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(7)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(9)\nNYJ\n(9)\nNYJ\n(7)\nNYJ\n(9)\nNYJ\n(4)\nMIA\n(8)\nNYJ\n(6)\nNYJ\n(7)\nNYJ\n(7)\nMIA\n(5)\nNYJ\n(7)\nNYJ\n(9)\nNYJ\n(6)\nNYJ\n(5)\nNYJ\n(10)\nNYJ\n(10)\nNYJ\n(8)\nNYJ\n(3)\nNYJ\n(7)\nNYJ\n(11)\nNYJ\n(2)\nNYJ\n(10)\nNYJ\n(10)\nNYJ\n(6)\nNYJ\n(11)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(3)\nNYJ\n(7)\nNYJ\n(7)\nNYJ\n(10)\nNYJ\n(7)\nNYJ\n(6)\nNYJ\n(8)\nMIA\n(3)\nNYJ\n(16)\nMIA\n(5)\nNYJ\n(8)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(1)\nMIA\n(6)\nNYJ\n(9)\nNYJ\n(7)\nNYJ\n(9)\nMIA\n(4)\nNYJ\n(5)\nNYJ\n(8)\nNYJ\n(8)\nMIA\n(1)\nNYJ\n(10)\nNYJ\n(10)\nNYJ\n(5)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(3)\nNYJ\n(9)\nNYJ\n(8)\nMIA\n(16)\nNYJ\n(5)\nMIA\n(7)\nMIN\n(14)\nMIN\n(8)\nMIN\n(14)\nMIN\n(13)\nMIN\n(7)\nMIN\n(16)\nMIN\n(14)\nMIN\n(11)\nMIN\n(12)\nMIN\n(11)\nMIN\n(11)\nMIN\n(10)\nMIN\n(14)\nMIN\n(15)\nMIN\n(12)\nMIN\n(7)\nMIN\n(13)\nMIN\n(9)\nMIN\n(16)\nMIN\n(12)\nMIN\n(10)\nMIN\n(14)\nMIN\n(14)\nMIN\n(12)\nMIN\n(13)\nMIN\n(8)\nMIN\n(13)\nMIN\n(16)\nMIN\n(2)\nMIN\n(7)\nMIN\n(12)\nMIN\n(13)\nMIN\n(10)\nMIN\n(15)\nMIN\n(14)\nMIN\n(10)\nMIN\n(9)\nMIN\n(11)\nMIN\n(9)\nMIN\n(11)\nMIN\n(11)\nMIN\n(14)\nMIN\n(13)\nMIN\n(10)\nMIN\n(12)\nMIN\n(9)\nMIN\n(9)\nMIN\n(14)\nMIN\n(13)\nMIN\n(6)\nMIN\n(15)\nMIN\n(13)\nMIN\n(14)\nMIN\n(3)\nMIN\n(7)\nMIN\n(14)\nMIN\n(13)\nMIN\n(7)\nMIN\n(14)\nMIN\n(15)\nMIN\n(14)\nMIN\n(7)\nMIN\n(16)\nMIN\n(14)\nMIN\n(16)\nMIN\n(13)\nMIN\n(8)\nMIN\n(13)\nMIN\n(8)\nMIN\n(12)\nMIN\n(14)\nMIN\n(12)\nMIN\n(11)\nMIN\n(11)\nMIN\n(9)\nMIN\n(9)\nMIN\n(9)\nMIN\n(12)\nMIN\n(7)\nMIN\n(9)\nMIN\n(8)\nMIN\n(7)\nMIN\n(8)\nMIN\n(16)\nMIN\n(6)\nJAX\n(11)\nJAX\n(7)\nJAX\n(2)\nJAX\n(12)\nJAX\n(14)\nJAX\n(15)\nJAX\n(16)\nJAX\n(9)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(11)\nJAX\n(6)\nJAX\n(14)\nJAX\n(16)\nJAX\n(13)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(7)\nJAX\n(16)\nJAX\n(14)\nJAX\n(16)\nJAX\n(6)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(14)\nJAX\n(16)\nJAX\n(16)\nJAX\n(4)\nJAX\n(16)\nJAX\n(15)\nTEN\n(1)\nJAX\n(16)\nJAX\n(16)\nJAX\n(15)\nJAX\n(6)\nJAX\n(16)\nJAX\n(8)\nJAX\n(8)\nJAX\n(16)\nJAX\n(15)\nJAX\n(14)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(6)\nJAX\n(15)\nJAX\n(14)\nJAX\n(15)\nTEN\n(6)\nJAX\n(5)\nJAX\n(11)\nJAX\n(15)\nJAX\n(11)\nJAX\n(7)\nJAX\n(12)\nJAX\n(7)\nJAX\n(16)\nJAX\n(15)\nJAX\n(15)\nJAX\n(15)\nJAX\n(6)\nJAX\n(8)\nJAX\n(8)\nJAX\n(14)\nJAX\n(16)\nJAX\n(6)\nJAX\n(14)\nJAX\n(7)\nJAX\n(6)\nJAX\n(3)\nJAX\n(15)\nJAX\n(5)\nHOU\n(15)\nHOU\n(11)\nHOU\n(11)\nHOU\n(15)\nHOU\n(4)\nHOU\n(11)\nHOU\n(10)\nHOU\n(6)\nHOU\n(14)\nHOU\n(14)\nHOU\n(10)\nHOU\n(13)\nBAL\n(4)\nHOU\n(6)\nHOU\n(13)\nHOU\n(10)\nHOU\n(8)\nHOU\n(10)\nHOU\n(8)\nHOU\n(10)\nHOU\n(9)\nHOU\n(9)\nHOU\n(10)\nHOU\n(11)\nHOU\n(11)\nHOU\n(10)\nHOU\n(14)\nHOU\n(8)\nHOU\n(13)\nHOU\n(10)\nHOU\n(11)\nHOU\n(10)\nHOU\n(14)\nHOU\n(8)\nHOU\n(9)\nHOU\n(11)\nHOU\n(12)\nHOU\n(13)\nHOU\n(13)\nHOU\n(13)\nHOU\n(10)\nHOU\n(4)\nHOU\n(8)\nHOU\n(13)\nHOU\n(13)\nHOU\n(12)\nHOU\n(12)\nHOU\n(10)\nHOU\n(12)\nHOU\n(10)\nHOU\n(11)\nHOU\n(11)\nHOU\n(12)\nHOU\n(10)\nHOU\n(12)\nHOU\n(10)\nHOU\n(4)\nHOU\n(10)\nHOU\n(11)\nBAL\n(4)\nHOU\n(7)\nHOU\n(11)\nHOU\n(6)\nHOU\n(8)\nHOU\n(8)\nHOU\n(14)\nHOU\n(11)\nHOU\n(4)\nBAL\n(11)\nHOU\n(8)\nHOU\n(9)\nHOU\n(11)\nHOU\n(9)\nHOU\n(10)\nHOU\n(5)\nHOU\n(12)\nHOU\n(10)\nHOU\n(9)\nHOU\n(10)\nHOU\n(11)\nHOU\n(11)\nHOU\n(10)\nHOU\n(9)\nBAL\n(7)\nHOU\n(9)\nLAR\n(13)\nLAR\n(12)\nLAR\n(1)\nLAR\n(3)\nLAR\n(4)\nGB\n(5)\nGB\n(3)\nLAR\n(1)\nLAR\n(1)\nLAR\n(11)\nLAR\n(9)\nLAR\n(16)\nLAR\n(15)\nGB\n(2)\nLAR\n(1)\nLAR\n(5)\nLAR\n(15)\nLAR\n(3)\nLAR\n(2)\nLAR\n(4)\nLAR\n(4)\nLAR\n(9)\nLAR\n(15)\nGB\n(7)\nLAR\n(16)\nLAR\n(3)\nLAR\n(5)\nLAR\n(4)\nLAR\n(9)\nGB\n(1)\nGB\n(3)\nLAR\n(16)\nLAR\n(6)\nLAR\n(2)\nGB\n(7)\nGB\n(10)\nGB\n(2)\nLAR\n(8)\nGB\n(3)\nGB\n(3)\nLAR\n(5)\nLAR\n(9)\nGB\n(2)\nGB\n(9)\nGB\n(5)\nLAR\n(6)\nLAR\n(1)\nLAR\n(5)\nGB\n(16)\nGB\n(16)\nGB\n(1)\nLAR\n(8)\nLAR\n(13)\nLAR\n(14)\nGB\n(4)\nGB\n(3)\nGB\n(10)\nLAR\n(14)\nGB\n(1)\nGB\n(6)\nGB\n(16)\nLAR\n(8)\nGB\n(6)\nGB\n(4)\nGB\n(2)\nGB\n(16)\nGB\n(1)\nGB\n(16)\nGB\n(14)\nGB\n(14)\nGB\n(16)\nGB\n(16)\nCHI\n(7)\nCHI\n(16)\nCHI\n(12)\nCHI\n(10)\nDET\n(2)\nDET\n(1)\nCHI\n(13)\nCHI\n(6)\nCHI\n(10)\nCHI\n(2)\nCHI\n(5)\nDET\n(2)\nCHI\n(10)\nDET\n(3)\nCHI\n(15)\nDET\n(6)\nCHI\n(3)\nDET\n(2)\nCHI\n(3)\nCHI\n(14)\nCHI\n(1)\nCHI\n(1)\nCHI\n(4)\nCHI\n(2)\nCHI\n(14)\nDET\n(2)\nCHI\n(2)\nCHI\n(12)\nDET\n(15)\nCHI\n(4)\nCHI\n(2)\nDET\n(2)\nDET\n(1)\nDET\n(3)\nDET\n(4)\nCHI\n(10)\nDET\n(3)\nCHI\n(1)\nCHI\n(5)\nCHI\n(3)\nCHI\n(9)\nCHI\n(3)\nDET\n(5)\nCHI\n(5)\nDET\n(1)\nDET\n(2)\nDET\n(2)\nCHI\n(16)\nDET\n(3)\nCHI\n(5)\nCHI\n(6)\nCHI\n(12)\nDET\n(4)\nDET\n(2)\nCHI\n(8)\nCHI\n(15)\nCHI\n(2)\nCHI\n(2)\nDET\n(9)\nDET\n(9)\nDET\n(10)\nDET\n(12)\nCHI\n(5)\nDET\n(7)\nDET\n(16)\nCHI\n(9)\nCHI\n(16)\nDET\n(13)\nDET\n(2)\nDET\n(1)\nCHI\n(1)\nDET\n(16)\nCHI\n(13)\nDET\n(12)\nDET\n(10)\nCHI\n(15)\nDET\n(2)\nDET\n(16)\nDET\n(15)\nCHI\n(1)\nDET\n(13)\nDET\n(13)\nDET\n(15)\nPHI\n(9)\nDAL\n(15)\nDAL\n(10)\nPHI\n(3)\nDAL\n(3)\nDAL\n(11)\nDAL\n(3)\nDAL\n(15)\nDAL\n(13)\nPHI\n(15)\nDAL\n(14)\nDAL\n(11)\nDAL\n(9)\nDAL\n(16)\nDAL\n(14)\nDAL\n(12)\nDAL\n(12)\nDAL\n(10)\nDAL\n(14)\nDAL\n(12)\nDAL\n(11)\nDAL\n(11)\nDAL\n(13)\nDAL\n(14)\nDAL\n(15)\nDAL\n(12)\nDAL\n(7)\nDAL\n(11)\nDAL\n(14)\nDAL\n(14)\nDAL\n(14)\nDAL\n(12)\nDAL\n(11)\nDAL\n(13)\nDAL\n(14)\nDAL\n(5)\nDAL\n(14)\nDAL\n(12)\nDAL\n(6)\nDAL\n(14)\nDAL\n(12)\nDAL\n(16)\nDAL\n(16)\nDAL\n(15)\nDAL\n(16)\nDAL\n(16)\nDAL\n(11)\nDAL\n(3)\nDAL\n(12)\nDAL\n(13)\nDAL\n(14)\nDAL\n(13)\nDAL\n(9)\nDAL\n(14)\nDAL\n(5)\nDAL\n(11)\nDAL\n(14)\nDAL\n(6)\nDAL\n(7)\nDAL\n(11)\nDAL\n(16)\nDAL\n(11)\nDAL\n(10)\nDAL\n(14)\nDAL\n(15)\nDAL\n(15)\nDAL\n(15)\nDAL\n(15)\nDAL\n(11)\nDAL\n(11)\nDAL\n(16)\nDAL\n(14)\nDAL\n(15)\nDAL\n(12)\nDAL\n(16)\nDAL\n(16)\nDAL\n(14)\nDAL\n(14)\nDAL\n(16)\nDAL\n(15)\nDAL\n(14)\nDAL\n(13)\nDAL\n(12)\nDAL\n(12)\nDAL\n(14)\nBUF\n(10)\nBUF\n(14)\nBUF\n(7)\nBUF\n(5)\nBUF\n(9)\nBUF\n(12)\nBUF\n(5)\nBUF\n(12)\nBUF\n(10)\nKC\n(5)\nBUF\n(4)\nKC\n(6)\nBUF\n(12)\nBUF\n(8)\nBUF\n(15)\nBUF\n(13)\nBUF\n(5)\nBUF\n(4)\nBUF\n(4)\nBUF\n(6)\nBUF\n(4)\nBUF\n(5)\nBUF\n(5)\nBUF\n(7)\nBUF\n(6)\nBUF\n(13)\nBUF\n(8)\nBUF\n(1)\nBUF\n(10)\nBUF\n(13)\nBUF\n(5)\nBUF\n(3)\nBUF\n(6)\nBUF\n(2)\nBUF\n(11)\nBUF\n(6)\nBUF\n(3)\nKC\n(1)\nBUF\n(3)\nKC\n(4)\nBUF\n(5)\nBUF\n(5)\nBUF\n(9)\nBUF\n(4)\nBUF\n(1)\nBUF\n(15)\nBUF\n(15)\nBUF\n(3)\nKC\n(1)\nBUF\n(9)\nBUF\n(10)\nBUF\n(4)\nKC\n(4)\nKC\n(11)\nBUF\n(9)\nKC\n(4)\nKC\n(10)\nBUF\n(13)\nBUF\n(4)\nBUF\n(5)\nBUF\n(13)\nBUF\n(12)\nKC\n(3)\nBUF\n(6)\nKC\n(4)\nKC\n(4)\nBUF\n(14)\nKC\n(5)\nBUF\n(14)\nBUF\n(3)\nKC\n(16)\nBUF\n(2)\nKC\n(4)\nBUF\n(9)\nKC\n(4)\nKC\n(15)\nKC\n(7)\nKC\n(3)\nKC\n(13)\nKC\n(15)\nKC\n(14)\nKC\n(13)\nKC\n(12)\nKC\n(11)\nKC\n(11)\nBUF\n(13)\nPIT\n(12)\nPIT\n(13)\nDEN\n(6)\nPIT\n(9)\nDEN\n(13)\nDEN\n(8)\nDEN\n(8)\nDEN\n(16)\nPIT\n(2)\nPIT\n(4)\nDEN\n(7)\nPIT\n(4)\nDEN\n(5)\nDEN\n(7)\nDEN\n(1)\nDEN\n(12)\nDEN\n(10)\nDEN\n(8)\nDEN\n(9)\nDEN\n(4)\nDEN\n(13)\nDEN\n(8)\nDEN\n(8)\nDEN\n(10)\nDEN\n(7)\nDEN\n(16)\nDEN\n(10)\nDEN\n(10)\nDEN\n(9)\nPIT\n(12)\nDEN\n(7)\nDEN\n(8)\nDEN\n(5)\nDEN\n(12)\nDEN\n(6)\nDEN\n(5)\nDEN\n(15)\nDEN\n(8)\nDEN\n(16)\nDEN\n(15)\nDEN\n(4)\nDEN\n(6)\nDEN\n(10)\nDEN\n(12)\nPIT\n(4)\nDEN\n(14)\nDEN\n(14)\nDEN\n(15)\nPIT\n(4)\nDEN\n(15)\nDEN\n(12)\nDEN\n(7)\nDEN\n(8)\nDEN\n(13)\nDEN\n(13)\nDEN\n(13)\nDEN\n(14)\nDEN\n(12)\nDEN\n(8)\nDEN\n(11)\nDEN\n(12)\nDEN\n(14)\nDEN\n(9)\nDEN\n(9)\nDEN\n(6)\nDEN\n(9)\nDEN\n(13)\nDEN\n(16)\nDEN\n(13)\nDEN\n(9)\nDEN\n(10)\nDEN\n(14)\nDEN\n(13)\nDEN\n(7)\nDEN\n(16)\nDEN\n(14)\nDEN\n(11)\nDEN\n(11)\nDEN\n(12)\nDEN\n(13)\nDEN\n(13)\nDEN\n(12)\nPIT\n(11)\nDEN\n(10)\nDEN\n(14)\nDEN\n(12)"
+      "ts": "2026-11-29T22:54:03.606552Z",
+      "text": "Weekly Standings\nSanitized observations\nSUN\nNE\nLAC\nSUN\nWAS\nARI\nSUN\nSEA\nSF\nSUN\nNO\nCIN\nSUN\nNYG\nIND\nSUN\nNYJ\nMIA\nSUN\nATL\nMIN\nSUN\nTEN\nJAX\nSUN\nBAL\nHOU\nSUN\nLV\nCLE\nSUN\nGB\nLAR\nSUN\nCHI\nDET\nSUN\nPHI\nDAL\nSUN\nKC\nBUF\nSUN\nDEN\nPIT\nSUN\nCAR\nTB\nNE\n(4)\nNE\n(16)\nNE\n(6)\nNE\n(8)\nNE\n(4)\nNE\n(13)\nNE\n(11)\nNE\n(5)\nNE\n(5)\nNE\n(7)\nNE\n(8)\nNE\n(4)\nNE\n(10)\nNE\n(6)\nNE\n(6)\nNE\n(8)\nNE\n(6)\nLAC\n(2)\nLAC\n(3)\nNE\n(4)\nNE\n(5)\nNE\n(11)\nNE\n(4)\nNE\n(3)\nNE\n(10)\nNE\n(7)\nNE\n(4)\nNE\n(1)\nNE\n(4)\nNE\n(1)\nNE\n(5)\nNE\n(8)\nNE\n(8)\nNE\n(4)\nNE\n(7)\nNE\n(7)\nLAC\n(5)\nNE\n(14)\nNE\n(5)\nNE\n(4)\nLAC\n(2)\nLAC\n(7)\nNE\n(4)\nNE\n(2)\nNE\n(1)\nLAC\n(1)\nNE\n(15)\nLAC\n(1)\nNE\n(3)\nNE\n(2)\nNE\n(9)\nLAC\n(1)\nNE\n(10)\nNE\n(2)\nLAC\n(1)\nNE\n(5)\nNE\n(9)\nLAC\n(2)\nLAC\n(3)\nLAC\n(2)\nNE\n(4)\nNE\n(1)\nNE\n(6)\nLAC\n(6)\nLAC\n(3)\nLAC\n(3)\nNE\n(5)\nLAC\n(2)\nNE\n(5)\nNE\n(3)\nNE\n(7)\nLAC\n(3)\nNE\n(2)\nNE\n(7)\nNE\n(4)\nLAC\n(5)\nLAC\n(2)\nLAC\n(6)\nLAC\n(4)\nLAC\n(1)\nLAC\n(6)\nNE\n(5)\nLAC\n(4)\nNE\n(7)\nLAC\n(4)\nARI\n(3)\nWAS\n(2)\nWAS\n(5)\nWAS\n(5)\nWAS\n(3)\nWAS\n(7)\nWAS\n(8)\nWAS\n(4)\nARI\n(1)\nWAS\n(9)\nWAS\n(7)\nWAS\n(15)\nWAS\n(8)\nWAS\n(12)\nWAS\n(12)\nWAS\n(10)\nWAS\n(5)\nWAS\n(6)\nWAS\n(13)\nWAS\n(6)\nWAS\n(4)\nARI\n(7)\nWAS\n(11)\nWAS\n(9)\nARI\n(6)\nWAS\n(12)\nWAS\n(12)\nWAS\n(13)\nWAS\n(12)\nWAS\n(12)\nWAS\n(15)\nWAS\n(7)\nWAS\n(7)\nWAS\n(5)\nWAS\n(6)\nWAS\n(6)\nWAS\n(10)\nWAS\n(9)\nWAS\n(4)\nWAS\n(7)\nWAS\n(5)\nWAS\n(6)\nWAS\n(3)\nWAS\n(9)\nWAS\n(11)\nWAS\n(12)\nWAS\n(6)\nWAS\n(13)\nWAS\n(15)\nWAS\n(12)\nWAS\n(12)\nWAS\n(13)\nWAS\n(13)\nWAS\n(8)\nWAS\n(11)\nWAS\n(4)\nWAS\n(7)\nWAS\n(8)\nWAS\n(9)\nWAS\n(13)\nWAS\n(7)\nWAS\n(5)\nWAS\n(5)\nWAS\n(5)\nWAS\n(12)\nWAS\n(12)\nWAS\n(4)\nWAS\n(7)\nWAS\n(8)\nWAS\n(8)\nWAS\n(6)\nWAS\n(10)\nWAS\n(12)\nWAS\n(6)\nWAS\n(12)\nWAS\n(4)\nWAS\n(11)\nWAS\n(5)\nWAS\n(8)\nWAS\n(13)\nWAS\n(5)\nARI\n(4)\nWAS\n(3)\nWAS\n(6)\nWAS\n(3)\nSEA\n(13)\nSF\n(6)\nSF\n(4)\nSF\n(7)\nSF\n(13)\nSF\n(6)\nSF\n(10)\nSF\n(3)\nSF\n(6)\nSEA\n(3)\nSEA\n(3)\nSEA\n(5)\nSF\n(6)\nSEA\n(4)\nSEA\n(2)\nSEA\n(7)\nSF\n(3)\nSF\n(5)\nSF\n(6)\nSF\n(3)\nSEA\n(3)\nSEA\n(6)\nSF\n(2)\nSF\n(5)\nSF\n(14)\nSF\n(6)\nSF\n(10)\nSF\n(7)\nSF\n(9)\nSF\n(3)\nSEA\n(1)\nSF\n(6)\nSF\n(13)\nSF\n(13)\nSF\n(5)\nSF\n(5)\nSF\n(2)\nSEA\n(3)\nSF\n(3)\nSF\n(9)\nSF\n(4)\nSF\n(5)\nSF\n(10)\nSF\n(7)\nSF\n(2)\nSF\n(4)\nSF\n(12)\nSF\n(8)\nSEA\n(8)\nSF\n(7)\nSEA\n(2)\nSF\n(3)\nSF\n(6)\nSF\n(6)\nSF\n(6)\nSF\n(3)\nSF\n(10)\nSF\n(5)\nSF\n(11)\nSF\n(7)\nSF\n(15)\nSF\n(13)\nSF\n(4)\nSF\n(4)\nSF\n(7)\nSF\n(9)\nSF\n(13)\nSF\n(10)\nSEA\n(3)\nSF\n(2)\nSF\n(5)\nSF\n(7)\nSF\n(9)\nSF\n(5)\nSF\n(7)\nSF\n(3)\nSF\n(15)\nSF\n(15)\nSF\n(7)\nSF\n(2)\nSF\n(4)\nSF\n(3)\nSEA\n(2)\nSF\n(5)\nSF\n(2)\nCIN\n(16)\nCIN\n(15)\nCIN\n(12)\nCIN\n(15)\nCIN\n(12)\nCIN\n(14)\nCIN\n(16)\nCIN\n(11)\nCIN\n(15)\nCIN\n(11)\nCIN\n(11)\nCIN\n(16)\nCIN\n(14)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(11)\nCIN\n(11)\nCIN\n(14)\nCIN\n(12)\nCIN\n(11)\nCIN\n(14)\nCIN\n(16)\nCIN\n(15)\nCIN\n(16)\nCIN\n(14)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(14)\nCIN\n(14)\nCIN\n(15)\nCIN\n(11)\nCIN\n(13)\nCIN\n(13)\nCIN\n(15)\nCIN\n(16)\nCIN\n(11)\nCIN\n(12)\nCIN\n(15)\nCIN\n(14)\nCIN\n(16)\nCIN\n(14)\nCIN\n(14)\nCIN\n(15)\nCIN\n(11)\nCIN\n(15)\nCIN\n(14)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(16)\nCIN\n(15)\nCIN\n(14)\nCIN\n(15)\nCIN\n(13)\nCIN\n(15)\nCIN\n(15)\nCIN\n(15)\nCIN\n(13)\nCIN\n(16)\nCIN\n(12)\nCIN\n(12)\nCIN\n(15)\nCIN\n(13)\nCIN\n(14)\nCIN\n(15)\nCIN\n(16)\nCIN\n(11)\nCIN\n(12)\nCIN\n(13)\nCIN\n(10)\nCIN\n(13)\nCIN\n(13)\nCIN\n(11)\nCIN\n(14)\nCIN\n(13)\nCIN\n(12)\nCIN\n(15)\nCIN\n(12)\nCIN\n(11)\nCIN\n(8)\nCIN\n(10)\nCIN\n(10)\nNYG\n(8)\nNYG\n(11)\nNYG\n(10)\nNYG\n(14)\nNYG\n(14)\nNYG\n(10)\nNYG\n(14)\nNYG\n(9)\nNYG\n(11)\nNYG\n(13)\nNYG\n(15)\nNYG\n(9)\nNYG\n(7)\nNYG\n(13)\nNYG\n(9)\nNYG\n(13)\nNYG\n(12)\nNYG\n(8)\nNYG\n(12)\nNYG\n(11)\nNYG\n(9)\nNYG\n(8)\nNYG\n(9)\nNYG\n(14)\nIND\n(5)\nNYG\n(15)\nNYG\n(13)\nNYG\n(11)\nNYG\n(13)\nNYG\n(10)\nNYG\n(13)\nNYG\n(11)\nNYG\n(11)\nNYG\n(8)\nNYG\n(11)\nNYG\n(11)\nNYG\n(12)\nNYG\n(12)\nNYG\n(9)\nNYG\n(13)\nNYG\n(14)\nNYG\n(9)\nNYG\n(6)\nNYG\n(15)\nNYG\n(8)\nNYG\n(11)\nNYG\n(8)\nNYG\n(10)\nIND\n(5)\nNYG\n(13)\nNYG\n(4)\nNYG\n(9)\nNYG\n(7)\nNYG\n(12)\nNYG\n(12)\nNYG\n(10)\nNYG\n(12)\nNYG\n(11)\nNYG\n(10)\nNYG\n(12)\nNYG\n(12)\nNYG\n(15)\nNYG\n(10)\nNYG\n(10)\nNYG\n(9)\nNYG\n(10)\nNYG\n(12)\nNYG\n(6)\nNYG\n(12)\nNYG\n(14)\nNYG\n(10)\nNYG\n(9)\nNYG\n(13)\nNYG\n(11)\nNYG\n(8)\nNYG\n(9)\nNYG\n(7)\nNYG\n(8)\nNYG\n(10)\nNYG\n(6)\nNYG\n(10)\nNYG\n(9)\nNYG\n(6)\nIND\n(15)\nNYG\n(8)\nNYJ\n(5)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(10)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(6)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(4)\nNYJ\n(12)\nNYJ\n(3)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(8)\nNYJ\n(9)\nNYJ\n(9)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(9)\nMIA\n(8)\nNYJ\n(2)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(11)\nNYJ\n(11)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(9)\nNYJ\n(11)\nNYJ\n(10)\nNYJ\n(3)\nNYJ\n(7)\nNYJ\n(10)\nNYJ\n(10)\nNYJ\n(7)\nNYJ\n(10)\nNYJ\n(8)\nNYJ\n(6)\nNYJ\n(7)\nNYJ\n(8)\nMIA\n(5)\nNYJ\n(11)\nNYJ\n(6)\nNYJ\n(7)\nNYJ\n(7)\nNYJ\n(6)\nNYJ\n(4)\nNYJ\n(9)\nNYJ\n(5)\nNYJ\n(7)\nMIA\n(5)\nNYJ\n(3)\nNYJ\n(7)\nNYJ\n(8)\nMIA\n(3)\nNYJ\n(10)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(8)\nNYJ\n(7)\nNYJ\n(9)\nNYJ\n(9)\nNYJ\n(6)\nNYJ\n(16)\nMIA\n(1)\nMIA\n(4)\nMIA\n(6)\nNYJ\n(7)\nNYJ\n(8)\nNYJ\n(8)\nNYJ\n(1)\nNYJ\n(10)\nNYJ\n(5)\nNYJ\n(8)\nNYJ\n(10)\nNYJ\n(7)\nNYJ\n(3)\nNYJ\n(5)\nNYJ\n(9)\nNYJ\n(8)\nNYJ\n(5)\nMIA\n(16)\nMIA\n(7)\nMIN\n(14)\nMIN\n(7)\nMIN\n(8)\nMIN\n(11)\nMIN\n(15)\nMIN\n(16)\nMIN\n(13)\nMIN\n(7)\nMIN\n(13)\nMIN\n(12)\nMIN\n(10)\nMIN\n(14)\nMIN\n(12)\nMIN\n(14)\nMIN\n(11)\nMIN\n(14)\nMIN\n(8)\nMIN\n(10)\nMIN\n(11)\nMIN\n(16)\nMIN\n(7)\nMIN\n(12)\nMIN\n(13)\nMIN\n(12)\nMIN\n(13)\nMIN\n(16)\nMIN\n(14)\nMIN\n(12)\nMIN\n(14)\nMIN\n(13)\nMIN\n(9)\nMIN\n(9)\nMIN\n(14)\nMIN\n(6)\nMIN\n(9)\nMIN\n(9)\nMIN\n(14)\nMIN\n(11)\nMIN\n(7)\nMIN\n(14)\nMIN\n(3)\nMIN\n(15)\nMIN\n(14)\nMIN\n(10)\nMIN\n(9)\nMIN\n(13)\nMIN\n(14)\nMIN\n(12)\nMIN\n(2)\nMIN\n(10)\nMIN\n(11)\nMIN\n(10)\nMIN\n(15)\nMIN\n(13)\nMIN\n(13)\nMIN\n(7)\nMIN\n(14)\nMIN\n(7)\nMIN\n(14)\nMIN\n(11)\nMIN\n(16)\nMIN\n(14)\nMIN\n(8)\nMIN\n(8)\nMIN\n(13)\nMIN\n(15)\nMIN\n(11)\nMIN\n(12)\nMIN\n(13)\nMIN\n(13)\nMIN\n(11)\nMIN\n(12)\nMIN\n(16)\nMIN\n(9)\nMIN\n(14)\nMIN\n(7)\nMIN\n(9)\nMIN\n(12)\nMIN\n(9)\nMIN\n(9)\nMIN\n(8)\nMIN\n(7)\nMIN\n(16)\nMIN\n(8)\nMIN\n(6)\nJAX\n(11)\nJAX\n(14)\nJAX\n(7)\nJAX\n(9)\nJAX\n(16)\nJAX\n(15)\nJAX\n(12)\nJAX\n(6)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(2)\nJAX\n(11)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(7)\nJAX\n(16)\nJAX\n(16)\nJAX\n(14)\nJAX\n(6)\nJAX\n(16)\nJAX\n(14)\nJAX\n(16)\nJAX\n(15)\nJAX\n(13)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(15)\nJAX\n(16)\nJAX\n(14)\nJAX\n(8)\nJAX\n(8)\nJAX\n(16)\nTEN\n(1)\nJAX\n(6)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(15)\nJAX\n(6)\nJAX\n(4)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(14)\nJAX\n(16)\nJAX\n(15)\nTEN\n(6)\nJAX\n(15)\nJAX\n(16)\nJAX\n(16)\nJAX\n(16)\nJAX\n(5)\nJAX\n(11)\nJAX\n(7)\nJAX\n(7)\nJAX\n(16)\nJAX\n(14)\nJAX\n(6)\nJAX\n(16)\nJAX\n(11)\nJAX\n(12)\nJAX\n(15)\nJAX\n(15)\nJAX\n(15)\nJAX\n(8)\nJAX\n(15)\nJAX\n(6)\nJAX\n(8)\nJAX\n(16)\nJAX\n(14)\nJAX\n(14)\nJAX\n(7)\nJAX\n(6)\nJAX\n(15)\nJAX\n(3)\nJAX\n(5)\nHOU\n(15)\nHOU\n(4)\nHOU\n(11)\nHOU\n(6)\nHOU\n(6)\nHOU\n(11)\nHOU\n(15)\nHOU\n(10)\nHOU\n(14)\nHOU\n(14)\nHOU\n(13)\nHOU\n(11)\nHOU\n(13)\nHOU\n(10)\nHOU\n(14)\nBAL\n(4)\nHOU\n(10)\nHOU\n(9)\nHOU\n(10)\nHOU\n(8)\nHOU\n(10)\nHOU\n(13)\nHOU\n(8)\nHOU\n(11)\nHOU\n(12)\nHOU\n(8)\nHOU\n(9)\nHOU\n(10)\nHOU\n(10)\nHOU\n(11)\nHOU\n(10)\nHOU\n(13)\nHOU\n(4)\nHOU\n(10)\nHOU\n(12)\nHOU\n(12)\nHOU\n(9)\nHOU\n(13)\nHOU\n(10)\nHOU\n(10)\nHOU\n(10)\nHOU\n(11)\nHOU\n(7)\nHOU\n(13)\nHOU\n(12)\nHOU\n(10)\nHOU\n(10)\nHOU\n(11)\nHOU\n(13)\nHOU\n(11)\nHOU\n(13)\nHOU\n(14)\nHOU\n(8)\nHOU\n(11)\nHOU\n(8)\nHOU\n(11)\nHOU\n(11)\nHOU\n(12)\nHOU\n(12)\nHOU\n(10)\nHOU\n(6)\nHOU\n(8)\nHOU\n(11)\nBAL\n(11)\nHOU\n(4)\nBAL\n(4)\nHOU\n(10)\nHOU\n(8)\nHOU\n(14)\nHOU\n(4)\nHOU\n(9)\nHOU\n(11)\nHOU\n(8)\nHOU\n(12)\nHOU\n(9)\nHOU\n(10)\nHOU\n(5)\nHOU\n(9)\nHOU\n(11)\nHOU\n(10)\nHOU\n(11)\nHOU\n(10)\nBAL\n(7)\nHOU\n(9)\nHOU\n(9)\nLAR\n(12)\nLAR\n(4)\nLAR\n(11)\nLAR\n(1)\nLAR\n(16)\nLAR\n(9)\nGB\n(5)\nLAR\n(1)\nLAR\n(13)\nLAR\n(9)\nLAR\n(3)\nGB\n(3)\nLAR\n(4)\nLAR\n(15)\nLAR\n(1)\nLAR\n(15)\nLAR\n(16)\nGB\n(3)\nLAR\n(15)\nLAR\n(9)\nLAR\n(1)\nLAR\n(3)\nLAR\n(5)\nLAR\n(2)\nLAR\n(4)\nGB\n(2)\nLAR\n(2)\nGB\n(10)\nGB\n(3)\nGB\n(1)\nGB\n(7)\nGB\n(16)\nLAR\n(5)\nLAR\n(6)\nGB\n(2)\nLAR\n(8)\nLAR\n(8)\nLAR\n(16)\nLAR\n(5)\nLAR\n(1)\nLAR\n(3)\nGB\n(7)\nGB\n(3)\nLAR\n(6)\nLAR\n(4)\nLAR\n(9)\nGB\n(9)\nGB\n(2)\nLAR\n(13)\nGB\n(16)\nGB\n(5)\nLAR\n(14)\nGB\n(4)\nLAR\n(5)\nGB\n(1)\nLAR\n(8)\nLAR\n(14)\nGB\n(10)\nGB\n(16)\nGB\n(6)\nGB\n(3)\nGB\n(1)\nGB\n(16)\nGB\n(6)\nGB\n(2)\nGB\n(1)\nGB\n(4)\nGB\n(16)\nGB\n(14)\nGB\n(14)\nGB\n(16)\nGB\n(16)\nCHI\n(7)\nCHI\n(10)\nCHI\n(16)\nCHI\n(13)\nCHI\n(10)\nDET\n(2)\nCHI\n(15)\nDET\n(2)\nCHI\n(6)\nCHI\n(5)\nCHI\n(12)\nDET\n(3)\nDET\n(1)\nCHI\n(10)\nDET\n(2)\nCHI\n(14)\nCHI\n(14)\nCHI\n(2)\nCHI\n(2)\nDET\n(15)\nCHI\n(5)\nDET\n(6)\nCHI\n(4)\nDET\n(2)\nDET\n(2)\nCHI\n(1)\nCHI\n(3)\nCHI\n(1)\nCHI\n(2)\nCHI\n(3)\nCHI\n(1)\nCHI\n(9)\nCHI\n(16)\nDET\n(1)\nDET\n(3)\nCHI\n(5)\nCHI\n(15)\nDET\n(2)\nCHI\n(12)\nDET\n(3)\nDET\n(9)\nDET\n(5)\nCHI\n(10)\nCHI\n(2)\nDET\n(2)\nCHI\n(4)\nCHI\n(12)\nDET\n(4)\nDET\n(3)\nDET\n(2)\nDET\n(1)\nCHI\n(5)\nCHI\n(3)\nDET\n(9)\nCHI\n(2)\nDET\n(4)\nCHI\n(6)\nCHI\n(3)\nDET\n(10)\nDET\n(12)\nDET\n(16)\nCHI\n(16)\nCHI\n(8)\nCHI\n(2)\nDET\n(16)\nDET\n(13)\nDET\n(7)\nCHI\n(9)\nCHI\n(1)\nDET\n(1)\nCHI\n(5)\nDET\n(2)\nCHI\n(15)\nCHI\n(13)\nDET\n(10)\nDET\n(2)\nDET\n(12)\nDET\n(16)\nDET\n(15)\nDET\n(13)\nCHI\n(1)\nDET\n(13)\nDET\n(15)\nPHI\n(9)\nPHI\n(3)\nDAL\n(15)\nDAL\n(3)\nDAL\n(9)\nDAL\n(3)\nDAL\n(14)\nDAL\n(12)\nDAL\n(15)\nDAL\n(14)\nDAL\n(10)\nDAL\n(16)\nDAL\n(11)\nDAL\n(13)\nDAL\n(11)\nDAL\n(15)\nDAL\n(12)\nPHI\n(15)\nDAL\n(7)\nDAL\n(14)\nDAL\n(15)\nDAL\n(12)\nDAL\n(13)\nDAL\n(3)\nDAL\n(10)\nDAL\n(11)\nDAL\n(14)\nDAL\n(11)\nDAL\n(14)\nDAL\n(12)\nDAL\n(12)\nDAL\n(12)\nDAL\n(12)\nDAL\n(16)\nDAL\n(16)\nDAL\n(13)\nDAL\n(6)\nDAL\n(14)\nDAL\n(11)\nDAL\n(9)\nDAL\n(13)\nDAL\n(11)\nDAL\n(16)\nDAL\n(5)\nDAL\n(14)\nDAL\n(5)\nDAL\n(14)\nDAL\n(11)\nDAL\n(14)\nDAL\n(14)\nDAL\n(12)\nDAL\n(11)\nDAL\n(14)\nDAL\n(16)\nDAL\n(16)\nDAL\n(6)\nDAL\n(14)\nDAL\n(13)\nDAL\n(14)\nDAL\n(11)\nDAL\n(10)\nDAL\n(15)\nDAL\n(15)\nDAL\n(11)\nDAL\n(7)\nDAL\n(15)\nDAL\n(11)\nDAL\n(15)\nDAL\n(15)\nDAL\n(14)\nDAL\n(16)\nDAL\n(14)\nDAL\n(16)\nDAL\n(11)\nDAL\n(14)\nDAL\n(12)\nDAL\n(14)\nDAL\n(16)\nDAL\n(16)\nDAL\n(15)\nDAL\n(14)\nDAL\n(12)\nDAL\n(13)\nDAL\n(12)\nDAL\n(14)\nBUF\n(10)\nBUF\n(9)\nBUF\n(14)\nBUF\n(12)\nBUF\n(8)\nBUF\n(12)\nBUF\n(5)\nBUF\n(13)\nBUF\n(8)\nBUF\n(10)\nKC\n(6)\nBUF\n(7)\nBUF\n(15)\nBUF\n(5)\nKC\n(5)\nBUF\n(12)\nBUF\n(13)\nBUF\n(4)\nBUF\n(4)\nBUF\n(1)\nBUF\n(13)\nBUF\n(1)\nBUF\n(5)\nBUF\n(7)\nKC\n(1)\nBUF\n(4)\nBUF\n(5)\nBUF\n(6)\nBUF\n(5)\nBUF\n(6)\nBUF\n(4)\nBUF\n(3)\nBUF\n(5)\nBUF\n(9)\nBUF\n(15)\nBUF\n(15)\nBUF\n(11)\nKC\n(4)\nBUF\n(13)\nBUF\n(3)\nKC\n(11)\nBUF\n(10)\nBUF\n(13)\nBUF\n(4)\nBUF\n(3)\nBUF\n(3)\nKC\n(4)\nBUF\n(5)\nBUF\n(10)\nBUF\n(6)\nKC\n(1)\nBUF\n(6)\nBUF\n(2)\nBUF\n(4)\nBUF\n(9)\nBUF\n(12)\nBUF\n(4)\nBUF\n(9)\nKC\n(4)\nBUF\n(5)\nKC\n(3)\nBUF\n(6)\nBUF\n(14)\nBUF\n(14)\nKC\n(10)\nBUF\n(5)\nBUF\n(9)\nBUF\n(3)\nKC\n(4)\nKC\n(5)\nKC\n(4)\nBUF\n(2)\nKC\n(4)\nKC\n(15)\nKC\n(16)\nKC\n(13)\nKC\n(4)\nKC\n(3)\nKC\n(15)\nKC\n(7)\nKC\n(14)\nKC\n(13)\nKC\n(11)\nKC\n(12)\nKC\n(11)\nBUF\n(13)\nPIT\n(12)\nDEN\n(13)\nPIT\n(13)\nDEN\n(16)\nDEN\n(7)\nDEN\n(8)\nPIT\n(9)\nDEN\n(12)\nDEN\n(10)\nPIT\n(2)\nPIT\n(4)\nDEN\n(6)\nDEN\n(1)\nDEN\n(8)\nPIT\n(4)\nDEN\n(5)\nDEN\n(16)\nDEN\n(13)\nDEN\n(7)\nDEN\n(10)\nPIT\n(12)\nPIT\n(4)\nDEN\n(10)\nDEN\n(10)\nPIT\n(4)\nDEN\n(9)\nDEN\n(8)\nDEN\n(4)\nDEN\n(8)\nDEN\n(7)\nDEN\n(8)\nDEN\n(16)\nDEN\n(6)\nDEN\n(15)\nDEN\n(14)\nDEN\n(14)\nDEN\n(6)\nDEN\n(15)\nDEN\n(12)\nDEN\n(15)\nDEN\n(13)\nDEN\n(12)\nDEN\n(12)\nDEN\n(12)\nDEN\n(15)\nDEN\n(8)\nDEN\n(13)\nDEN\n(7)\nDEN\n(9)\nDEN\n(5)\nDEN\n(8)\nDEN\n(5)\nDEN\n(12)\nDEN\n(7)\nDEN\n(10)\nDEN\n(14)\nDEN\n(8)\nDEN\n(13)\nDEN\n(8)\nDEN\n(4)\nDEN\n(9)\nDEN\n(9)\nDEN\n(13)\nDEN\n(13)\nDEN\n(14)\nDEN\n(11)\nDEN\n(7)\nDEN\n(9)\nDEN\n(9)\nDEN\n(16)\nDEN\n(13)\nDEN\n(14)\nDEN\n(6)\nDEN\n(14)\nDEN\n(10)\nDEN\n(12)\nDEN\n(16)\nDEN\n(11)\nDEN\n(13)\nDEN\n(11)\nDEN\n(13)\nDEN\n(12)\nDEN\n(10)\nPIT\n(11)\nDEN\n(14)\nDEN\n(12)"
     }
   ]
 }
