@@ -5,20 +5,20 @@
   "week": 13,
   "slateSize": 14,
   "poolSize": 94,
-  "exportedAt": "2026-12-03T05:24:21.979889Z",
+  "exportedAt": "2026-12-03T07:39:22.068661Z",
   "source": "Automated local CBS browser capture",
   "privacy": "Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.",
   "confidenceStatus": "unsubmitted",
   "cardIntentConfirmed": false,
   "cardIntentSource": null,
   "confidenceSource": "CBS Picks status",
-  "marketCapturedAt": "2026-12-03T05:24:21.979848Z",
+  "marketCapturedAt": "2026-12-03T07:39:22.068616Z",
   "marketSource": "CBS Sports odds \u2014 Week 13",
   "market": [
     {
       "away": "KC",
       "home": "LAR",
-      "awayML": -121,
+      "awayML": -120,
       "homeML": 108,
       "total": 43.0
     },
@@ -39,7 +39,7 @@
     {
       "away": "CIN",
       "home": "CLE",
-      "awayML": -332,
+      "awayML": -333,
       "homeML": 310,
       "total": 42.2
     },
@@ -67,7 +67,7 @@
     {
       "away": "LAC",
       "home": "TB",
-      "awayML": 251,
+      "awayML": 250,
       "homeML": -303,
       "total": 40.5
     },
@@ -81,15 +81,15 @@
     {
       "away": "PHI",
       "home": "ARI",
-      "awayML": -212,
+      "awayML": -221,
       "homeML": 188,
       "total": 38.2
     },
     {
       "away": "CAR",
       "home": "MIN",
-      "awayML": 265,
-      "homeML": -323,
+      "awayML": 270,
+      "homeML": -322,
       "total": 44.0
     },
     {
@@ -216,7 +216,7 @@
   ],
   "fieldModel": {
     "source": "Sanitized CBS revealed-pool observations",
-    "capturedAt": "2026-12-03T05:23:58.471885Z",
+    "capturedAt": "2026-12-03T07:38:59.214025Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -224,13 +224,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-13",
-      "ts": "2026-12-03T05:23:52.771596Z",
+      "ts": "2026-12-03T07:38:53.153297Z",
       "text": "CBS Pickem sanitized ownership\n0-0\nKC\n63%\n0-0\nLAR\n37%\n0-0\nDET\n99%\n0-0\nATL\n1%\n0-0\nJAX\n15%\n0-0\nCHI\n85%\n0-0\nCIN\n96%\n0-0\nCLE\n4%\n0-0\nWAS\n95%\n0-0\nTEN\n5%\n0-0\nGB\n97%\n0-0\nNO\n3%\n0-0\nSF\n92%\n0-0\nNYG\n8%\n0-0\nLAC\n6%\n0-0\nTB\n94%\n0-0\nMIA\n1%\n0-0\nDEN\n99%\n0-0\nPHI\n86%\n0-0\nARI\n14%\n0-0\nCAR\n6%\n0-0\nMIN\n94%\n0-0\nBUF\n97%\n0-0\nNE\n3%\n0-0\nHOU\n47%\n0-0\nPIT\n53%\n0-0\nDAL\n10%\n0-0\nSEA\n90%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-13/standings/weekly",
-      "ts": "2026-12-03T05:23:58.471885Z",
+      "ts": "2026-12-03T07:38:59.214025Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nKC\nLAR\nSUN\nDET\nATL\nSUN\nJAX\nCHI\nSUN\nCIN\nCLE\nSUN\nWAS\nTEN\nSUN\nGB\nNO\nSUN\nSF\nNYG\nSUN\nLAC\nTB\nSUN\nMIA\nDEN\nSUN\nPHI\nARI\nSUN\nCAR\nMIN\nSUN\nBUF\nNE\nSUN\nHOU\nPIT\nSUN\nDAL\nSEA"
     }
   ]
