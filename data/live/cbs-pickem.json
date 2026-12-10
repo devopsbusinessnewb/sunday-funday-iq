@@ -5,21 +5,21 @@
   "week": 14,
   "slateSize": 15,
   "poolSize": 94,
-  "exportedAt": "2026-12-10T18:24:19.906797Z",
+  "exportedAt": "2026-12-10T20:39:23.774704Z",
   "source": "Automated local CBS browser capture",
   "privacy": "Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.",
   "confidenceStatus": "unsubmitted",
   "cardIntentConfirmed": false,
   "cardIntentSource": null,
   "confidenceSource": "CBS Picks status",
-  "marketCapturedAt": "2026-12-10T18:24:19.906759Z",
+  "marketCapturedAt": "2026-12-10T20:39:23.774669Z",
   "marketSource": "CBS Sports odds \u2014 Week 14",
   "market": [
     {
       "away": "MIN",
       "home": "NE",
-      "awayML": -233,
-      "homeML": 200,
+      "awayML": -238,
+      "homeML": 203,
       "total": 40.0
     },
     {
@@ -27,13 +27,13 @@
       "home": "CIN",
       "awayML": -144,
       "homeML": 125,
-      "total": 47.0
+      "total": 47.5
     },
     {
       "away": "ATL",
       "home": "CLE",
       "awayML": 160,
-      "homeML": -171,
+      "homeML": -175,
       "total": 35.8
     },
     {
@@ -46,8 +46,8 @@
     {
       "away": "CHI",
       "home": "MIA",
-      "awayML": -1316,
-      "homeML": 980,
+      "awayML": -1266,
+      "homeML": 1000,
       "total": 40.5
     },
     {
@@ -60,7 +60,7 @@
     {
       "away": "IND",
       "home": "PHI",
-      "awayML": 135,
+      "awayML": 138,
       "homeML": -136,
       "total": 42.2
     },
@@ -68,43 +68,43 @@
       "away": "HOU",
       "home": "WAS",
       "awayML": -157,
-      "homeML": 138,
+      "homeML": 140,
       "total": 45.0
     },
     {
       "away": "NO",
       "home": "CAR",
-      "awayML": 205,
+      "awayML": 209,
       "homeML": -244,
-      "total": 45.5
+      "total": 45.2
     },
     {
       "away": "TB",
       "home": "BAL",
-      "awayML": 118,
+      "awayML": 116,
       "homeML": -134,
       "total": 43.5
     },
     {
       "away": "LAC",
       "home": "LV",
-      "awayML": 130,
-      "homeML": -152,
-      "total": 43.2
+      "awayML": 145,
+      "homeML": -154,
+      "total": 43.5
     },
     {
       "away": "LAR",
       "home": "SF",
       "awayML": 230,
-      "homeML": -256,
+      "homeML": -261,
       "total": 46.5
     },
     {
       "away": "NYG",
       "home": "SEA",
-      "awayML": 291,
+      "awayML": 307,
       "homeML": -355,
-      "total": 40.5
+      "total": 40.2
     },
     {
       "away": "BUF",
@@ -230,7 +230,7 @@
   ],
   "fieldModel": {
     "source": "Sanitized CBS revealed-pool observations",
-    "capturedAt": "2026-12-10T18:23:57.952230Z",
+    "capturedAt": "2026-12-10T20:39:00.111381Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -238,13 +238,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-14",
-      "ts": "2026-12-10T18:23:52.097885Z",
-      "text": "CBS Pickem sanitized ownership\n0-0\nMIN\n84%\n0-0\nNE\n16%\n0-0\nKC\n73%\n0-0\nCIN\n27%\n0-0\nATL\n4%\n0-0\nCLE\n96%\n0-0\nTEN\n1%\n0-0\nDET\n99%\n0-0\nCHI\n100%\n0-0\nMIA\n0%\n0-0\nDEN\n94%\n0-0\nNYJ\n6%\n0-0\nIND\n10%\n0-0\nPHI\n90%\n0-0\nHOU\n73%\n0-0\nWAS\n27%\n0-0\nNO\n3%\n0-0\nCAR\n97%\n0-0\nTB\n43%\n0-0\nBAL\n57%\n0-0\nLAC\n6%\n0-0\nLV\n94%\n0-0\nLAR\n7%\n0-0\nSF\n93%\n0-0\nNYG\n10%\n0-0\nSEA\n90%\n0-0\nBUF\n81%\n0-0\nGB\n19%\n0-0\nPIT\n14%\n0-0\nJAX\n86%"
+      "ts": "2026-12-10T20:38:53.542090Z",
+      "text": "CBS Pickem sanitized ownership\n0-0\nMIN\n84%\n0-0\nNE\n16%\n0-0\nKC\n73%\n0-0\nCIN\n27%\n0-0\nATL\n4%\n0-0\nCLE\n96%\n0-0\nTEN\n1%\n0-0\nDET\n99%\n0-0\nCHI\n100%\n0-0\nMIA\n0%\n0-0\nDEN\n94%\n0-0\nNYJ\n6%\n0-0\nIND\n10%\n0-0\nPHI\n90%\n0-0\nHOU\n73%\n0-0\nWAS\n27%\n0-0\nNO\n3%\n0-0\nCAR\n97%\n0-0\nTB\n44%\n0-0\nBAL\n56%\n0-0\nLAC\n6%\n0-0\nLV\n94%\n0-0\nLAR\n7%\n0-0\nSF\n93%\n0-0\nNYG\n10%\n0-0\nSEA\n90%\n0-0\nBUF\n80%\n0-0\nGB\n20%\n0-0\nPIT\n14%\n0-0\nJAX\n86%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-14/standings/weekly",
-      "ts": "2026-12-10T18:23:57.952230Z",
+      "ts": "2026-12-10T20:39:00.111381Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nMIN\nNE\nSUN\nKC\nCIN\nSUN\nATL\nCLE\nSUN\nTEN\nDET\nSUN\nCHI\nMIA\nSUN\nDEN\nNYJ\nSUN\nIND\nPHI\nSUN\nHOU\nWAS\nSUN\nNO\nCAR\nSUN\nTB\nBAL\nSUN\nLAC\nLV\nSUN\nLAR\nSF\nSUN\nNYG\nSEA\nSUN\nBUF\nGB\nSUN\nPIT\nJAX"
     }
   ]
