@@ -258,6 +258,28 @@ def card_intent_confirmed(picks_text,slate):
     # A finished Thursday game proves nothing about Sunday's editable controls.
     return explicit
 
+def verified_final_picks(text, entry_name, schedule, finals, week):
+    """Use only the unique configured entry's current-week revealed row."""
+    selected=re.search(r'\bWeek\s+(\d{1,2})\b',text,re.I)
+    if not entry_name or not selected or int(selected.group(1))!=week:
+        return []
+    rows=re.split(r'(?m)^\s*\d+(?:st|nd|rd|th)[ \t]*$',text,flags=re.I)
+    own=[]
+    for row in rows[1:]:
+        lines=[line.strip() for line in row.splitlines() if line.strip()]
+        if lines and lines[0].casefold()==entry_name.casefold(): own.append('\n'+'\n'.join(lines[1:]))
+    if len(own)!=1: return []
+    pairs=[(norm_team(t),int(w)) for t,w in re.findall(r'\n([A-Z0-9]{2,4})\n\((\d{1,2})\)',own[0])]
+    result=[]
+    for a,h in schedule:
+        if (a,h) not in finals: continue
+        matches=[(t,w) for t,w in pairs if t in (a,h)]
+        if len(matches)!=1: continue
+        pick,weight=matches[0]
+        if 1<=weight<=len(schedule) and sum(w==weight for _,w in pairs)==1:
+            result.append({'away':a,'home':h,'pick':pick,'weight':weight})
+    return result
+
 def sanitize_raw(raw):
     if not isinstance(raw,dict) or not isinstance(raw.get('snapshots'),list): raise ValueError('Invalid raw CBS capture')
     picks=latest_snapshot(raw,r'\|\s*Picks\b'); standings=latest_snapshot(raw,r'Weekly Standings|/standings/weekly'); overall=latest_snapshot(raw,r'Overall Standings|/standings/overall'); odds=latest_snapshot(raw,r'CBS NFL Odds|cbssports\.com/nfl/odds')
@@ -269,7 +291,7 @@ def sanitize_raw(raw):
     if week<1: raise ValueError('Could not determine CBS week')
     season=int(prev.get('season') or datetime.now().year); pool_size=int(prev.get('poolSize') or 94); own=parse_ownership(pt)
     if len(own)<max(2,(len(schedule)-1)//2): raise ValueError('Could not parse enough CBS ownership rows')
-    current_market=parse_market(ot,schedule); current_by_key={(m['away'],m['home']):m for m in current_market}; prev_by_key={(m.get('away'),m.get('home')):m for m in prev.get('market',[]) if isinstance(m,dict)}
+    current_market=parse_market(ot,schedule); current_by_key={(m['away'],m['home']):m for m in current_market}; prev_by_key={(m.get('away'),m.get('home')):m for m in prev.get('market',[]) if isinstance(m,dict)} if prev.get('week')==week and prev.get('season')==season else {}
     slate_by_key={(g['away'],g['home']):g for g in slate}; final_games={k for k,g in slate_by_key.items() if g.get('completed')}
     if not final_games: final_games={(norm_team(a),norm_team(h)) for a,h in re.findall(r'(?:^|\n)FINAL\s*\n([A-Z]{2,3})\n([A-Z]{2,3})(?:\n|$)',st,re.I)}
     market=[]; missing=[]
@@ -280,7 +302,7 @@ def sanitize_raw(raw):
             prior=prev_by_key.get(game)
             market.append(prior if prior else {'away':game[0],'home':game[1],'awayML':None,'homeML':None,'total':None}); continue
         missing.append(game)
-    if missing: raise ValueError(f'Could not parse current CBS odds for {len(missing)} unplayed Week {week} game(s): '+', '.join(f'{a}-{h}' for a,h in missing))
+        market.append({'away':game[0],'home':game[1],'awayML':None,'homeML':None,'total':None})
     pairs=parse_entry_card(st,ENTRY_NAME,len(schedule)); pm=re.search(r'\b(\d+)\s*/\s*(\d+)\s+Picks\b',pt,re.I); picked=int(pm.group(1)) if pm else (len(pairs) if pairs else 0); total=int(pm.group(2)) if pm else len(schedule)
     my_card=None; status='unsubmitted' if picked==0 else 'partial'
     intent_confirmed=card_intent_confirmed(pt,slate)
@@ -301,11 +323,20 @@ def sanitize_raw(raw):
     locked=parse_revealed_field(st,schedule,pool_size); own=fill_locked_ownership(own,locked); exported=str(raw.get('exportedAt') or iso_now())
     game_state=[]
     for a,h in schedule:
-        g=slate_by_key.get((a,h),{}); game_state.append({'away':a,'home':h,'completed':bool(g.get('completed')),'winner':g.get('winner'),'statusText':g.get('statusText','')})
+        g=slate_by_key.get((a,h),{}); game_state.append({'away':a,'home':h,'completed':(a,h) in final_games,'winner':g.get('winner'),'statusText':g.get('statusText','')})
     payload={'product':"CBS Pick'em IQ Bridge — sanitized live input",'version':'2.4.1','season':season,'week':week,'slateSize':len(schedule),'poolSize':pool_size,'exportedAt':exported,'source':'Automated local CBS browser capture','privacy':'Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.','confidenceStatus':status,'cardIntentConfirmed':bool(my_card and intent_confirmed),'cardIntentSource':'explicit-save-confirmation' if my_card else None,'confidenceSource':'Authenticated CBS Picks card' if my_card else ('Complete CBS controls detected but no intentional save/submission confirmed' if detected_card else 'CBS Picks status'),'marketCapturedAt':odds.get('ts') or exported,'marketSource':f'CBS Sports odds — Week {week}','market':market,'gameState':game_state,'fieldModel':{'source':'Sanitized CBS revealed-pool observations','capturedAt':standings.get('ts') or exported,'observedEntries':max([g['totalObserved'] for g in locked],default=0),'locked':locked},'snapshots':[{'title':'NFL Football Tourney | Picks','url':f'sanitized://cbs-pickem/week-{week}','ts':picks.get('ts') or exported,'text':ownership_text(schedule,own)},{'title':'NFL Football Tourney | Weekly Standings','url':f'sanitized://cbs-pickem/week-{week}/standings/weekly','ts':standings.get('ts') or exported,'text':standings_text(schedule,locked)}]}
     season_context=parse_season_context(overall,ENTRY_NAME,pool_size)
     if season_context: payload['seasonContext']=season_context
     if my_card: payload['myCard']=my_card
+    # A market outage must not discard signed-in CBS evidence. Never pass
+    # prior odds for open games off as fresh, or relax the full-card save check.
+    payload['marketMissing']=[f'{a}|{h}' for a,h in missing]
+    if missing:
+        payload['marketCapturedAt']=None
+        payload['marketSource']=f'CBS Sports odds incomplete - Week {week}'
+    verified=verified_final_picks(st,ENTRY_NAME,schedule,final_games,week)
+    if verified and not my_card:
+        payload['verifiedLockedPicks']=verified
     return payload
 
 def push_snapshot():

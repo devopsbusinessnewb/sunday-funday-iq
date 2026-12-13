@@ -37,11 +37,12 @@
 <script>
 const TESTING=!!globalThis.__SFIQ_TESTING__;
 const STRATEGIES=[['safest','Safest'],['balanced','Balanced'],['aggressive','Aggressive'],['maxUpside','Max Upside']];
-const MODEL_BUILD='1.16.14';
+const MODEL_BUILD='1.16.15';
 function inputAgeWarning(state,now=Date.now()){
   const age=ts=>(now-Date.parse(ts||''))/36e5;
   const cbs=age(state?.cbsUpdatedAt),market=age(state?.marketUpdatedAt);
   if(!Number.isFinite(cbs)||cbs>24)return `CBS pool data ${Number.isFinite(cbs)?Math.floor(cbs)+'h old':'unavailable'} · probabilities provisional`;
+  if(state?.marketIncomplete)return 'Market odds incomplete · probabilities provisional';
   if(!Number.isFinite(market)||market>12)return 'Market odds need refreshing';
   return '';
 }
@@ -269,7 +270,8 @@ async function bootHome(){
   if(snapshot.status==='stale'){
     $('status').textContent=snapshot.kickoffChanged?'Game status changed since the saved simulation.':snapshot.inputWarning||'Saved simulation no longer matches current inputs.';
     const time=new Date(snapshot.ranAt).toLocaleString();
-    $('strategies').innerHTML='<div class="empty">No current recommendation. Refresh CBS and rerun the simulation before using these cards.</div>'+snapshot.cards.map(c=>`<div class="strategy stale"><strong>${esc(c.label)}</strong><span class="tag">OLD SIMULATION</span><div class="odds">${pct(c.eval.top2)} <span style="font-size:12px;font-weight:600;color:var(--muted)">Top 2</span></div><div class="secondary">Expected ${Number(c.eval.avg).toFixed(1)} points · Bottom-half risk ${pct(c.eval.bottomHalf,0)}</div><span class="foot">${esc(time)}</span></div>`).join('');
+    const inputTime=state?.cbsUpdatedAt?new Date(state.cbsUpdatedAt).toLocaleString():'Unavailable';
+    $('strategies').innerHTML='<div class="empty">No current recommendation. '+esc(snapshot.inputWarning||'The run no longer matches current inputs.')+'<br>CBS data: '+esc(inputTime)+'</div>'+snapshot.cards.map(c=>`<div class="strategy stale"><strong>${esc(c.label)}</strong><span class="tag">PROVISIONAL</span><div class="odds">${pct(c.eval.top2)} <span style="font-size:12px;font-weight:600;color:var(--muted)">Top 2</span></div><div class="secondary">Expected ${Number(c.eval.avg).toFixed(1)} points · Bottom-half risk ${pct(c.eval.bottomHalf,0)}</div><span class="foot">Ran ${esc(time)}</span></div>`).join('');
     return;
   }
   const tb=tiebreakerRecommendation(live);if(tb){$('tiebreaker').classList.add('show');$('tiebreakerScore').textContent=tb.score+' points';$('tiebreakerDetail').textContent=`${tb.away} @ ${tb.home} · market total ${tb.total}. Same recommendation for all four strategy cards.`}

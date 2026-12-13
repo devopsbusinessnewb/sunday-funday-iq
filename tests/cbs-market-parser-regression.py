@@ -86,3 +86,27 @@ assert payload['myCard']['picks']==[game['away'] for game in full]
 assert sorted(payload['myCard']['weights'])==list(range(1,15))
 
 print('CBS market/full-week regression passed')
+
+# A verified reveal and a market outage are independent. An unlocked
+# opponent row must never supply a pick or override the entry's exact value.
+broken={**raw,'snapshots':[raw['snapshots'][0],
+    {'title':raw['snapshots'][1]['title'],'text':'Week 6\n1st\nOpponent\nSEA\n(9)\n2nd\nSynthetic Entry\nDEN\n(10)\nHOU\n(3)\n3rd\nAnother\nSEA\n(4)'},
+    {**raw['snapshots'][2],'text':'\n'.join(odds[:14])}]}
+broken['snapshots'][0]={**broken['snapshots'][0],'text':broken['snapshots'][0]['text'].replace('Your picks have been saved','')}
+try:
+    mod.load_previous=lambda: {'season':2026,'week':6,'poolSize':10}
+    mod.ENTRY_NAME='Synthetic Entry'
+    partial=mod.sanitize_raw(broken)
+    mod.validate_sanitized(partial)
+    assert partial['marketCapturedAt'] is None and len(partial['marketMissing'])==13
+    assert partial['verifiedLockedPicks']==[{'away':'SEA','home':'DEN','pick':'DEN','weight':10}]
+    assert 'myCard' not in partial and not partial['cardIntentConfirmed']
+    assert 'Synthetic Entry' not in str(partial)
+    for extra in ('\n4th\nSynthetic Entry\nDEN\n(9)','\n4th\nSynthetic Entry Junior\nSEA\n(5)'):
+        result=mod.verified_final_picks(broken['snapshots'][1]['text']+extra,mod.ENTRY_NAME,[(g['away'],g['home']) for g in full],{('SEA','DEN')},6)
+        assert bool(result)==extra.endswith('(5)')
+    assert not mod.verified_final_picks(broken['snapshots'][1]['text'],mod.ENTRY_NAME,[(g['away'],g['home']) for g in full],{('SEA','DEN')},7)
+finally:
+    mod.load_previous=previous_loader
+    mod.ENTRY_NAME=previous_entry_name
+print('CBS incomplete-market/verified-lock regression passed')

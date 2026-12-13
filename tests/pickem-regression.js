@@ -376,3 +376,19 @@ console.log('Houston locked confidence regression passed: all four strategies fr
   if(base.weights[hi]!==9||!t.validConfidence(base.weights,13))throw Error('Refreshed Houston 9 did not produce a valid simulation baseline');
   console.log('Houston refresh regression passed: user-confirmed lock survives published unsubmitted data.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+const revealedReplay=vm.runInContext(`(()=>{
+  state={season:2026,week:14,games:[
+    {away:'MIN',home:'NE',locked:true,completed:true,pick:null,weight:null},
+    {away:'DET',home:'TEN',locked:false,completed:false,pick:null,weight:null}
+  ],confirmedLockedPicks:[]};
+  const obj={season:2026,week:14,gameState:[{away:'MIN',home:'NE',completed:true,winner:'NE'}],
+    verifiedLockedPicks:[{away:'MIN',home:'NE',pick:'MIN',weight:2}]};
+  const ignored=applyPublishedLockedPicks({...obj,week:13});
+  const applied=applyPublishedLockedPicks(obj);
+  const known=state.games[0];
+  applyPublishedLockedPicks({...obj,verifiedLockedPicks:[{...obj.verifiedLockedPicks[0],pick:'NE',weight:1}]});
+  return {ignored,applied,pick:known.pick,weight:known.weight,winner:known.winner,other:state.games[1].pick};
+})()`,ctx);
+if(revealedReplay.ignored||!revealedReplay.applied||revealedReplay.pick!=='MIN'||revealedReplay.weight!==2||revealedReplay.winner!==1||revealedReplay.other!==null)
+  throw Error('Exact CBS lock did not survive independently of open picks');

@@ -46,3 +46,9 @@ Pick'em changes are protected by automated regression checks that verify JavaScr
 ## ESPN
 
 The ESPN module is being built with private-league credentials kept outside the public repository. See `docs/ESPN.md`.
+
+### CBS locked picks and incomplete odds
+
+The Windows bridge can publish current-week CBS data even if some odds are missing. Missing open-game rows have no quote and do not advance the market timestamp. IQ can fill those matchups from its existing odds sources, but never marks a partial update current. Home shows when CBS data was read separately from when the model ran.
+
+A verified already-revealed final pick requires an exact, unique match for the configured entry in CBS Weekly Standings for the same week. This does not certify the rest of the card as submitted. If CBS does not show a match, IQ does not infer the team or points. No new services or schedules are required. Deploy both the GitHub Pages frontend and the existing Windows bridge; verify the next real capture and the app before calling the sync restored.
