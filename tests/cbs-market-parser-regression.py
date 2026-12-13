@@ -110,3 +110,11 @@ finally:
     mod.load_previous=previous_loader
     mod.ENTRY_NAME=previous_entry_name
 print('CBS incomplete-market/verified-lock regression passed')
+
+# A displayed over and under can be sourced from different bookmakers.
+discordant=parts.copy()
+first_total=discordant.index('o47.5')
+discordant[first_total]='o44.5'
+recovered=mod.parse_market('\n'.join(discordant),schedule)
+assert recovered[0]=={'away':'TB','home':'DAL','awayML':385,'homeML':-455,'total':None}
+assert len(recovered)==len(schedule)

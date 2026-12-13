@@ -182,3 +182,17 @@ if(home.inputAgeWarning({...freshRunOldCbs,cbsUpdatedAt:'2026-11-12T17:56:00Z'},
 
 if(home.strategySnapshot({...state,marketIncomplete:true},publish,now).status!=='stale')throw Error('An incomplete market must not be shown as current');
 if(!html.includes('PROVISIONAL')||!html.includes('CBS data:')||html.includes('OLD SIMULATION'))throw Error('Home must distinguish provisional inputs from run time');
+
+const mondayNow=Date.parse('2026-12-13T17:35:00Z');
+const mon={away:'PIT',home:'JAX',scheduledAt:'2026-12-15T01:15:00Z',marketTotal:37.5};
+const sun={away:'BUF',home:'GB',scheduledAt:'2026-12-14T01:20:00Z',marketTotal:51.5};
+const tbLive={season:2026,week:14,marketCapturedAt:'2026-12-13T17:30:00Z',
+  market:[{away:'PIT',home:'JAX',total:null},{away:'BUF',home:'GB',total:51.5}],
+  gameState:[{away:'PIT',home:'JAX',statusText:'12/14 - 8:15 PM EST'},{away:'BUF',home:'GB',statusText:'12/13 - 8:20 PM EST'}]};
+if(home.tiebreakerRecommendation(tbLive,[sun,mon],null,mondayNow)?.score!==38)throw Error('Home did not pick up the live Monday fallback total');
+for(const scores of [[sun,{...mon,marketTotal:null}],[]]){
+  const t=home.tiebreakerRecommendation(tbLive,scores,null,mondayNow);
+  if(t?.score!==null||t?.home!=='JAX')throw Error('Missing Monday total must not become 0 or fall back to Sunday');
+}
+if(home.tiebreakerRecommendation(tbLive,[sun,{...mon,started:true}],null,mondayNow)?.score!==null)
+  throw Error('Home displayed Monday advice after kickoff');
