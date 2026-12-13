@@ -203,8 +203,7 @@ def parse_market(text,schedule):
         ml=block[4]; total=block[5]
         if not re.fullmatch(r'[+-]\d{3,4}',ml): return None
         tm=re.fullmatch(r'[ou](\d+(?:\.\d+)?)',total,re.I)
-        if not tm: return None
-        return int(ml),float(tm.group(1))
+        return int(ml),float(tm.group(1)) if tm else None
     out=[]; cursor=0
     for a,h in schedule:
         an=CANON.get(a); hn=CANON.get(h)
@@ -217,8 +216,9 @@ def parse_market(text,schedule):
         av=team_values(ai); hv=team_values(hi)
         if not av or not hv: continue
         aml,atotal=av; hml,htotal=hv
-        if abs(atotal-htotal)>1.0: continue
-        total=atotal if abs(atotal-htotal)<0.01 else round((atotal+htotal)/2,1)
+        # CBS can show over/under from different books. Disagreement on
+        # totals does not invalidate the independently quoted moneylines.
+        total=round((atotal+htotal)/2,1) if atotal is not None and htotal is not None and abs(atotal-htotal)<=1.0 else None
         out.append({'away':a,'home':h,'awayML':aml,'homeML':hml,'total':total}); cursor=hi+8
     return out
 
