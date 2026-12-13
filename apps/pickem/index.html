@@ -147,7 +147,7 @@ const POOL_HISTORY_URL='../../data/analysis/cbs-pool-history-report.json';
 const SEARCH_ITERS=700;
 const FINAL_ITERS=3000;
 const VALIDATION_SEEDS=3;
-const MODEL_BUILD='1.16.14';
+const MODEL_BUILD='1.16.15';
 // User preference, independent of football probabilities and strategy objectives.
 const DEFAULT_PICK_RULES={mustPick:['DET']};
 const CONFIDENCE_TIE_BAND=.025;
@@ -439,11 +439,12 @@ function strategyFreshnessWarning(s,now=Date.now()){
   const run=Date.parse(s.optimization?.ranAt||'');
   const cbs=Date.parse(s.cbsUpdatedAt||''),market=Date.parse(s.marketUpdatedAt||'');
   if(!Number.isFinite(cbs)||now-cbs>CBS_FRESH_HOURS*36e5)return `CBS pool data ${Number.isFinite(cbs)?Math.floor((now-cbs)/36e5)+' hours old':'unavailable'}. The CBS refresh has not supplied fresh pool data; these probabilities are provisional. Rerunning alone will not refresh CBS.`;
+  if(s.marketIncomplete)return 'Market odds are incomplete. Some games have no current quote.';
   if(!Number.isFinite(market)||now-market>MARKET_FRESH_HOURS*36e5)return 'Market odds are out of date. Refresh odds and simulate again.';
   if(!Number.isFinite(run)||now-run>12*36e5||cbs>run||market>run)return 'Inputs changed or the simulation is old. Refresh and simulate again.';
   return '';
 }
-function dataFreshness(s){return{cbs:freshness(s.cbsSource||'seed',s.cbsUpdatedAt||SEED_TS,CBS_FRESH_HOURS),market:freshness(s.marketSource||'seed',s.marketUpdatedAt||SEED_TS,MARKET_FRESH_HOURS)}}
+function dataFreshness(s){return{cbs:freshness(s.cbsSource||'seed',s.cbsUpdatedAt||SEED_TS,CBS_FRESH_HOURS),market:s.marketIncomplete?{label:'INCOMPLETE',cls:'yellow',age:Infinity,current:false}:freshness(s.marketSource||'seed',s.marketUpdatedAt||SEED_TS,MARKET_FRESH_HOURS)}}
 function fieldModelComplete(s=state){return !!s.fieldModel?.observedEntries&&s.games.length>0&&s.games.every(g=>isLocked(g))}
 function normalizePoolHistory(report,n=16){
   const weeks=Array.isArray(report?.weeks)?report.weeks.length:0,field=report?.fieldPrior||{},profiles=(report?.participantProfiles||[]).filter(x=>Number.isFinite(x.averageConsensusRate));
@@ -1347,6 +1348,27 @@ function repairKnownWeek1LockedSeattle(){
   return true;
 }
 
+function applyPublishedLockedPicks(obj){
+  if(Number(obj?.season)!==Number(state.season)||Number(obj?.week)!==Number(state.week)||!Array.isArray(obj.verifiedLockedPicks))return false;
+  const finals=new Map((Array.isArray(obj.gameState)?obj.gameState:[]).filter(g=>g.completed===true).map(g=>[g.away+'|'+g.home,g]));
+  const rows=obj.verifiedLockedPicks, accepted=[];
+  for(const r of rows){
+    const g=state.games.find(g=>g.away===r.away&&g.home===r.home);
+    if(!g||!finals.has(r.away+'|'+r.home)||![g.away,g.home].includes(r.pick)||!Number.isInteger(r.weight)||r.weight<1||r.weight>state.games.length)continue;
+    if(rows.filter(x=>x.weight===r.weight).length!==1||rows.filter(x=>x.away===r.away&&x.home===r.home).length!==1)continue;
+    // A previously confirmed manual lock is not silently overwritten.
+    const known=(state.confirmedLockedPicks||[]).find(x=>x.season===Number(state.season)&&x.week===Number(state.week)&&x.away===r.away&&x.home===r.home);
+    if(known)continue;
+    const final=finals.get(r.away+'|'+r.home);
+    g.locked=true;
+    if(final.winner===g.away||final.winner===g.home){g.completed=true;g.winner=final.winner===g.away?0:1;}
+    accepted.push({season:Number(state.season),week:Number(state.week),away:r.away,home:r.home,pick:r.pick,weight:r.weight,source:'CBS revealed entry'});
+  }
+  if(!accepted.length)return false;
+  state.confirmedLockedPicks=[...(state.confirmedLockedPicks||[]),...accepted];
+  repairLockedConfidenceCollision();
+  return true;
+}
 function applyConfirmedLockedPicks(){
   let changed=false;
   for(const r of state.confirmedLockedPicks||[]){
@@ -1521,11 +1543,13 @@ async function importScan(obj){
   state.importedAt=obj.exportedAt||pickSnap?.ts||nowIso();state.cbsUpdatedAt=pickSnap?.ts||obj.exportedAt||nowIso();state.cbsSource='scan';
   const importedStatus=cardImportStatus();
   state.confidenceStatus=obj?.confidenceStatus||(importedStatus.picks===0?'unsubmitted':'submitted');state.confidenceSource=obj?.confidenceSource||(importedStatus.picks===0?'CBS slate — no picks submitted':'CBS import');state.originalConfidenceStatus=state.confidenceStatus;
-  if(odds.length){state.marketUpdatedAt=obj.marketCapturedAt||oddsSnap?.ts||obj.exportedAt||nowIso();state.marketSource=obj.marketSource||'CBS scan odds'}
+  state.marketIncomplete=Array.isArray(obj.marketMissing)&&obj.marketMissing.length>0;
+  if(odds.length){state.marketUpdatedAt=state.marketIncomplete?null:(obj.marketCapturedAt||oddsSnap?.ts||obj.exportedAt||nowIso());state.marketSource=obj.marketSource||'CBS scan odds'}
   state.originalCard=completeCard(state.games)?snapshotCard():state.originalCard;state.recommendedCard=null;state.optimization=null;state.applied=false;state.sim=null;save();
   try{await refreshResults(true)}catch{}
   restoreLockedGames(lockedBeforeImport,{restoreCard:false});
   repairLockedConfidenceCollision();
+  applyPublishedLockedPicks(obj);
   state.fieldModel=extractFieldModel(obj,state.games);save();
   render();
   try{await refreshMarket(true)}catch{}
@@ -1563,6 +1587,10 @@ async function refreshMarket(silent=false){
   const ab=x=>aliases[String(x||'').toUpperCase().trim()]||normalizeTeam(x);
   const american=v=>{v=Number(v);return Number.isFinite(v)?v:null};
   let updated=0, source='';
+  const seen=new Set(), required=state.games.filter(g=>!isLocked(g));
+  const complete=()=>required.every(g=>seen.has(g.id));
+  const americanValid=v=>v!=null&&Math.abs(v)>=100;
+
 
   // Primary: public, CORS-enabled live odds feed. No API key required.
   try{
@@ -1593,8 +1621,8 @@ async function refreshMarket(silent=false){
         homeML ??= american(row.home_ml??row.homeMoneyline??row.home?.moneyline??row.home?.odds);
         total ??= Number(row.total??row.over_under??row.overUnder);
 
-        if(Number.isFinite(awayML)&&Number.isFinite(homeML)){
-          g.awayML=awayML;g.homeML=homeML;if(Number.isFinite(total))g.total=total;updated++;
+        if(americanValid(awayML)&&americanValid(homeML)){
+          g.awayML=awayML;g.homeML=homeML;if(Number.isFinite(total))g.total=total;seen.add(g.id);updated++;
         }
       }
       if(updated){source='1.ML live odds'}
@@ -1602,7 +1630,7 @@ async function refreshMarket(silent=false){
   }catch(e){console.warn('1.ML market refresh failed',e)}
 
   // Fallback: ESPN public scoreboard if the primary feed did not populate games.
-  if(!updated){
+  if(!complete()){
     try{
       const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=${encodeURIComponent(state.week||1)}`,{cache:'no-store'});
       if(r.ok){
@@ -1612,13 +1640,13 @@ async function refreshMarket(silent=false){
           const cs=comp.competitors||[];
           const awayC=cs.find(c=>c.homeAway==='away'),homeC=cs.find(c=>c.homeAway==='home');
           const away=ab(awayC?.team?.displayName||awayC?.team?.abbreviation),home=ab(homeC?.team?.displayName||homeC?.team?.abbreviation);
-          const g=state.games.find(x=>x.away===away&&x.home===home);if(!g)continue;
+          const g=state.games.find(x=>x.away===away&&x.home===home);if(!g||seen.has(g.id))continue;
           const o=comp.odds?.[0];
           const awayML=american(o?.awayTeamOdds?.moneyLine??o?.awayTeamOdds?.moneyline??o?.moneyline?.away?.close?.odds);
           const homeML=american(o?.homeTeamOdds?.moneyLine??o?.homeTeamOdds?.moneyline??o?.moneyline?.home?.close?.odds);
-          if(Number.isFinite(awayML)&&Number.isFinite(homeML)){
+          if(americanValid(awayML)&&americanValid(homeML)){
             g.awayML=awayML;g.homeML=homeML;
-            const t=Number(o?.overUnder);if(Number.isFinite(t))g.total=t;updated++;
+            const t=Number(o?.overUnder);if(Number.isFinite(t))g.total=t;seen.add(g.id);updated++;
           }
         }
         if(updated)source='ESPN live odds';
@@ -1626,12 +1654,13 @@ async function refreshMarket(silent=false){
     }catch(e){console.warn('ESPN market refresh failed',e)}
   }
 
-  if(updated){
-    state.marketUpdatedAt=nowIso();state.marketSource=source;state.recommendedCard=null;state.optimization=null;state.sim=null;save();render();
+  if(updated&&complete()){
+    state.marketIncomplete=false;state.marketUpdatedAt=nowIso();state.marketSource=source;state.recommendedCard=null;state.optimization=null;state.sim=null;save();render();
     if(!silent)show(`Market refreshed from ${source}: ${updated}/${state.games.length} games updated.`);
     return true;
   }
-  if(applyVerifiedMarketSnapshot({silent}))return true;
+  if(applyVerifiedMarketSnapshot({silent})){state.marketIncomplete=false;save();return true;}
+  if(updated){state.marketIncomplete=true;state.recommendedCard=null;state.optimization=null;state.sim=null;save();render();}
   if(!silent)show('Live market refresh unavailable and the verified snapshot could not be applied. Existing market data was preserved.','yellow');
   return false;
 }
@@ -1799,8 +1828,10 @@ function renderRunProgress(stage='cbs',message='Loading your current CBS card…
 function renderLockedPickRepair(message){
   document.body.classList.remove('run-mode');document.body.classList.add('card-mode');
   const view=$('fullCardView');view.hidden=false;
+  const verified=verifiedCbsCard(state.games);
+  const known=g=>(state.confirmedLockedPicks||[]).some(r=>r.season===Number(state.season)&&r.week===Number(state.week)&&r.away===g.away&&r.home===g.home)||!!verified;
   const locked=state.games.filter(isLocked);
-  view.innerHTML=`<h2>Keep your actual locked picks</h2><p class="meta">${htmlEscape(message)} Confirm the picks already entered in CBS. This only corrects IQ; it does not submit or change CBS picks.</p>${locked.map((g,i)=>`<div class="scenario-row"><b>${htmlEscape(g.away)} @ ${htmlEscape(g.home)}</b><select class="scenario-conf" id="lockedPick${i}"><option value="">Choose team</option>${[g.away,g.home].map(t=>`<option value="${t}" ${g.pick===t?'selected':''}>${t}</option>`).join('')}</select><input class="scenario-conf" id="lockedWeight${i}" type="number" inputmode="numeric" min="1" max="${state.games.length}" placeholder="Points" value="${g.weight??''}"></div>`).join('')}<div class="actions"><button class="btn primary" id="confirmLockedBtn">Confirm locked picks &amp; rebuild</button><a class="btn" href="../../">Back to Home</a></div><p class="meta" id="lockedRepairError" role="alert"></p>`;
+  view.innerHTML=`<h2>Keep your actual locked picks</h2><p class="meta">${htmlEscape(message)} Confirm the picks already entered in CBS. This only corrects IQ; it does not submit or change CBS picks.</p>${locked.map((g,i)=>`<div class="scenario-row"><b>${htmlEscape(g.away)} @ ${htmlEscape(g.home)}</b><select class="scenario-conf" id="lockedPick${i}"><option value="">Choose team</option>${[g.away,g.home].map(t=>`<option value="${t}" ${known(g)&&g.pick===t?'selected':''}>${t}</option>`).join('')}</select><input class="scenario-conf" id="lockedWeight${i}" type="number" inputmode="numeric" min="1" max="${state.games.length}" placeholder="Points" value="${known(g)?(g.weight??''):''}"></div>`).join('')}<div class="actions"><button class="btn primary" id="confirmLockedBtn">Confirm locked picks &amp; rebuild</button><a class="btn" href="../../">Back to Home</a></div><p class="meta" id="lockedRepairError" role="alert"></p>`;
   $('confirmLockedBtn').onclick=async()=>{
     const records=locked.map((g,i)=>({season:state.season,week:state.week,away:g.away,home:g.home,pick:$('lockedPick'+i).value,weight:Number($('lockedWeight'+i).value)}));
     if(records.some(r=>![r.away,r.home].includes(r.pick)||!Number.isInteger(r.weight)||r.weight<1||r.weight>state.games.length)||new Set(records.map(r=>r.weight)).size!==records.length){$('lockedRepairError').textContent='Choose each locked team and a unique confidence value from 1 to '+state.games.length+'.';return}
@@ -1971,7 +2002,7 @@ async function miniPcRefreshHandshake({fetchFn=fetch,importFn=importScan,waitFn=
     if(!legacyResponse.ok||!legacy?.ok)throw new Error(legacy?.error||('Mini-PC refresh endpoint returned HTTP '+legacyResponse.status));
     if(!legacy.payload)throw new Error('Mini-PC refresh completed without a sanitized CBS payload.');
     await importFn(legacy.payload);
-    notify('CBS refresh complete. Sunday Funday IQ is current.');
+    notify('CBS sync complete. Odds freshness is checked separately.');
     return true;
   }
 
@@ -2007,7 +2038,7 @@ async function miniPcRefreshHandshake({fetchFn=fetch,importFn=importScan,waitFn=
       if(!liveResponse.ok||!live?.ok||!live?.payload)throw new Error(live?.error||'Mini-PC did not return the refreshed CBS payload.');
       if(live.lastCompletedRunId&&live.lastCompletedRunId!==runId)throw new Error('Mini-PC returned data from a different refresh run. Try once more.');
       await importFn(live.payload);
-      notify('CBS refresh complete. Sunday Funday IQ is current.');
+      notify('CBS sync complete. Odds freshness is checked separately.');
       return true;
     }
 
@@ -2040,7 +2071,12 @@ async function boot(){
   await Promise.all([loadPublishedCbs({silent:true,onlyIfNewer:true}),loadPoolHistory()]);
   const routeParams=new URLSearchParams(location.search);
   if(routeParams.get('action')==='check-locked'){
-    await refreshResults(true);renderLockedPickRepair('Verify the locked picks before rebuilding all four strategies.');return;
+    await refreshResults(true);
+    const pending=lockedCardError(state.games);
+    if(pending){renderLockedPickRepair(pending);return;}
+    await runSimulation();
+    if(state.optimization)location.replace('../../');
+    return;
   }
   if(routeParams.get('action')==='repair-locked'){
     try{
@@ -2074,7 +2110,7 @@ async function boot(){
     await runSimulation();
   }
 }
-globalThis.SFIQ_TEST={applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
+globalThis.SFIQ_TEST={applyPublishedLockedPicks,applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
 if(!TESTING)boot();
 </script>
 </body></html>

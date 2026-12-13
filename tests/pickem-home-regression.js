@@ -129,7 +129,7 @@ vm.runInContext('bootHome()',context).then(async()=>{
   if(!html.includes('href="./apps/pickem/?action=refresh-simulate"')||!html.includes('href="./legacy-home.html"')||!html.includes('href="./apps/pickem/?details=1"'))throw new Error('Home lost simulation action, focused data details, or paused fantasy access');
   context.fetch=async()=>({ok:true,json:async()=>({...publish,exportedAt:'2026-09-27T12:10:00Z'})});
   await vm.runInContext('bootHome()',context);
-  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('OLD SIMULATION')||nodes.strategies.innerHTML.includes('RECOMMENDED')||nodes.strategies.innerHTML.includes('View picks'))throw Error('Stale Home must not promote or expose last-good picks as actionable');
+  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('PROVISIONAL')||nodes.strategies.innerHTML.includes('RECOMMENDED')||nodes.strategies.innerHTML.includes('View picks'))throw Error('Stale Home must not promote or expose last-good picks as actionable');
   context.localStorage={getItem:()=>JSON.stringify(newLock)};
   context.fetch=async url=>({ok:true,json:async()=>url.includes('site.api.espn.com')?startedRaw:publish});
   await vm.runInContext('bootHome()',context);
@@ -179,3 +179,6 @@ if(!html.includes('<details class="panel drilldown">')||html.includes('<h2>Get t
 const freshRunOldCbs={cbsUpdatedAt:'2026-11-11T12:56:00Z',marketUpdatedAt:'2026-11-12T17:57:00Z'};
 if(!home.inputAgeWarning(freshRunOldCbs,Date.parse('2026-11-12T18:00:00Z')).includes('29h old'))throw Error('Fresh simulation must disclose older CBS input');
 if(home.inputAgeWarning({...freshRunOldCbs,cbsUpdatedAt:'2026-11-12T17:56:00Z'},Date.parse('2026-11-12T18:00:00Z')))throw Error('Fresh inputs should not warn');
+
+if(home.strategySnapshot({...state,marketIncomplete:true},publish,now).status!=='stale')throw Error('An incomplete market must not be shown as current');
+if(!html.includes('PROVISIONAL')||!html.includes('CBS data:')||html.includes('OLD SIMULATION'))throw Error('Home must distinguish provisional inputs from run time');
