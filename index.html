@@ -37,7 +37,7 @@
 <script>
 const TESTING=!!globalThis.__SFIQ_TESTING__;
 const STRATEGIES=[['safest','Safest'],['balanced','Balanced'],['aggressive','Aggressive'],['maxUpside','Max Upside']];
-const MODEL_BUILD='1.16.15';
+const MODEL_BUILD='1.16.16';
 function inputAgeWarning(state,now=Date.now()){
   const age=ts=>(now-Date.parse(ts||''))/36e5;
   const cbs=age(state?.cbsUpdatedAt),market=age(state?.marketUpdatedAt);
