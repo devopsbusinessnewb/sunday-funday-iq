@@ -128,7 +128,15 @@ if(live.confidenceStatus==='submitted'){
   if(liveCard.picks.some((pick,i)=>pick!==liveGames[i].away&&pick!==liveGames[i].home))throw new Error('published submitted CBS: invalid matchup pick');
 }else{
   if(liveCard.pickCount===liveExpected&&liveCard.weightCount===liveExpected)throw new Error('published non-submitted CBS payload unexpectedly reconstructs a complete card');
-  const generated=t.simulationCurrentCard(liveGames);
+  const publishedPrices=new Map((live.market||[]).map(g=>[g.away+'@'+g.home,g]));
+  const importedGames=liveGames.map(g=>({...g,...publishedPrices.get(g.away+'@'+g.home)}));
+  if(t.missingProjectionMessage(importedGames)){
+    let rejected=false;
+    try{t.simulationCurrentCard(importedGames)}catch(e){rejected=e.message.includes('No usable odds or team ratings')}
+    if(!rejected)throw Error('Incomplete published prices must block a guessed baseline');
+  }
+  // Isolated control: a full price feed still yields a valid blank-slate card.
+  const generated=t.simulationCurrentCard(liveGames.map(g=>({...g,awayML:110,homeML:-110})));
   if(generated.source!=='generated_baseline'||!t.validConfidence(generated.card.weights,liveExpected))throw new Error('published incomplete CBS slate cannot generate a valid Week baseline');
 }
 // A version upgrade must retire old model odds without losing submitted cards

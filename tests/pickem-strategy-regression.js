@@ -64,6 +64,44 @@ const selectedMax=t.chooseLaneCard('maxUpside',[
 ],[laneBase,laneBalanced,laneAggressive],new Set());
 if(!t.strategyEquivalent(selectedMax.card,laneMax))throw new Error('Max Upside reconverged on Aggressive despite a rational distinct ceiling portfolio');
 
+// No source of football odds: a well-known population pick is not a forecast.
+const noOdds={...game(104,{awayPct:17}),awayML:null,homeML:null};
+if(t.ownProb(noOdds,1)!==.83||t.iqProb(noOdds,1)!==null||t.probabilityProfile(noOdds,1).pick!==null||t.expectedWinnerSide(noOdds)!==null)
+  throw new Error('CBS popularity was used as a win probability');
+if(t.strategyFlipEvidence(noOdds,0,'maxUpside').eligible||t.strategicPickEvidence(noOdds,0,1).eligible)
+  throw new Error('Unpriced matchup was admitted as leverage');
+let blocked=false;try{t.buildWorlds([noOdds],2,6)}catch(e){blocked=e.message.includes('No usable odds or team ratings for A104 @ H104')}
+if(!blocked)throw new Error('Missing football probabilities did not stop the simulation');
+const fakeQuotes={...noOdds,awayML:'unavailable',homeML:0};
+if(t.iqProb(fakeQuotes,1)!==null)throw new Error('Invalid odds were accepted as a forecast');
+const validQuotes={...noOdds,awayML:100,homeML:-100};
+if(t.iqProb(validQuotes,1)!==.5||t.missingProjectionMessage([validQuotes]))throw new Error('Valid market odds are not available without team ratings');
+const fixed={...noOdds,locked:true,completed:true,winner:0};
+if(t.buildWorlds([fixed],2,6).some(w=>w.winners[0]!==0))throw new Error('Known final should not need odds');
+vm.runInContext("state.iqModel={ratings:{A104:{margin:1,games:2},H104:{margin:3,games:2}}}",ctx);
+if(!Number.isFinite(t.iqProb(noOdds,1))||t.iqProb(noOdds,1)===.83||t.missingProjectionMessage([noOdds]))throw new Error('Actual team ratings should remain a valid fallback');
+vm.runInContext("state.iqModel=null",ctx);
+
+// When a confidence-only card wins the lane objective, neither Aggressive nor
+// Max Upside should manufacture a different (worse) card just to flip a pick.
+for(const key of ['aggressive','maxUpside']){
+  const pick=t.chooseLaneCard(key,[
+    fakeEval(laneBalanced,90,.030,.020,.45),
+    fakeEval(laneAggressive,90,.030,.0198,.45)
+  ],[laneBalanced],new Set());
+  if(!t.strategyEquivalent(pick.card,laneBalanced))throw new Error(key+' sacrificed its objective to look different');
+}
+// Fixed audit slate: both dogs qualify for Max Upside, but forcing both picks
+// loses to a confidence-only card on independently seeded validation worlds.
+const noQuota=Array.from({length:6},(_,i)=>({...game(i),awayPct:i<2?26:5,homePct:i<2?74:95,awayML:i<2?185:420,homeML:i<2?-185:-420}));
+if(noQuota.filter(g=>t.strategyFlipEvidence(g,0,'maxUpside').eligible).length!==2)throw new Error('Audit case must have two eligible upsets');
+const noQuotaBaseline={choices:[1,1,1,1,1,1],weights:[1,2,3,4,5,6]};
+const holdout=t.buildWorldEnsemble(noQuota,20,3000,450),training=t.buildWorldEnsemble(noQuota,20,1100,480);
+const noQuotaResult=t.buildStrategyFrontier(noQuota,noQuotaBaseline,holdout,[],20,null,training);
+if(noQuotaResult.maxUpside.flips!==0)throw new Error('Max Upside still forces an upset when a confidence-only card wins its objective');
+const forcedBaseline=t.evaluateCard({choices:[0,0,1,1,1,1],weights:noQuotaResult.maxUpside.card.weights},holdout);
+if(noQuotaResult.maxUpside.eval.win<=forcedBaseline.win)throw new Error('Confidence-only audit replay did not beat forced underdogs');
+
 // Near-ties retain the user's prior relative order instead of creating churn.
 const ties=[game(20,{awayP:.44,weight:3}),game(21,{awayP:.445,weight:1}),game(22,{awayP:.45,weight:2})];
 const tieCard={choices:[1,1,1],weights:[3,1,2]};

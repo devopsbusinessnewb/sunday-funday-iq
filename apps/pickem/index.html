@@ -147,7 +147,7 @@ const POOL_HISTORY_URL='../../data/analysis/cbs-pool-history-report.json';
 const SEARCH_ITERS=700;
 const FINAL_ITERS=3000;
 const VALIDATION_SEEDS=3;
-const MODEL_BUILD='1.16.15';
+const MODEL_BUILD='1.16.16';
 // User preference, independent of football probabilities and strategy objectives.
 const DEFAULT_PICK_RULES={mustPick:['DET']};
 const CONFIDENCE_TIE_BAND=.025;
@@ -198,7 +198,7 @@ function restoreFullWeekState(){
 
 const nowIso=()=>new Date().toISOString();
 const hoursOld=ts=>!ts?Infinity:Math.max(0,(Date.now()-new Date(ts).getTime())/36e5);
-function implied(ml){if(ml==null||ml==='')return null;ml=Number(ml);return ml<0?(-ml)/((-ml)+100):100/(ml+100)}
+function implied(ml){if(ml==null||ml==='')return null;ml=Number(ml);if(!Number.isFinite(ml)||Math.abs(ml)<100)return null;return ml<0?(-ml)/((-ml)+100):100/(ml+100)}
 function market(g){const a=implied(g.awayML),h=implied(g.homeML);if(a==null||h==null)return{away:null,home:null};const s=a+h;return{away:a/s,home:h/s}}
 function sideOf(g,pick=g.pick){return pick===g.away?0:pick===g.home?1:null}
 function teamFor(g,s){return s===0?g.away:g.home}
@@ -228,7 +228,7 @@ function iqFormWeight(sample){
 }
 function iqProb(g,s){
   const mp=marketProb(g,s),fp=formProb(g,s);
-  if(fp==null)return mp??ownProb(g,s);
+  if(fp==null)return mp;
   const a=iqTeamRating(g.away),h=iqTeamRating(g.home);
   const sample=Math.max(1,Math.min(Number(a?.games||1),Number(h?.games||1)));
   const formWeight=iqFormWeight(sample);
@@ -244,7 +244,7 @@ function scenarioProbability(marketP,iqP,scenario=0){
 }
 function probabilityProfile(g,s){
   const marketP=marketProb(g,s),independentP=iqProb(g,s);
-  if(marketP==null&&independentP==null){const p=ownProb(g,s);return{market:null,iq:null,pick:p,confidence:p,low:p,high:p,disagreement:0}}
+  if(marketP==null&&independentP==null)return{market:null,iq:null,pick:null,confidence:null,low:null,high:null,disagreement:null};
   if(marketP==null)return{market:null,iq:independentP,pick:independentP,confidence:independentP,low:independentP,high:independentP,disagreement:0};
   if(independentP==null)return{market:marketP,iq:null,pick:marketP,confidence:marketP,low:marketP,high:marketP,disagreement:0};
   const disagreement=Math.abs(marketP-independentP);
@@ -277,6 +277,7 @@ function confidenceRiskPenalty(games,card){
   for(let i=0;i<games.length;i++)for(let j=i+1;j<games.length;j++){
     if(isLocked(games[i])||isLocked(games[j]))continue;
     const pi=confidenceSafetyProb(games[i],card.choices[i]),pj=confidenceSafetyProb(games[j],card.choices[j]);
+    if(pi==null||pj==null)continue;
     if(pi>pj+CONFIDENCE_TIE_BAND&&card.weights[i]<card.weights[j])penalty++;
     if(pj>pi+CONFIDENCE_TIE_BAND&&card.weights[j]<card.weights[i])penalty++;
   }
@@ -299,18 +300,18 @@ function allocateConfidence(card,games,locked=new Set()){
   return c;
 }
 function seedRiskCalibratedConfidence(card,games,locked=new Set()){return allocateConfidence(card,games,locked)}
-function expectedWinnerSide(g){return probabilityProfile(g,1).pick>=.5?1:0}
+function expectedWinnerSide(g){const p=probabilityProfile(g,1).pick;return p==null?null:(p>=.5?1:0)}
 function strategicPickEvidence(g,fromSide,toSide,{proxyField=true}={}){
-  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=toSide!==expected;
+  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=expected!=null&&toSide!==expected;
   const marketSupported=profile.market==null||profile.market>=MIN_OPTIONAL_MARKET_PROB;
-  const leverage=profile.pick-ownership;
+  const leverage=profile.pick==null?null:profile.pick-ownership;
   const stable=profile.disagreement<=.06;
-  const eligible=!contrarian||(profile.pick>=MIN_OPTIONAL_FLIP_PROB&&marketSupported&&leverage>=MIN_OPTIONAL_LEVERAGE&&ownership<=.32&&stable);
+  const eligible=profile.pick!=null&&(!contrarian||(profile.pick>=MIN_OPTIONAL_FLIP_PROB&&marketSupported&&leverage>=MIN_OPTIONAL_LEVERAGE&&ownership<=.32&&stable));
   const classification=!contrarian&&profile.pick>=.55&&stable?'STRONG FLIP':'OPTIONAL FLIP';
-  return{eligible,classification,contrarian,expectedWinner:teamFor(g,expected),pickProbability:profile.pick,confidenceProbability:profile.confidence,marketProbability:profile.market,iqProbability:profile.iq,ownership,leverage,disagreement:profile.disagreement,proxyField};
+  return{eligible,classification,contrarian,expectedWinner:expected==null?null:teamFor(g,expected),pickProbability:profile.pick,confidenceProbability:profile.confidence,marketProbability:profile.market,iqProbability:profile.iq,ownership,leverage,disagreement:profile.disagreement,proxyField};
 }
 function upsidePickEvidence(g,toSide){
-  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=toSide!==expected,leverage=profile.pick-ownership;
+  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=expected!=null&&toSide!==expected,leverage=profile.pick==null?null:profile.pick-ownership;
   const marketSupported=profile.market==null||profile.market>=.30;
   const eligible=contrarian&&profile.pick>=.32&&marketSupported&&ownership<=.20&&leverage>=.12&&profile.disagreement<=.10;
   return{eligible,classification:'MAX UPSIDE',contrarian,pickProbability:profile.pick,confidenceProbability:profile.confidence,marketProbability:profile.market,iqProbability:profile.iq,ownership,leverage,disagreement:profile.disagreement};
@@ -379,6 +380,13 @@ function lockedCardError(games,card){
   return '';
 }
 function fixedWinner(g){return g.completed && (g.winner===0||g.winner===1)?g.winner:null}
+function missingProjectionMessage(games){
+  const missing=games.filter(g=>fixedWinner(g)==null&&!Number.isFinite(iqProb(g,1)));
+  if(!missing.length)return '';
+  const names=missing.slice(0,3).map(g=>g.away+' @ '+g.home).join(', ');
+  return `No usable odds or team ratings for ${names}${missing.length>3?' and '+(missing.length-3)+' more':''}. Strategy cards are paused rather than using CBS pick popularity as win odds.`;
+}
+function requireProjections(games){const message=missingProjectionMessage(games);if(message)throw new Error(message)}
 function lockedIndices(games){return new Set(games.map((g,i)=>(isLocked(g)||g.protectedConfidence)?i:-1).filter(i=>i>=0))}
 async function refreshResults(silent=true){
   let updated=0;
@@ -494,6 +502,7 @@ function resolveFieldGameIndex(games,record){
   return record.gameId==null?-1:games.findIndex(g=>g.id===record.gameId);
 }
 function buildWorlds(games,poolSize,iters,seed=20260908,fieldModel=null,poolPrior=null){
+  requireProjections(games);
   const rnd=mulberry32(seed),n=games.length,fieldN=Math.max(1,(poolSize||102)-1),worlds=new Array(iters);
   const probs=games.map(g=>[0,1].map(s=>({market:marketProb(g,s),iq:iqProb(g,s)})));
   const scheduleMap=new Map((fieldModel?.schedule||[]).map(x=>[x.away+'|'+x.home,x.defaultWeight]));
@@ -721,6 +730,7 @@ function searchCandidates(games,current,poolSize,opts={}){
   return{worlds,baseEval,candidateCount:all.length,testedCount:all.length+confidenceEvaluations,candidates:[...selected.values()]};
 }
 function safestExpectedCard(games,current){
+  requireProjections(games);
   const locked=lockedIndices(games),card={choices:[...current.choices],weights:new Array(games.length)},used=new Set([...locked].map(i=>current.weights[i])),available=games.map((_,i)=>i+1).filter(w=>!used.has(w));let next=0;
   for(let i=0;i<games.length;i++){
     if(locked.has(i)){card.choices[i]=current.choices[i];card.weights[i]=current.weights[i];continue}
@@ -733,7 +743,7 @@ function safestExpectedCard(games,current){
 }
 function addCardCandidate(map,card){if(card&&validConfidence(card.weights,card.choices.length))map.set(cardKey(card),clone(card))}
 function strategyFlipEvidence(g,toSide,strategy='balanced'){
-  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=toSide!==expected,leverage=profile.pick-ownership;
+  const profile=probabilityProfile(g,toSide),ownership=ownProb(g,toSide),expected=expectedWinnerSide(g),contrarian=expected!=null&&toSide!==expected,leverage=profile.pick==null?null:profile.pick-ownership;
   const cfg=strategy==='balanced'
     ?{pick:.40,market:.35,ownership:.32,leverage:.08,disagreement:.08}
     :strategy==='aggressive'
@@ -763,15 +773,13 @@ function chooseLaneCard(strategy,pool,priorCards=[],locked=new Set()){
     if(distinct&&strategyObjective(strategy,distinct.training)>=bestScore-.0015)return distinct;
     return best;
   }
-  const tolerance=strategy==='aggressive'?.004:.012;
-  const distinct=ranked.find(x=>priorCards.every(p=>cardStrategyDistance(x.card,p,locked).distinct)&&strategyObjective(strategy,x.training)>=bestScore-tolerance);
-  return distinct||best;
+  return best;
 }
 function strategyLaneConfig(strategy){
-  if(strategy==='balanced')return{maxFlips:1,maxCandidates:5,evDrop:4,bottomHalfAdd:.15,minFlips:0};
-  if(strategy==='aggressive')return{maxFlips:3,maxCandidates:7,evDrop:10,bottomHalfAdd:.28,minFlips:1};
-  if(strategy==='maxUpside')return{maxFlips:6,maxCandidates:8,evDrop:18,bottomHalfAdd:.42,minFlips:2};
-  return{maxFlips:0,maxCandidates:0,evDrop:0,bottomHalfAdd:0,minFlips:0};
+  if(strategy==='balanced')return{maxFlips:1,maxCandidates:5,evDrop:4,bottomHalfAdd:.15};
+  if(strategy==='aggressive')return{maxFlips:3,maxCandidates:7,evDrop:10,bottomHalfAdd:.28};
+  if(strategy==='maxUpside')return{maxFlips:6,maxCandidates:8,evDrop:18,bottomHalfAdd:.42};
+  return{maxFlips:0,maxCandidates:0,evDrop:0,bottomHalfAdd:0};
 }
 function buildStrategyCards(strategy,games,safeSeed,tuningWorlds,locked){
   const cfg=strategyLaneConfig(strategy),raw=new Map();
@@ -786,11 +794,9 @@ function buildStrategyCards(strategy,games,safeSeed,tuningWorlds,locked){
   leverage.sort((a,b)=>b.value-a.value);
   const usable=leverage.slice(0,cfg.maxCandidates);
   function combinations(start,left,chosen){
-    if(chosen.length>=cfg.minFlips){
-      const card=clone(safeSeed);
-      for(const x of chosen)card.choices[x.i]=1-card.choices[x.i];
-      addCardCandidate(raw,allocateConfidence(card,games,locked));
-    }
+    const card=clone(safeSeed);
+    for(const x of chosen)card.choices[x.i]=1-card.choices[x.i];
+    addCardCandidate(raw,allocateConfidence(card,games,locked));
     if(left===0)return;
     for(let j=start;j<usable.length;j++)combinations(j+1,left-1,[...chosen,usable[j]]);
   }
@@ -798,8 +804,6 @@ function buildStrategyCards(strategy,games,safeSeed,tuningWorlds,locked){
   const prelim=[...raw.values()].map(card=>({card,eval:evaluateCard(card,tuningWorlds)}));
   const safestEval=evaluateCard(safeSeed,tuningWorlds);
   const admissible=prelim.filter(x=>{
-    const flips=x.card.choices.filter((v,i)=>v!==safeSeed.choices[i]).length;
-    if(flips<cfg.minFlips&&usable.length>=cfg.minFlips)return false;
     return x.eval.avg>=safestEval.avg-cfg.evDrop&&x.eval.bottomHalf<=safestEval.bottomHalf+cfg.bottomHalfAdd;
   });
   const seeds=(admissible.length?admissible:prelim)
@@ -840,7 +844,6 @@ function buildStrategyFrontier(games,current,worlds,extraCards=[],poolSize=102,p
       if(strategy==='maxUpside'&&x.flips>6)return false;
       if(x.training.avg<safestEval.avg-cfg.evDrop)return false;
       if(x.training.bottomHalf>safestEval.bottomHalf+cfg.bottomHalfAdd)return false;
-      if(cfg.minFlips>0&&laneResults[strategy].eligibleFlips>=cfg.minFlips&&x.flips<cfg.minFlips)return false;
       return true;
     });
     const pool=admissible.length?admissible:evaluated;
@@ -1724,6 +1727,7 @@ function renderModelLabResult(result,games){
 }
 async function buildFullSlateLabResult(){
   const games=clone(state.games);
+  requireProjections(games);
   const saved=state.optimization;
   const completeSaved=saved&&saved.modelBuild===MODEL_BUILD&&['safest','balanced','aggressive','maxUpside'].every(key=>saved.strategies?.[key]?.card&&saved.strategies[key]?.eval&&!lockedCardError(games,saved.strategies[key].card)&&!requiredPickError(games,saved.strategies[key].card));
   if(completeSaved)return{games,result:{strategies:saved.strategies},source:'saved-live-simulation'};
@@ -1734,6 +1738,7 @@ async function buildFullSlateLabResult(){
 function scenarioGameLocked(g){return !!(g?.locked||g?.completed)}
 async function buildLiveScenarioResult(){
   const games=clone(state.games);
+  requireProjections(games);
   let current=ensureValidCard(cardFromGames(games),games.length);
   if(!completeCard(games))current=safestExpectedCard(games,current);
   const result=runOptimizer(games,state.poolSize,{currentCard:current,searchIters:SEARCH_ITERS,finalIters:FINAL_ITERS,seed:20260908,fieldModel:state.fieldModel||null,poolPrior:poolHistoryPrior});
@@ -1924,7 +1929,7 @@ function render(){
   const f=dataFreshness(state),prov=!(f.cbs.current&&f.market.current);$('top2Sub').textContent=prov?'PROVISIONAL · stale inputs':'current IQ card';$('winSub').textContent=prov?'PROVISIONAL · stale inputs':'current IQ card';
   let n=0,d=0;for(const g of state.games){const s=sideOf(g);if(s!=null&&g.weight){n+=ownProb(g,s)*g.weight;d+=g.weight}}$('chalk').textContent=d?pct(n/d,0):'—';const mnf=state.games[state.games.length-1];$('tie').textContent=mnf?.total?Math.round(mnf.total):'—';
   const verified=verifiedCbsCard(state.games),orig=verified||state.originalCard,rec=state.recommendedCard;
-  $('games').innerHTML=state.games.map((g,i)=>{const s=sideOf(g),m=market(g),r=s==null?{t:'UNPICKED',c:'blue'}:(()=>{const e=(marketProb(g,s)??ownProb(g,s))-ownProb(g,s);return e>=.08?{t:'UNDER-OWNED',c:'green'}:e<=-.08?{t:'OVER-OWNED',c:'yellow'}:{t:'FAIR',c:'blue'}})(),os=orig?.choices?.[i],rs=rec?.choices?.[i],changed=rec&&(rs!==s||rec.weights[i]!==g.weight);
+  $('games').innerHTML=state.games.map((g,i)=>{const s=sideOf(g),m=market(g),r=s==null?{t:'UNPICKED',c:'blue'}:(()=>{const marketP=marketProb(g,s);if(marketP==null)return{t:'NO ODDS',c:'warn'};const e=marketP-ownProb(g,s);return e>=.08?{t:'UNDER-OWNED',c:'green'}:e<=-.08?{t:'OVER-OWNED',c:'yellow'}:{t:'FAIR',c:'blue'}})(),os=orig?.choices?.[i],rs=rec?.choices?.[i],changed=rec&&(rs!==s||rec.weights[i]!==g.weight);
     return `<div class="game ${changed?'changed':''} ${g.locked?'locked':''}"><div class="gamehead"><span>Game ${i+1}</span><span>${g.weight?g.weight+' confidence':'confidence pending'}${g.protectedConfidence?' · pick + confidence protected':g.protectedPick?' · pick protected':''}</span></div><div class="matchup"><div class="team"><div class="teamname">${g.away}</div><div class="pct">${g.awayPct}% CBS · ${pct(m.away,0)} market</div><button class="pickbtn ${s===0?'selected':''} ${rs===0?'recommended':''}" data-pick="${g.away}" data-id="${g.id}" ${g.locked?'disabled':''}>${s===0?'✓ '+g.away:'Pick '+g.away}</button></div><div class="at">@</div><div class="team right"><div class="teamname">${g.home}</div><div class="pct">${g.homePct}% CBS · ${pct(m.home,0)} market</div><button class="pickbtn ${s===1?'selected':''} ${rs===1?'recommended':''}" data-pick="${g.home}" data-id="${g.id}" ${g.locked?'disabled':''}>${s===1?'✓ '+g.home:'Pick '+g.home}</button></div></div>${g.locked?`<div class="lockedbar">🔒 ${g.completed?'FINAL':'STARTED'}${g.statusText?' · '+g.statusText:''}${g.completed&&fixedWinner(g)!=null?' · Winner: '+teamFor(g,fixedWinner(g)):''}</div>`:''}
     <div class="card-state"><div class="statebox"><span>${verified?'Verified CBS':'Original IQ'}</span><b>${orig?teamFor(g,os)+' · '+orig.weights[i]:'—'}</b></div><div class="statebox"><span>Current IQ</span><b>${s!=null?teamFor(g,s)+' · '+(g.weight||'—'):'—'}</b></div><div class="statebox"><span>IQ recommends</span><b>${rec?teamFor(g,rs)+' · '+rec.weights[i]:'Run Simulation'}</b></div></div>
     <div class="intel"><div class="mini"><b>${moneylineText(g.awayML)}</b><span>${g.away} ML</span></div><div class="mini"><b class="${r.c==='green'?'good':r.c==='yellow'?'warn':''}">${r.t}</b><span>Market vs pool</span></div><div class="mini"><b>${moneylineText(g.homeML)}</b><span>${g.home} ML</span></div><div class="mini"><b>${g.weight||'—'}</b><span>confidence</span></div></div><div class="inputs"><label>${g.away} moneyline<input data-field="awayML" data-id="${g.id}" type="number" value="${g.awayML??''}"></label><label>${g.home} moneyline<input data-field="homeML" data-id="${g.id}" type="number" value="${g.homeML??''}"></label><label>Confidence<input data-field="weight" data-id="${g.id}" type="number" min="1" max="${state.games.length}" value="${g.weight??''}" ${g.locked?'disabled':''}></label></div></div>`}).join('');
@@ -1949,6 +1954,8 @@ async function runSimulation(){
   const cis=cardImportStatus();
   const partialCard=partialCardBlocksSimulation(state.games,state.confidenceStatus);
   if(partialCard){const issues=cardImportIssues(state.games),message=`IQ imported a partial CBS card: ${cis.picks}/${state.games.length} winners and ${cis.unique}/${state.games.length} unique confidence values. ${issues.slice(0,4).join(' · ')}${issues.length>4?` · plus ${issues.length-4} more issue(s)`:''}.`;show(message+' Finish or clear the partial CBS card before simulating so IQ does not guess which entries are intentional.','red');if(new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('cbs',message,true);return}
+  const projectionError=missingProjectionMessage(state.games);
+  if(projectionError){state.optimization=null;state.recommendedCard=null;state.sim=null;save();render();show(projectionError,'yellow');if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('simulation',projectionError,true);return}
   const f=dataFreshness(state),baseline=simulationCurrentCard(state.games),current=baseline.card,blank=baseline.source==='generated_baseline';
   if(!blank&&!state.originalCard)state.originalCard=snapshotCard();
   $('optBtn').disabled=true;$('progress').classList.add('show');$('progressText').textContent=blank?'Building four Week '+(state.week||'')+' strategies from the blank CBS slate…':'Locking verified games and optimizing the remaining card…';
@@ -2110,7 +2117,7 @@ async function boot(){
     await runSimulation();
   }
 }
-globalThis.SFIQ_TEST={applyPublishedLockedPicks,applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
+globalThis.SFIQ_TEST={applyPublishedLockedPicks,applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,missingProjectionMessage,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
 if(!TESTING)boot();
 </script>
 </body></html>
