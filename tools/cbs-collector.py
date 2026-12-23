@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Persistent-browser CBS collector for Sunday Funday IQ."""
 import importlib.util
-import argparse, json, os, re, sys, urllib.request, urllib.error
+import argparse, json, math, os, re, sys, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 try:
@@ -100,6 +100,28 @@ def authenticated_self_block(text):
             for team,w in window: out.extend([team,f'({w})'])
             return '\n'.join(out)
     return ''
+def espn_moneyline(value):
+    if isinstance(value,bool) or value is None: return None
+    try: number=float(value)
+    except (TypeError,ValueError): return None
+    return int(number) if math.isfinite(number) and number.is_integer() and 100<=abs(number)<=100000 else None
+
+def extract_espn_market(comp):
+    odds=comp.get('odds') or []
+    if not odds or not isinstance(odds[0],dict): return None
+    def obj(value): return value if isinstance(value,dict) else {}
+    o=odds[0]; money=obj(o.get('moneyline'))
+    def side(which):
+        close=obj(obj(money.get(which)).get('close')).get('odds')
+        legacy=obj(o.get(which+'TeamOdds'))
+        return next((v for v in (espn_moneyline(close),espn_moneyline(legacy.get('moneyLine')),espn_moneyline(legacy.get('moneyline'))) if v is not None),None)
+    a,h=side('away'),side('home')
+    if a is None or h is None: return None
+    try: total=float(o.get('overUnder'))
+    except (TypeError,ValueError): total=None
+    if total is not None and (not math.isfinite(total) or not 0<total<200): total=None
+    return {'awayML':a,'homeML':h,'total':total}
+
 def fetch_week_slate(season,week):
     """Get the complete NFL week so finished games cannot disappear from IQ."""
     url=f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}'
@@ -107,7 +129,7 @@ def fetch_week_slate(season,week):
     try:
         with urllib.request.urlopen(req,timeout=20) as r: data=json.loads(r.read().decode())
     except Exception: return []
-    slate=[]
+    slate=[]; captured=iso_now()
     for ev in data.get('events',[]):
         comp=(ev.get('competitions') or [{}])[0]; teams=comp.get('competitors') or []
         away=next((x for x in teams if x.get('homeAway')=='away'),None); home=next((x for x in teams if x.get('homeAway')=='home'),None)
@@ -122,7 +144,10 @@ def fetch_week_slate(season,week):
                 try:
                     av=float(away.get('score')); hv=float(home.get('score')); winner=a if av>hv else h if hv>av else None
                 except Exception: pass
-        slate.append({'away':a,'home':h,'completed':completed,'winner':winner,'statusText':st.get('shortDetail') or st.get('detail') or st.get('description') or ''})
+        row={'away':a,'home':h,'completed':completed,'winner':winner,'statusText':st.get('shortDetail') or st.get('detail') or st.get('description') or ''}
+        market=extract_espn_market(comp) if not completed else None
+        if market: row['espnOdds']={**market,'capturedAt':captured}
+        slate.append(row)
     return slate
 def post_capture(capture):
     req=urllib.request.Request(RECEIVER,data=json.dumps(capture).encode(),method='POST',headers={'Content-Type':'application/json'})
@@ -161,6 +186,8 @@ def collect(debug_odds=False):
             picks['title']='NFL Football Tourney | Picks'; standings['title']='NFL Football Tourney | Weekly Standings'; odds['title']=f'CBS NFL Odds | Week {week}'
             if debug_odds: print(f'ODDS_URL={odds_url}'); print('\n'.join(odds.get('text','').splitlines()[:220]))
             capture={'product':'CBS Pick’em IQ automated local capture','version':'1.0.10','exportedAt':iso_now(),'privacy':'Raw browser text remains local and is sent only to the localhost sanitizer.','slate':slate,'snapshots':[picks,standings,odds]+([overall] if overall else [])}
+            espn_rows=[{'away':g['away'],'home':g['home'],**g['espnOdds']} for g in slate if g.get('espnOdds')]
+            if espn_rows: capture['espnMarket']={'season':season,'week':week,'capturedAt':espn_rows[0]['capturedAt'],'rows':espn_rows}
             result=post_capture(capture)
             if not result.get('ok'): raise RuntimeError(result.get('error') or 'CBS receiver rejected capture')
             print(json.dumps(result))

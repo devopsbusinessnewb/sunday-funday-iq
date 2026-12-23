@@ -1555,7 +1555,7 @@ async function importScan(obj){
   applyPublishedLockedPicks(obj);
   state.fieldModel=extractFieldModel(obj,state.games);save();
   render();
-  try{await refreshMarket(true)}catch{}
+  if(!dataFreshness(state).market.current){try{await refreshMarket(true)}catch{}}
   const cis=cardImportStatus();if(cis.complete)show(`CBS data refreshed — imported ${cis.picks}/${state.games.length} picks and all ${cis.unique} confidence values.`);else show(`CBS data refreshed, but IQ could only reconstruct ${cis.picks}/${state.games.length} picks and ${cis.unique}/${state.games.length} confidence values. Completed games are preserved automatically; if this still appears, create one new scan with Picks and Weekly Standings open.`,'yellow');
 }
 
@@ -2105,7 +2105,7 @@ async function boot(){
       const warning=friendlyRefreshError(e);
       renderRunProgress('market',warning+' Falling back to the latest published Week data and refreshing market odds…');
       try{await loadPublishedCbs({silent:true,onlyIfNewer:false})}catch{}
-      const marketFallback=await refreshMarket(true).catch(()=>false);
+      const marketFallback=dataFreshness(state).market.current||await refreshMarket(true).catch(()=>false);
       if(!marketFallback){show(warning,'red');renderRunProgress('cbs',warning,true);return}
       renderRunProgress('simulation',warning+' Building provisional strategy cards from the latest published CBS data plus fresh market odds…');
       await runSimulation();

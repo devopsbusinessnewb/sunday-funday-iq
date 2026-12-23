@@ -118,3 +118,30 @@ discordant[first_total]='o44.5'
 recovered=mod.parse_market('\n'.join(discordant),schedule)
 assert recovered[0]=={'away':'TB','home':'DAL','awayML':385,'homeML':-455,'total':None}
 assert len(recovered)==len(schedule)
+
+# ESPN's public server-side scoreboard supplies only missing current-week pairs.
+import copy
+fixture=copy.deepcopy(broken)
+fixture['exportedAt']='2026-10-15T17:00:01Z'
+fixture['espnMarket']={'season':2026,'week':6,'capturedAt':'2026-10-15T16:59:50Z','rows':[{'away':g['away'],'home':g['home'],'awayML':125,'homeML':-145,'total':44.5} for g in full[1:]]}
+try:
+    mod.load_previous=lambda: {'season':2026,'week':6,'poolSize':10}
+    mod.ENTRY_NAME='Synthetic Entry'
+    fallback=mod.sanitize_raw(fixture)
+    mod.validate_sanitized(fallback)
+    assert not fallback['marketMissing'] and fallback['marketCapturedAt']=='2026-10-15T16:59:50Z'
+    assert 'ESPN' in fallback['marketSource'] and fallback['market'][1]['awayML']==125
+    assert fallback['market'][0]==partial['market'][0] and fallback['verifiedLockedPicks']==partial['verifiedLockedPicks']
+    assert 'espnMarket' not in fallback and 'myCard' not in fallback
+    for change in ('week','timestamp','missing_pair','duplicate'):
+        invalid=copy.deepcopy(fixture)
+        if change=='week': invalid['espnMarket']['week']=5
+        elif change=='timestamp': invalid['espnMarket']['capturedAt']='2026-10-14T16:59:50Z'
+        elif change=='missing_pair': invalid['espnMarket']['rows'][0]['homeML']=None
+        else: invalid['espnMarket']['rows'].append(copy.deepcopy(invalid['espnMarket']['rows'][0]))
+        bad=mod.sanitize_raw(invalid)
+        assert bad['marketMissing'] and bad['marketCapturedAt'] is None,change
+finally:
+    mod.load_previous=previous_loader
+    mod.ENTRY_NAME=previous_entry_name
+print('ESPN fallback, incomplete/wrong-week/stale/duplicate rejection passed')
