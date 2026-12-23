@@ -56,3 +56,11 @@ for team,weight in zip(teams[1:],range(13,0,-1)):
 assert collector.authenticated_self_block('\n'.join(ambiguous))=='', 'Ambiguous two-team confidence row must fail closed'
 
 print('CBS collector card regression: PASS')
+
+# Scoreboard paired moneylines are extracted independently of CBS ownership.
+comp={'odds':[{'moneyline':{'away':{'close':{'odds':'+135'}},'home':{'close':{'odds':'-155'}}},'overUnder':43.5}]}
+assert collector.extract_espn_market(comp)=={'awayML':135,'homeML':-155,'total':43.5}
+assert collector.extract_espn_market({'odds':[{'awayTeamOdds':{'moneyLine':125},'homeTeamOdds':{'moneyLine':-145}}]})=={'awayML':125,'homeML':-145,'total':None}
+assert collector.extract_espn_market({'odds':[{'moneyline':{'away':{'close':{'odds':'+110'}}}}]}) is None
+assert collector.extract_espn_market({'odds':[{'moneyline':{'away':'invalid'}}]}) is None
+print('ESPN paired moneyline extraction passed')

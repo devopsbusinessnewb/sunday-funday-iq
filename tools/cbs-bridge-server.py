@@ -6,7 +6,7 @@ The service sanitizes it in memory, writes data/live/cbs-pickem.json, and may
 commit/push when SFIQ_AUTO_PUSH=1.
 """
 import importlib.util
-import json, os, re, subprocess, sys, threading, uuid
+import json, math, os, re, subprocess, sys, threading, uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -280,6 +280,29 @@ def verified_final_picks(text, entry_name, schedule, finals, week):
             result.append({'away':a,'home':h,'pick':pick,'weight':weight})
     return result
 
+def validated_espn_market(raw,season,week,schedule):
+    """Accept only this week's timestamped, exact-match, paired collector quotes."""
+    p=raw.get('espnMarket')
+    if not isinstance(p,dict) or p.get('season')!=season or p.get('week')!=week or not isinstance(p.get('rows'),list): return {},None
+    try:
+        captured=datetime.fromisoformat(p['capturedAt'].replace('Z','+00:00'))
+        exported=datetime.fromisoformat(raw['exportedAt'].replace('Z','+00:00'))
+        if not -60<=(exported-captured).total_seconds()<=600: return {},None
+    except (KeyError,TypeError,ValueError,AttributeError): return {},None
+    pairs={}; duplicates=set(); allowed=set(schedule)
+    for row in p['rows']:
+        if not isinstance(row,dict): continue
+        key=(norm_team(row.get('away')),norm_team(row.get('home')))
+        if key not in allowed: continue
+        if key in pairs: duplicates.add(key); continue
+        a,h=row.get('awayML'),row.get('homeML')
+        if not all(type(v) is int and 100<=abs(v)<=100000 for v in (a,h)): continue
+        total=row.get('total')
+        if type(total) not in (int,float) or not math.isfinite(total) or not 0<total<200: total=None
+        pairs[key]={'away':key[0],'home':key[1],'awayML':a,'homeML':h,'total':total}
+    for key in duplicates: pairs.pop(key,None)
+    return pairs,captured.isoformat().replace('+00:00','Z')
+
 def sanitize_raw(raw):
     if not isinstance(raw,dict) or not isinstance(raw.get('snapshots'),list): raise ValueError('Invalid raw CBS capture')
     picks=latest_snapshot(raw,r'\|\s*Picks\b'); standings=latest_snapshot(raw,r'Weekly Standings|/standings/weekly'); overall=latest_snapshot(raw,r'Overall Standings|/standings/overall'); odds=latest_snapshot(raw,r'CBS NFL Odds|cbssports\.com/nfl/odds')
@@ -294,13 +317,16 @@ def sanitize_raw(raw):
     current_market=parse_market(ot,schedule); current_by_key={(m['away'],m['home']):m for m in current_market}; prev_by_key={(m.get('away'),m.get('home')):m for m in prev.get('market',[]) if isinstance(m,dict)} if prev.get('week')==week and prev.get('season')==season else {}
     slate_by_key={(g['away'],g['home']):g for g in slate}; final_games={k for k,g in slate_by_key.items() if g.get('completed')}
     if not final_games: final_games={(norm_team(a),norm_team(h)) for a,h in re.findall(r'(?:^|\n)FINAL\s*\n([A-Z]{2,3})\n([A-Z]{2,3})(?:\n|$)',st,re.I)}
-    market=[]; missing=[]
+    espn_by_key,espn_at=validated_espn_market(raw,season,week,schedule)
+    market=[]; missing=[]; espn_used=0; cbs_used=0
     for game in schedule:
         fresh=current_by_key.get(game)
-        if fresh: market.append(fresh); continue
+        if fresh: market.append(fresh); cbs_used+=1; continue
         if game in final_games:
             prior=prev_by_key.get(game)
             market.append(prior if prior else {'away':game[0],'home':game[1],'awayML':None,'homeML':None,'total':None}); continue
+        alternative=espn_by_key.get(game)
+        if alternative: market.append(alternative); espn_used+=1; continue
         missing.append(game)
         market.append({'away':game[0],'home':game[1],'awayML':None,'homeML':None,'total':None})
     pairs=parse_entry_card(st,ENTRY_NAME,len(schedule)); pm=re.search(r'\b(\d+)\s*/\s*(\d+)\s+Picks\b',pt,re.I); picked=int(pm.group(1)) if pm else (len(pairs) if pairs else 0); total=int(pm.group(2)) if pm else len(schedule)
@@ -331,6 +357,9 @@ def sanitize_raw(raw):
     # A market outage must not discard signed-in CBS evidence. Never pass
     # prior odds for open games off as fresh, or relax the full-card save check.
     payload['marketMissing']=[f'{a}|{h}' for a,h in missing]
+    if espn_used and not missing:
+        payload['marketSource']=f'CBS Sports + ESPN scoreboard odds - Week {week}' if cbs_used else f'ESPN scoreboard odds - Week {week}'
+        payload['marketCapturedAt']=min(espn_at,payload['marketCapturedAt']) if cbs_used else espn_at
     if missing:
         payload['marketCapturedAt']=None
         payload['marketSource']=f'CBS Sports odds incomplete - Week {week}'
