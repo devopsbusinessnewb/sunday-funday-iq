@@ -47,8 +47,12 @@ if version >= (2,2,0):
 
 status=live.get('confidenceStatus')
 card=live.get('myCard')
-assert status in ('unsubmitted','partial','submitted'), f'unexpected confidenceStatus: {status!r}'
-if status == 'submitted':
+assert live.get('publicOnly') is True or status in ('unsubmitted','partial','submitted'), f'unexpected confidenceStatus: {status!r}'
+if live.get('publicOnly') is True:
+    bridge.validate_sanitized(live,public=True)
+    assert not any(k in live for k in bridge.OWNER_FIELDS)
+    card_state='public snapshot, personal card kept private'
+elif status == 'submitted':
     assert isinstance(card,dict), 'submitted status requires myCard'
     assert len(card.get('picks',[]))==n
     assert len(card.get('weights',[]))==n

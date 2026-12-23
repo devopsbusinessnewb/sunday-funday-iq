@@ -145,3 +145,29 @@ finally:
     mod.load_previous=previous_loader
     mod.ENTRY_NAME=previous_entry_name
 print('ESPN fallback, incomplete/wrong-week/stale/duplicate rejection passed')
+
+# Public publication must reconstruct its own schema and retain no personal fields.
+from tempfile import TemporaryDirectory
+private_fixture=copy.deepcopy(fallback)
+private_fixture['seasonContext']={'rank':2,'points':1234,'source':'private marker'}
+private_fixture['constraints']={'fixedPicks':['DET']}
+private_fixture['unexpected']={'private_note':'DO_NOT_PUBLISH'}
+private_fixture['fieldModel']['locked']=[{'away':'SEA','home':'DEN','observations':[{'pick':'SEA','weight':9,'name':'DO_NOT_PUBLISH'},{'pick':'DEN','weight':1}]}]
+public=mod.public_snapshot(private_fixture)
+mod.validate_sanitized(public,public=True)
+assert all(k not in public for k in mod.OWNER_FIELDS) and 'DO_NOT_PUBLISH' not in str(public)
+assert public['market']==private_fixture['market'] and public['marketCapturedAt']==private_fixture['marketCapturedAt']
+assert public['gameState'][0]['completed'] and public['gameState'][0]['started']
+assert public['fieldModel']['locked'][0]['observations']==[{'pick':'DEN','weight':1},{'pick':'SEA','weight':9}]
+with TemporaryDirectory() as tmp:
+    prior_output=mod.OUTPUT; prior_private=mod.private_output; prior_push=mod.push_snapshot
+    try:
+        mod.OUTPUT=Path(tmp)/'public.json'; mod.private_output=lambda:Path(tmp)/'private.json'; mod.push_snapshot=lambda:{'pushed':False}
+        mod.publish(private_fixture)
+        assert mod.load_private()['seasonContext']['rank']==2 and 'verifiedLockedPicks' in mod.load_private()
+        import json
+        on_disk=json.loads(mod.OUTPUT.read_text())
+        assert on_disk==public and 'myCard' not in on_disk
+    finally:
+        mod.OUTPUT=prior_output; mod.private_output=prior_private; mod.push_snapshot=prior_push
+print('Private/public split and anonymous ordered observations regression passed')

@@ -144,7 +144,7 @@ def fetch_week_slate(season,week):
                 try:
                     av=float(away.get('score')); hv=float(home.get('score')); winner=a if av>hv else h if hv>av else None
                 except Exception: pass
-        row={'away':a,'home':h,'completed':completed,'winner':winner,'statusText':st.get('shortDetail') or st.get('detail') or st.get('description') or ''}
+        row={'away':a,'home':h,'started':completed or str(st.get('state','')).lower()=='in','completed':completed,'winner':winner,'statusText':st.get('shortDetail') or st.get('detail') or st.get('description') or ''}
         market=extract_espn_market(comp) if not completed else None
         if market: row['espnOdds']={**market,'capturedAt':captured}
         slate.append(row)
