@@ -1,18 +1,15 @@
 {
   "product": "CBS Pick'em IQ Bridge \u2014 sanitized live input",
-  "version": "2.4.1",
+  "version": "2.4.2",
+  "publicOnly": true,
   "season": 2026,
   "week": 16,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-23T13:43:33.166201Z",
-  "source": "Automated local CBS browser capture",
-  "privacy": "Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.",
-  "confidenceStatus": "unsubmitted",
-  "cardIntentConfirmed": false,
-  "cardIntentSource": null,
-  "confidenceSource": "CBS Picks status",
-  "marketCapturedAt": "2026-12-23T13:43:26.154528Z",
+  "exportedAt": "2026-12-23T13:54:33.127345Z",
+  "source": "Public sanitized CBS and market inputs",
+  "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
+  "marketCapturedAt": "2026-12-23T13:54:25.902527Z",
   "marketSource": "ESPN scoreboard odds - Week 16",
   "market": [
     {
@@ -74,8 +71,8 @@
     {
       "away": "ARI",
       "home": "NO",
-      "awayML": 224,
-      "homeML": -273,
+      "awayML": 225,
+      "homeML": -274,
       "total": 44.5
     },
     {
@@ -128,123 +125,140 @@
       "total": 50.5
     }
   ],
+  "marketMissing": [],
   "gameState": [
     {
       "away": "HOU",
       "home": "PHI",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/24 - 8:15 PM EST"
+      "statusText": ""
     },
     {
       "away": "GB",
       "home": "CHI",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/25 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "BUF",
       "home": "DEN",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/25 - 4:30 PM EST"
+      "statusText": ""
     },
     {
       "away": "LAR",
       "home": "SEA",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/25 - 8:15 PM EST"
+      "statusText": ""
     },
     {
       "away": "CIN",
       "home": "IND",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/26 - 4:30 PM EST"
+      "statusText": ""
     },
     {
       "away": "WAS",
       "home": "MIN",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/26 - 8:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "TB",
       "home": "ATL",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "LAC",
       "home": "MIA",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "ARI",
       "home": "NO",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "NE",
       "home": "NYJ",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "CAR",
       "home": "PIT",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "CLE",
       "home": "BAL",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 1:00 PM EST"
+      "statusText": ""
     },
     {
       "away": "TEN",
       "home": "LV",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 4:05 PM EST"
+      "statusText": ""
     },
     {
       "away": "SF",
       "home": "KC",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 4:25 PM EST"
+      "statusText": ""
     },
     {
       "away": "JAX",
       "home": "DAL",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/27 - 8:20 PM EST"
+      "statusText": ""
     },
     {
       "away": "NYG",
       "home": "DET",
+      "started": false,
       "completed": false,
       "winner": null,
-      "statusText": "12/28 - 8:15 PM EST"
+      "statusText": ""
     }
   ],
   "fieldModel": {
-    "source": "Sanitized CBS revealed-pool observations",
-    "capturedAt": "2026-12-23T13:43:02.294184Z",
+    "source": "Anonymous aggregate CBS observations",
+    "capturedAt": "2026-12-23T13:54:02.782243Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -252,15 +266,14 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-16",
-      "ts": "2026-12-23T13:42:56.242486Z",
+      "ts": "2026-12-23T13:53:55.706432Z",
       "text": "CBS Pickem sanitized ownership\n0-0\nHOU\n82%\n0-0\nPHI\n18%\n0-0\nGB\n10%\n0-0\nCHI\n90%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n16%\n0-0\nSEA\n84%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n67%\n0-0\nATL\n33%\n0-0\nLAC\n80%\n0-0\nMIA\n20%\n0-0\nARI\n10%\n0-0\nNO\n90%\n0-0\nNE\n83%\n0-0\nNYJ\n17%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n82%\n0-0\nBAL\n18%\n0-0\nTEN\n13%\n0-0\nLV\n87%\n0-0\nSF\n86%\n0-0\nKC\n14%\n0-0\nJAX\n93%\n0-0\nDAL\n7%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-16/standings/weekly",
-      "ts": "2026-12-23T13:43:02.294184Z",
+      "ts": "2026-12-23T13:54:02.782243Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nHOU\nPHI\nSUN\nGB\nCHI\nSUN\nBUF\nDEN\nSUN\nLAR\nSEA\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET"
     }
-  ],
-  "marketMissing": []
+  ]
 }
