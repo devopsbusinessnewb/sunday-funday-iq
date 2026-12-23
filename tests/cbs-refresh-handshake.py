@@ -28,19 +28,21 @@ PAYLOAD = {
     'poolSize': 94,
     'exportedAt': '2026-10-09T05:00:00Z',
     'confidenceStatus': 'unsubmitted',
-    'market': [],
+    'slateSize': 1,
+    'market': [{'away':'DET','home':'GB','awayML':-110,'homeML':-110,'total':45}],
     'snapshots': [],
 }
 
 
 def request_json(url, method='GET'):
-    req = urllib.request.Request(url, data=(b'' if method == 'POST' else None), method=method)
+    req = urllib.request.Request(url, data=(b'' if method == 'POST' else None), method=method,headers={'Origin':bridge.APP_ORIGIN})
     with urllib.request.urlopen(req, timeout=3) as response:
         return response.status, response.headers, json.loads(response.read().decode('utf-8'))
 
 
 with TemporaryDirectory() as tmp:
     bridge.OUTPUT = Path(tmp) / 'cbs-pickem.json'
+    bridge.private_output=lambda: Path(tmp)/'private.json'
     with bridge.LOCK:
         bridge.SERVICE.update({
             'refreshing': False,
@@ -60,7 +62,7 @@ with TemporaryDirectory() as tmp:
             if not started:
                 return False
         time.sleep(0.08)
-        bridge.OUTPUT.write_text(json.dumps(PAYLOAD), encoding='utf-8')
+        bridge.private_output().write_text(json.dumps(PAYLOAD), encoding='utf-8')
         with bridge.LOCK:
             bridge.SERVICE.update({
                 'refreshing': False,
@@ -84,7 +86,7 @@ with TemporaryDirectory() as tmp:
         status, headers, started = request_json(base + '/refresh', 'POST')
         assert status == 202 and started['ok'] and started['runId'], started
         run_id = started['runId']
-        assert headers.get('Access-Control-Allow-Origin') == '*'
+        assert headers.get('Access-Control-Allow-Origin') == bridge.APP_ORIGIN
 
         # A duplicate phone tap must attach to the same in-flight run, not start
         # another collector/browser process.
@@ -107,7 +109,12 @@ with TemporaryDirectory() as tmp:
         _, live_headers, live = request_json(base + '/live')
         assert live['ok'] is True and live['payload']['exportedAt'] == PAYLOAD['exportedAt'], live
         assert live['lastCompletedRunId'] == run_id, live
-        assert live_headers.get('Access-Control-Allow-Origin') == '*'
+        assert live_headers.get('Access-Control-Allow-Origin') == bridge.APP_ORIGIN
+        try:
+            urllib.request.urlopen(urllib.request.Request(base+'/live',headers={'Origin':'https://untrusted.example'}),timeout=3)
+            raise AssertionError('untrusted browser accessed private data')
+        except urllib.error.HTTPError as exc:
+            assert exc.code==403 and not exc.headers.get('Access-Control-Allow-Origin')
     finally:
         server.shutdown()
         server.server_close()

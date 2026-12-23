@@ -19,6 +19,8 @@ COLLECTOR=ROOT/'tools'/'cbs-collector.py'
 AUTO_PUSH=os.environ.get('SFIQ_AUTO_PUSH','0')=='1'
 ENTRY_NAME=os.environ.get('SFIQ_CBS_ENTRY_NAME','').strip()
 AUTH_SELF_MARKER='__SFIQ_AUTHENTICATED_SELF__'
+OWNER_FIELDS=('myCard','verifiedLockedPicks','seasonContext','confidenceStatus','confidenceSource','cardIntentConfirmed','cardIntentSource','constraints')
+APP_ORIGIN='https://devopsbusinessnewb.github.io'
 MAX_BODY=8_000_000
 FORBIDDEN_KEYS=('cookie','authorization','csrf','token','jwt','session','secret','poolid','graphqlsummary','captures')
 FORBIDDEN_URL_BITS=('picks.cbssports.com/football/pickem/pools/','/graphql?')
@@ -34,7 +36,7 @@ def norm_team(v):
 def run_git(*args,check=True): return subprocess.run(['git',*args],cwd=ROOT,check=check,text=True,capture_output=True)
 def lower_blob(v): return json.dumps(v,separators=(',',':')).lower()
 
-def validate_sanitized(p):
+def validate_sanitized(p,public=False):
     if not isinstance(p,dict): raise ValueError('Payload must be an object')
     blob=lower_blob(p)
     for key in FORBIDDEN_KEYS:
@@ -44,7 +46,9 @@ def validate_sanitized(p):
     if p.get('product')!="CBS Pick'em IQ Bridge — sanitized live input": raise ValueError('Unexpected CBS payload product')
     if not isinstance(p.get('season'),int) or not isinstance(p.get('week'),int): raise ValueError('Missing season/week')
     if not isinstance(p.get('poolSize'),int) or p['poolSize']<1: raise ValueError('Missing pool size')
-    if p.get('confidenceStatus') not in ('submitted','unsubmitted','partial'): raise ValueError('Invalid confidenceStatus')
+    if public:
+        if p.get('publicOnly') is not True or any(k in p for k in OWNER_FIELDS): raise ValueError('Public payload contains personal fields')
+    elif p.get('publicOnly') or p.get('confidenceStatus') not in ('submitted','unsubmitted','partial'): raise ValueError('Invalid private confidenceStatus')
     slate_size=p.get('slateSize')
     if not isinstance(slate_size,int) or not 1<=slate_size<=16: raise ValueError('Missing full-week slate size')
     if len(p.get('market') or [])!=slate_size: raise ValueError('Published market must retain every game in the weekly slate')
@@ -72,7 +76,7 @@ def sanitize_slate(raw_slate):
         if a not in ABBR or h not in ABBR or a==h or (a,h) in seen: continue
         seen.add((a,h)); completed=bool(g.get('completed')); winner=norm_team(g.get('winner')) if g.get('winner') else None
         if winner not in (a,h): winner=None
-        out.append({'away':a,'home':h,'completed':completed,'winner':winner,'statusText':str(g.get('statusText') or '')[:120]})
+        out.append({'away':a,'home':h,'started':completed or g.get('started') is True,'completed':completed,'winner':winner,'statusText':str(g.get('statusText') or '')[:120]})
     return out
 
 def parse_ownership(text):
@@ -349,7 +353,7 @@ def sanitize_raw(raw):
     locked=parse_revealed_field(st,schedule,pool_size); own=fill_locked_ownership(own,locked); exported=str(raw.get('exportedAt') or iso_now())
     game_state=[]
     for a,h in schedule:
-        g=slate_by_key.get((a,h),{}); game_state.append({'away':a,'home':h,'completed':(a,h) in final_games,'winner':g.get('winner'),'statusText':g.get('statusText','')})
+        g=slate_by_key.get((a,h),{}); game_state.append({'away':a,'home':h,'started':(a,h) in final_games or g.get('started') is True,'completed':(a,h) in final_games,'winner':g.get('winner'),'statusText':g.get('statusText','')})
     payload={'product':"CBS Pick'em IQ Bridge — sanitized live input",'version':'2.4.1','season':season,'week':week,'slateSize':len(schedule),'poolSize':pool_size,'exportedAt':exported,'source':'Automated local CBS browser capture','privacy':'Raw CBS session/page data sanitized locally; pool/account identifiers and participant names not published.','confidenceStatus':status,'cardIntentConfirmed':bool(my_card and intent_confirmed),'cardIntentSource':'explicit-save-confirmation' if my_card else None,'confidenceSource':'Authenticated CBS Picks card' if my_card else ('Complete CBS controls detected but no intentional save/submission confirmed' if detected_card else 'CBS Picks status'),'marketCapturedAt':odds.get('ts') or exported,'marketSource':f'CBS Sports odds — Week {week}','market':market,'gameState':game_state,'fieldModel':{'source':'Sanitized CBS revealed-pool observations','capturedAt':standings.get('ts') or exported,'observedEntries':max([g['totalObserved'] for g in locked],default=0),'locked':locked},'snapshots':[{'title':'NFL Football Tourney | Picks','url':f'sanitized://cbs-pickem/week-{week}','ts':picks.get('ts') or exported,'text':ownership_text(schedule,own)},{'title':'NFL Football Tourney | Weekly Standings','url':f'sanitized://cbs-pickem/week-{week}/standings/weekly','ts':standings.get('ts') or exported,'text':standings_text(schedule,locked)}]}
     season_context=parse_season_context(overall,ENTRY_NAME,pool_size)
     if season_context: payload['seasonContext']=season_context
@@ -368,9 +372,62 @@ def sanitize_raw(raw):
         payload['verifiedLockedPicks']=verified
     return payload
 
+def public_snapshot(p):
+    """Reconstruct a public feed; never copy the private card or ordered entry observations."""
+    validate_sanitized(p)
+    week=p['week']; schedule=[(norm_team(row.get('away')),norm_team(row.get('home'))) for row in p['market']]
+    if len(set(schedule))!=len(schedule) or any(a not in ABBR or h not in ABBR or a==h for a,h in schedule): raise ValueError('Invalid market slate')
+    def number(v): return v if type(v) in (int,float) and math.isfinite(v) else None
+    def date(v):
+        try:
+            d=datetime.fromisoformat(v.replace('Z','+00:00'))
+            return d.astimezone(timezone.utc).isoformat().replace('+00:00','Z') if d.tzinfo else None
+        except (AttributeError,TypeError,ValueError): return None
+    exported=date(p.get('exportedAt'))
+    if not exported: raise ValueError('Invalid capture timestamp')
+    market=[{'away':a,'home':h,'awayML':number(row.get('awayML')),'homeML':number(row.get('homeML')),'total':number(row.get('total'))} for (a,h),row in zip(schedule,p['market'])]
+    by_key={(g['away'],g['home']):g for g in sanitize_slate(p.get('gameState'))}
+    game_state=[]
+    for a,h in schedule:
+        g=by_key.get((a,h),{}); completed=g.get('completed') is True; started=completed or g.get('started') is True
+        game_state.append({'away':a,'home':h,'started':started,'completed':completed,'winner':g.get('winner') if completed else None,'statusText':'Final' if completed else 'In progress' if started else ''})
+    picks=latest_snapshot(p,r'\|\s*Picks\b'); ownership=parse_ownership(str((picks or {}).get('text','')))
+    ownership={k:r for k,r in ownership.items() if 0<=r['awayPct']<=100 and 0<=r['homePct']<=100}
+    field=p.get('fieldModel') if isinstance(p.get('fieldModel'),dict) else {}; locked=[]; seen=set()
+    for g in field.get('locked') or []:
+        if not isinstance(g,dict): continue
+        a,h=norm_team(g.get('away')),norm_team(g.get('home'))
+        if (a,h) not in schedule or (a,h) in seen: continue
+        # Sort equivalent anonymous observations by pick and weight, removing entry order.
+        obs=sorted(({'pick':o['pick'],'weight':o['weight']} for o in (g.get('observations') or []) if isinstance(o,dict) and o.get('pick') in (a,h) and type(o.get('weight')) is int and 1<=o['weight']<=len(schedule)),key=lambda o:(o['pick'],o['weight']))
+        if obs: locked.append({'key':f'{a}|{h}','gameId':f'{a}-{h}','away':a,'home':h,'observations':obs,'totalObserved':len(obs)}); seen.add((a,h))
+    standings_at=date(field.get('capturedAt')) or exported
+    market_source=p.get('marketSource')
+    if not isinstance(market_source,str) or not re.fullmatch(r'(?:CBS Sports(?: \+ ESPN scoreboard)? odds|ESPN scoreboard odds)(?: incomplete)? - Week \d{1,2}',market_source): market_source='Sanitized market odds'
+    missing=[f'{a}|{h}' for (a,h),row,g in zip(schedule,market,game_state) if not g['completed'] and not all(type(row[k]) in (int,float) and abs(row[k])>=100 for k in ('awayML','homeML'))]
+    public={'product':p['product'],'version':'2.4.2','publicOnly':True,'season':p['season'],'week':week,'slateSize':len(schedule),'poolSize':p['poolSize'],'exportedAt':exported,'source':'Public sanitized CBS and market inputs','privacy':'Personal picks, confidence status, locked choices and individual season context stay on the private bridge.','marketCapturedAt':None if missing else date(p.get('marketCapturedAt')),'marketSource':market_source,'market':market,'marketMissing':missing,'gameState':game_state,'fieldModel':{'source':'Anonymous aggregate CBS observations','capturedAt':standings_at,'observedEntries':max((g['totalObserved'] for g in locked),default=0),'locked':locked},'snapshots':[{'title':'NFL Football Tourney | Picks','url':f'sanitized://cbs-pickem/week-{week}','ts':date((picks or {}).get('ts')) or exported,'text':ownership_text(schedule,ownership)},{'title':'NFL Football Tourney | Weekly Standings','url':f'sanitized://cbs-pickem/week-{week}/standings/weekly','ts':standings_at,'text':standings_text(schedule,locked)}]}
+    validate_sanitized(public,public=True)
+    return public
+
+def private_output(): return runtime.state_dir()/'cbs-private-latest.json'
+def write_atomic(path,payload):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
+    try:
+        tmp.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8'); tmp.replace(path)
+    finally: tmp.unlink(missing_ok=True)
+
+def load_private():
+    value=json.loads(private_output().read_text(encoding='utf-8'))
+    validate_sanitized(value)
+    return value
+
 def push_snapshot():
     if not AUTO_PUSH: return {'pushed':False,'reason':'SFIQ_AUTO_PUSH is not enabled'}
-    rel=str(OUTPUT.relative_to(ROOT)).replace('\\','/'); run_git('add',rel)
+    validate_sanitized(json.loads(OUTPUT.read_text(encoding='utf-8')),public=True)
+    rel=str(OUTPUT.relative_to(ROOT)).replace('\\','/'); staged=run_git('diff','--cached','--name-only').stdout.splitlines()
+    if any(name!=rel for name in staged): raise RuntimeError('Unexpected staged files; refusing automatic publication')
+    run_git('add',rel)
     if run_git('diff','--cached','--quiet',check=False).returncode==0: return {'pushed':False,'reason':'No CBS data changes'}
     week=json.loads(OUTPUT.read_text(encoding='utf-8')).get('week','unknown'); run_git('commit','-m',f'data: refresh CBS week {week}')
     push=run_git('push','origin','main',check=False)
@@ -384,7 +441,8 @@ def push_snapshot():
     return {'pushed':True,'commit':commit}
 
 def publish(payload):
-    validate_sanitized(payload); OUTPUT.parent.mkdir(parents=True,exist_ok=True); tmp=OUTPUT.with_suffix('.json.tmp'); tmp.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8'); tmp.replace(OUTPUT); result=push_snapshot()
+    public=public_snapshot(payload)
+    write_atomic(private_output(),payload); write_atomic(OUTPUT,public); result=push_snapshot()
     with LOCK: SERVICE['lastPublishedAt']=payload.get('exportedAt') or iso_now()
     return result
 
@@ -423,20 +481,27 @@ def run_collector(run_id=None,claimed=False):
         with LOCK: SERVICE['refreshing']=False; SERVICE['currentRunId']=None; SERVICE['lastCompletedRunId']=rid; SERVICE['lastRefreshFinished']=iso_now()
 
 class Handler(BaseHTTPRequestHandler):
-    def _cors(self): self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Headers','Content-Type'); self.send_header('Access-Control-Allow-Methods','GET,POST,OPTIONS')
+    def _trusted_origin(self): return not self.headers.get('Origin') or self.headers.get('Origin')==APP_ORIGIN
+    def _cors(self):
+        if self.headers.get('Origin')==APP_ORIGIN:
+            self.send_header('Access-Control-Allow-Origin',APP_ORIGIN); self.send_header('Vary','Origin'); self.send_header('Access-Control-Allow-Headers','Content-Type'); self.send_header('Access-Control-Allow-Methods','GET,POST,OPTIONS')
     def _json(self,code,value):
         body=json.dumps(value).encode(); self.send_response(code); self._cors(); self.send_header('Content-Type','application/json'); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(body)
-    def do_OPTIONS(self): self.send_response(204); self._cors(); self.end_headers()
+    def do_OPTIONS(self):
+        if not self._trusted_origin(): return self._json(403,{'ok':False,'error':'Untrusted browser origin'})
+        self.send_response(204); self._cors(); self.end_headers()
     def do_GET(self):
+        if not self._trusted_origin(): return self._json(403,{'ok':False,'error':'Untrusted browser origin'})
         if self.path=='/health': return self._json(200,{'ok':True,'service':'CBS IQ automation','autoPush':AUTO_PUSH,'stateRecoveryVersion':2})
         if self.path=='/status':
             status,collector=snapshot_status(); return self._json(200,{'ok':True,'autoPush':AUTO_PUSH,**status,'collector':collector})
         if self.path=='/live':
-            try: payload=json.loads(OUTPUT.read_text(encoding='utf-8'))
+            try: payload=load_private()
             except Exception as exc: return self._json(404,{'ok':False,'error':'Sanitized CBS payload is unavailable: '+str(exc)})
             status,_=snapshot_status(); return self._json(200,{'ok':True,'payload':payload,'lastCompletedRunId':status.get('lastCompletedRunId'),'lastCommit':status.get('lastCommit'),'publishedAt':status.get('lastPublishedAt')})
         self._json(404,{'ok':False,'error':'Not found'})
     def do_POST(self):
+        if not self._trusted_origin(): return self._json(403,{'ok':False,'error':'Untrusted browser origin'})
         try:
             if self.path=='/refresh-sync':
                 with LOCK: busy=SERVICE['refreshing']
@@ -444,7 +509,7 @@ class Handler(BaseHTTPRequestHandler):
                 run_collector(); status,_=snapshot_status()
                 if not status.get('lastRefreshOk'):
                     detail=str(status.get('lastRefreshError') or 'CBS refresh failed').strip().splitlines()[-1]; return self._json(400,{'ok':False,'error':detail})
-                try: payload=json.loads(OUTPUT.read_text(encoding='utf-8'))
+                try: payload=load_private()
                 except Exception as exc: return self._json(500,{'ok':False,'error':'CBS refreshed but the sanitized payload could not be loaded: '+str(exc)})
                 return self._json(200,{'ok':True,'payload':payload,'lastCommit':status.get('lastCommit'),'publishedAt':status.get('lastPublishedAt')})
             if self.path=='/refresh':

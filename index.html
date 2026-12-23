@@ -112,7 +112,7 @@ function strategySnapshot(state,live,now=Date.now(),scoreboard=[]){
     const confirmed=(state.confirmedLockedPicks||[]).find(r=>Number(r.season)===season&&Number(r.week)===week&&r.away===g.away&&r.home===g.home);
     // IQ-only edits are not a CBS submission. For a new lock, use only a
     // user-confirmed lock or a trusted submitted card, never a generated card.
-    const localActual=(g.locked||g.completed)&&!state.applied&&!['placeholder','model_applied','user_adjusted','user_final'].includes(state.confidenceStatus);
+    const localActual=!state.publicOnly&&(g.locked||g.completed)&&!state.applied&&!['private','placeholder','model_applied','user_adjusted','user_final'].includes(state.confidenceStatus);
     const verifiedPick=verified?(verified.choices[i]===0?g.away:g.home):null;
     const pick=confirmed?.pick||verifiedPick||(localActual?g.pick:null),weight=Number(confirmed?.weight??verified?.weights[i]??(localActual?g.weight:null)),side=pick===g.away?0:pick===g.home?1:null;
     const mismatch=side==null||!Number.isInteger(weight)||weight<1||weight>state.games.length||STRATEGIES.some(([key])=>opt.strategies[key].card.choices?.[i]!==side||opt.strategies[key].card.weights?.[i]!==weight);
@@ -286,7 +286,7 @@ async function bootHome(){
   const time=new Date(snapshot.ranAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const impact=snapshot.fieldImpact,impactText=impact?.classification==='WIDELY_SHARED_LOSS'?` · ${pct(impact.samePickShare,0)} of observed entries shared the locked loss`:'';
   const protectedTeams=(state.pickRules?.mustPick||['DET']).filter(t=>state.games?.some(g=>g.away===t||g.home===t));
-  $('status').textContent='Simulated '+time+(snapshot.inputWarning?' · '+snapshot.inputWarning:(snapshot.provisional?' · Estimated field':''))+(protectedTeams.length?' · '+protectedTeams.join('/')+' pick protected':'');
+  $('status').textContent='Simulated '+time+(state.publicOnly?' · Public inputs; personal CBS card not checked':'')+(snapshot.inputWarning?' · '+snapshot.inputWarning:(snapshot.provisional?' · Estimated field':''))+(protectedTeams.length?' · '+protectedTeams.join('/')+' pick protected':'');
   const recommendation=strategyAdvice(snapshot);
   if(recommendation){
     $('decision').classList.add('show');

@@ -400,3 +400,15 @@ const revealedReplay=vm.runInContext(`(()=>{
 })()`,ctx);
 if(revealedReplay.ignored||!revealedReplay.applied||revealedReplay.pick!=='MIN'||revealedReplay.weight!==2||revealedReplay.winner!==1||revealedReplay.other!==null)
   throw Error('Exact CBS lock did not survive independently of open picks');
+
+// An untrusted public feed must not carry personal state or attest actual picks.
+{const isolated={console,globalThis:null,setTimeout,clearTimeout,fetch:async()=>({ok:false})};isolated.globalThis=isolated;isolated.__SFIQ_TESTING__=true;vm.createContext(isolated);vm.runInContext(js,isolated);const test=isolated.SFIQ_TEST; const x=test.publicCbsInput({week:16,myCard:{picks:['DET']},confidenceStatus:'submitted',verifiedLockedPicks:[{}],seasonContext:{rank:1},cardIntentSource:'explicit-save-confirmation',constraints:{fixedPicks:['DET']}});
+if(!x.publicOnly||x.week!==16||['myCard','confidenceStatus','verifiedLockedPicks','seasonContext','cardIntentSource','constraints'].some(k=>k in x))throw Error('Public input included private fields');
+if(test.partialCardBlocksSimulation([{away:'A',home:'B',locked:true,pick:'B',weight:1},{away:'C',home:'D',locked:false,pick:null,weight:null}],'private'))throw Error('Public slate with one confirmed lock should permit blank remaining games');
+vm.runInContext(`state.season=2026;state.week=16;state.games=[{away:'DET',home:'GB',pick:'DET',weight:1,locked:false,completed:false},{away:'KC',home:'LAC',pick:'KC',weight:2,locked:false,completed:false}];state.verifiedCbsSubmission=null;state.confirmedLockedPicks=[];`,isolated);
+const stateFixture={season:2026,week:16,gameState:[{away:'DET',home:'GB',started:true,completed:false}]};test.applyCapturedGameState(stateFixture);
+if(!vm.runInContext('state.games[0].locked&&state.games[0].pick===null&&state.games[0].weight===null',isolated))throw Error('Published kickoff inferred a private locked pick');
+vm.runInContext(`state.confirmedLockedPicks=[{season:2026,week:16,away:'DET',home:'GB',pick:'GB',weight:2}];`,isolated); test.applyCapturedGameState(stateFixture);
+if(!vm.runInContext('state.games[0].pick==="GB"&&state.games[0].weight===2',isolated))throw Error('Private confirmed lock was lost on public refresh');
+}
+console.log('Public feed cannot attest personal picks; kickoff locks fail closed.');
