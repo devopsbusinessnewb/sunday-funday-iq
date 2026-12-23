@@ -6,17 +6,17 @@
   "week": 16,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-23T13:54:33.127345Z",
+  "exportedAt": "2026-12-23T15:56:03.397737Z",
   "source": "Public sanitized CBS and market inputs",
   "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
-  "marketCapturedAt": "2026-12-23T13:54:25.902527Z",
+  "marketCapturedAt": "2026-12-23T15:55:56.926232Z",
   "marketSource": "ESPN scoreboard odds - Week 16",
   "market": [
     {
       "away": "HOU",
       "home": "PHI",
-      "awayML": -350,
-      "homeML": 281,
+      "awayML": -371,
+      "homeML": 296,
       "total": 36.5
     },
     {
@@ -29,8 +29,8 @@
     {
       "away": "BUF",
       "home": "DEN",
-      "awayML": -175,
-      "homeML": 147,
+      "awayML": -174,
+      "homeML": 146,
       "total": 52.5
     },
     {
@@ -50,7 +50,7 @@
     {
       "away": "WAS",
       "home": "MIN",
-      "awayML": 255,
+      "awayML": 256,
       "homeML": -315,
       "total": 42.5
     },
@@ -71,15 +71,15 @@
     {
       "away": "ARI",
       "home": "NO",
-      "awayML": 225,
-      "homeML": -274,
+      "awayML": 224,
+      "homeML": -273,
       "total": 44.5
     },
     {
       "away": "NE",
       "home": "NYJ",
       "awayML": 107,
-      "homeML": -126,
+      "homeML": -127,
       "total": 40.5
     },
     {
@@ -87,7 +87,7 @@
       "home": "PIT",
       "awayML": -151,
       "homeML": 127,
-      "total": 43.5
+      "total": 42.5
     },
     {
       "away": "CLE",
@@ -120,8 +120,8 @@
     {
       "away": "NYG",
       "home": "DET",
-      "awayML": 199,
-      "homeML": -240,
+      "awayML": 202,
+      "homeML": -245,
       "total": 50.5
     }
   ],
@@ -258,7 +258,7 @@
   ],
   "fieldModel": {
     "source": "Anonymous aggregate CBS observations",
-    "capturedAt": "2026-12-23T13:54:02.782243Z",
+    "capturedAt": "2026-12-23T15:55:36.492022Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -266,13 +266,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-16",
-      "ts": "2026-12-23T13:53:55.706432Z",
-      "text": "CBS Pickem sanitized ownership\n0-0\nHOU\n82%\n0-0\nPHI\n18%\n0-0\nGB\n10%\n0-0\nCHI\n90%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n16%\n0-0\nSEA\n84%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n67%\n0-0\nATL\n33%\n0-0\nLAC\n80%\n0-0\nMIA\n20%\n0-0\nARI\n10%\n0-0\nNO\n90%\n0-0\nNE\n83%\n0-0\nNYJ\n17%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n82%\n0-0\nBAL\n18%\n0-0\nTEN\n13%\n0-0\nLV\n87%\n0-0\nSF\n86%\n0-0\nKC\n14%\n0-0\nJAX\n93%\n0-0\nDAL\n7%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
+      "ts": "2026-12-23T15:55:30.034379Z",
+      "text": "CBS Pickem sanitized ownership\n0-0\nHOU\n82%\n0-0\nPHI\n18%\n0-0\nGB\n10%\n0-0\nCHI\n90%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n16%\n0-0\nSEA\n84%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n67%\n0-0\nATL\n33%\n0-0\nLAC\n80%\n0-0\nMIA\n20%\n0-0\nARI\n10%\n0-0\nNO\n90%\n0-0\nNE\n83%\n0-0\nNYJ\n17%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n82%\n0-0\nBAL\n18%\n0-0\nTEN\n14%\n0-0\nLV\n86%\n0-0\nSF\n86%\n0-0\nKC\n14%\n0-0\nJAX\n93%\n0-0\nDAL\n7%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-16/standings/weekly",
-      "ts": "2026-12-23T13:54:02.782243Z",
+      "ts": "2026-12-23T15:55:36.492022Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nHOU\nPHI\nSUN\nGB\nCHI\nSUN\nBUF\nDEN\nSUN\nLAR\nSEA\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET"
     }
   ]
