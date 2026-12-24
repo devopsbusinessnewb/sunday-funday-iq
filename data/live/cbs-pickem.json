@@ -6,45 +6,45 @@
   "week": 16,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-24T14:24:22.741280Z",
+  "exportedAt": "2026-12-24T15:17:19.964495Z",
   "source": "Public sanitized CBS and market inputs",
   "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
-  "marketCapturedAt": "2026-12-24T14:24:16.071121Z",
+  "marketCapturedAt": "2026-12-24T15:17:13.594574Z",
   "marketSource": "ESPN scoreboard odds - Week 16",
   "market": [
     {
       "away": "HOU",
       "home": "PHI",
-      "awayML": -330,
-      "homeML": 266,
+      "awayML": -324,
+      "homeML": 262,
       "total": 35.5
     },
     {
       "away": "GB",
       "home": "CHI",
       "awayML": 145,
-      "homeML": -173,
+      "homeML": -172,
       "total": 48.5
     },
     {
       "away": "BUF",
       "home": "DEN",
       "awayML": -180,
-      "homeML": 151,
+      "homeML": 152,
       "total": 52.5
     },
     {
       "away": "LAR",
       "home": "SEA",
-      "awayML": 175,
-      "homeML": -210,
-      "total": 40.5
+      "awayML": 174,
+      "homeML": -209,
+      "total": 39.5
     },
     {
       "away": "CIN",
       "home": "IND",
-      "awayML": -372,
-      "homeML": 296,
+      "awayML": -376,
+      "homeML": 299,
       "total": 53.5
     },
     {
@@ -72,7 +72,7 @@
       "away": "ARI",
       "home": "NO",
       "awayML": 227,
-      "homeML": -277,
+      "homeML": -276,
       "total": 44.5
     },
     {
@@ -106,8 +106,8 @@
     {
       "away": "SF",
       "home": "KC",
-      "awayML": -178,
-      "homeML": 149,
+      "awayML": -177,
+      "homeML": 148,
       "total": 47.5
     },
     {
@@ -258,7 +258,7 @@
   ],
   "fieldModel": {
     "source": "Anonymous aggregate CBS observations",
-    "capturedAt": "2026-12-24T14:24:01.371820Z",
+    "capturedAt": "2026-12-24T15:16:54.058901Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -266,13 +266,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-16",
-      "ts": "2026-12-24T14:23:55.406579Z",
+      "ts": "2026-12-24T15:16:45.540172Z",
       "text": "CBS Pickem sanitized ownership\n0-0\nHOU\n84%\n0-0\nPHI\n16%\n0-0\nGB\n10%\n0-0\nCHI\n90%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n15%\n0-0\nSEA\n85%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n69%\n0-0\nATL\n31%\n0-0\nLAC\n81%\n0-0\nMIA\n19%\n0-0\nARI\n10%\n0-0\nNO\n90%\n0-0\nNE\n82%\n0-0\nNYJ\n18%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n81%\n0-0\nBAL\n19%\n0-0\nTEN\n15%\n0-0\nLV\n85%\n0-0\nSF\n85%\n0-0\nKC\n15%\n0-0\nJAX\n93%\n0-0\nDAL\n7%\n0-0\nNYG\n4%\n0-0\nDET\n96%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-16/standings/weekly",
-      "ts": "2026-12-24T14:24:01.371820Z",
+      "ts": "2026-12-24T15:16:54.058901Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nHOU\nPHI\nSUN\nGB\nCHI\nSUN\nBUF\nDEN\nSUN\nLAR\nSEA\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET"
     }
   ]
