@@ -6,12 +6,19 @@
   "week": 16,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-25T21:09:26.766778Z",
+  "exportedAt": "2026-12-25T23:24:22.026399Z",
   "source": "Public sanitized CBS and market inputs",
   "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
-  "marketCapturedAt": "2026-12-25T21:09:19.659301Z",
-  "marketSource": "ESPN scoreboard odds - Week 16",
+  "marketCapturedAt": null,
+  "marketSource": "CBS Sports odds incomplete - Week 16",
   "market": [
+    {
+      "away": "BUF",
+      "home": "DEN",
+      "awayML": null,
+      "homeML": null,
+      "total": null
+    },
     {
       "away": "GB",
       "home": "CHI",
@@ -20,17 +27,10 @@
       "total": null
     },
     {
-      "away": "BUF",
-      "home": "DEN",
-      "awayML": -171,
-      "homeML": 144,
-      "total": 53.5
-    },
-    {
       "away": "LAR",
       "home": "SEA",
-      "awayML": 177,
-      "homeML": -212,
+      "awayML": 168,
+      "homeML": -201,
       "total": 38.5
     },
     {
@@ -43,29 +43,29 @@
     {
       "away": "CIN",
       "home": "IND",
-      "awayML": -404,
-      "homeML": 319,
+      "awayML": -428,
+      "homeML": 335,
       "total": 53.5
     },
     {
       "away": "WAS",
       "home": "MIN",
-      "awayML": 265,
-      "homeML": -328,
+      "awayML": 267,
+      "homeML": -330,
       "total": 42.5
     },
     {
       "away": "TB",
       "home": "ATL",
-      "awayML": -159,
-      "homeML": 134,
+      "awayML": -171,
+      "homeML": 144,
       "total": 41.5
     },
     {
       "away": "LAC",
       "home": "MIA",
-      "awayML": -209,
-      "homeML": 174,
+      "awayML": -213,
+      "homeML": 178,
       "total": 42.5
     },
     {
@@ -100,14 +100,14 @@
       "away": "TEN",
       "home": "LV",
       "awayML": 130,
-      "homeML": -154,
+      "homeML": -155,
       "total": 51.5
     },
     {
       "away": "SF",
       "home": "KC",
-      "awayML": -179,
-      "homeML": 150,
+      "awayML": -163,
+      "homeML": 137,
       "total": 47.5
     },
     {
@@ -125,8 +125,18 @@
       "total": 50.5
     }
   ],
-  "marketMissing": [],
+  "marketMissing": [
+    "BUF|DEN"
+  ],
   "gameState": [
+    {
+      "away": "BUF",
+      "home": "DEN",
+      "started": true,
+      "completed": false,
+      "winner": null,
+      "statusText": "In progress"
+    },
     {
       "away": "GB",
       "home": "CHI",
@@ -134,14 +144,6 @@
       "completed": true,
       "winner": "CHI",
       "statusText": "Final"
-    },
-    {
-      "away": "BUF",
-      "home": "DEN",
-      "started": false,
-      "completed": false,
-      "winner": null,
-      "statusText": ""
     },
     {
       "away": "LAR",
@@ -258,9 +260,326 @@
   ],
   "fieldModel": {
     "source": "Anonymous aggregate CBS observations",
-    "capturedAt": "2026-12-25T21:09:04.575148Z",
+    "capturedAt": "2026-12-25T23:24:00.382428Z",
     "observedEntries": 77,
     "locked": [
+      {
+        "key": "BUF|DEN",
+        "gameId": "BUF-DEN",
+        "away": "BUF",
+        "home": "DEN",
+        "observations": [
+          {
+            "pick": "BUF",
+            "weight": 1
+          },
+          {
+            "pick": "BUF",
+            "weight": 1
+          },
+          {
+            "pick": "BUF",
+            "weight": 2
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "BUF",
+            "weight": 3
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 4
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 5
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
+            "weight": 6
+          },
+          {
+            "pick": "BUF",
+            "weight": 7
+          },
+          {
+            "pick": "BUF",
+            "weight": 7
+          },
+          {
+            "pick": "BUF",
+            "weight": 7
+          },
+          {
+            "pick": "BUF",
+            "weight": 7
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 8
+          },
+          {
+            "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "BUF",
+            "weight": 9
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 10
+          },
+          {
+            "pick": "BUF",
+            "weight": 12
+          },
+          {
+            "pick": "BUF",
+            "weight": 12
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 13
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 14
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 15
+          },
+          {
+            "pick": "BUF",
+            "weight": 16
+          },
+          {
+            "pick": "BUF",
+            "weight": 16
+          },
+          {
+            "pick": "DEN",
+            "weight": 1
+          },
+          {
+            "pick": "DEN",
+            "weight": 1
+          },
+          {
+            "pick": "DEN",
+            "weight": 1
+          },
+          {
+            "pick": "DEN",
+            "weight": 1
+          },
+          {
+            "pick": "DEN",
+            "weight": 1
+          },
+          {
+            "pick": "DEN",
+            "weight": 2
+          },
+          {
+            "pick": "DEN",
+            "weight": 3
+          },
+          {
+            "pick": "DEN",
+            "weight": 6
+          },
+          {
+            "pick": "DEN",
+            "weight": 6
+          },
+          {
+            "pick": "DEN",
+            "weight": 8
+          },
+          {
+            "pick": "DEN",
+            "weight": 11
+          },
+          {
+            "pick": "DEN",
+            "weight": 11
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 12
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 13
+          },
+          {
+            "pick": "DEN",
+            "weight": 14
+          },
+          {
+            "pick": "DEN",
+            "weight": 15
+          }
+        ],
+        "totalObserved": 77
+      },
       {
         "key": "GB|CHI",
         "gameId": "GB-CHI",
@@ -889,14 +1208,14 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-16",
-      "ts": "2026-12-25T21:08:57.683108Z",
-      "text": "CBS Pickem sanitized ownership\n0-0\nGB\n11%\n0-0\nCHI\n89%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n15%\n0-0\nSEA\n85%\n0-0\nHOU\n85%\n0-0\nPHI\n15%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n69%\n0-0\nATL\n31%\n0-0\nLAC\n81%\n0-0\nMIA\n19%\n0-0\nARI\n11%\n0-0\nNO\n89%\n0-0\nNE\n81%\n0-0\nNYJ\n19%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n81%\n0-0\nBAL\n19%\n0-0\nTEN\n16%\n0-0\nLV\n84%\n0-0\nSF\n84%\n0-0\nKC\n16%\n0-0\nJAX\n92%\n0-0\nDAL\n8%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
+      "ts": "2026-12-25T23:23:54.484094Z",
+      "text": "CBS Pickem sanitized ownership\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nGB\n11%\n0-0\nCHI\n89%\n0-0\nLAR\n16%\n0-0\nSEA\n84%\n0-0\nHOU\n85%\n0-0\nPHI\n15%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n69%\n0-0\nATL\n31%\n0-0\nLAC\n81%\n0-0\nMIA\n19%\n0-0\nARI\n11%\n0-0\nNO\n89%\n0-0\nNE\n81%\n0-0\nNYJ\n19%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n81%\n0-0\nBAL\n19%\n0-0\nTEN\n17%\n0-0\nLV\n83%\n0-0\nSF\n84%\n0-0\nKC\n16%\n0-0\nJAX\n92%\n0-0\nDAL\n8%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-16/standings/weekly",
-      "ts": "2026-12-25T21:09:04.575148Z",
-      "text": "Weekly Standings\nSanitized observations\nSUN\nGB\nCHI\nSUN\nBUF\nDEN\nSUN\nLAR\nSEA\nSUN\nHOU\nPHI\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET\nCHI\n(2)\nCHI\n(2)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(4)\nCHI\n(4)\nCHI\n(5)\nCHI\n(7)\nCHI\n(7)\nCHI\n(8)\nCHI\n(8)\nCHI\n(8)\nCHI\n(8)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(10)\nCHI\n(10)\nCHI\n(10)\nCHI\n(11)\nCHI\n(11)\nCHI\n(11)\nCHI\n(12)\nCHI\n(12)\nCHI\n(12)\nCHI\n(12)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nGB\n(1)\nGB\n(1)\nGB\n(2)\nGB\n(3)\nGB\n(6)\nGB\n(7)\nGB\n(7)\nGB\n(8)\nGB\n(8)\nGB\n(10)\nGB\n(11)\nGB\n(15)\nGB\n(15)\nGB\n(15)\nGB\n(15)\nHOU\n(1)\nHOU\n(1)\nHOU\n(2)\nHOU\n(2)\nHOU\n(3)\nHOU\n(4)\nHOU\n(5)\nHOU\n(7)\nHOU\n(7)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(9)\nHOU\n(9)\nHOU\n(9)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(13)\nHOU\n(13)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nPHI\n(2)\nPHI\n(2)\nPHI\n(4)\nPHI\n(4)\nPHI\n(6)\nPHI\n(8)\nPHI\n(13)\nPHI\n(16)"
+      "ts": "2026-12-25T23:24:00.382428Z",
+      "text": "Weekly Standings\nSanitized observations\nSUN\nBUF\nDEN\nSUN\nGB\nCHI\nSUN\nLAR\nSEA\nSUN\nHOU\nPHI\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET\nBUF\n(1)\nBUF\n(1)\nBUF\n(2)\nBUF\n(3)\nBUF\n(3)\nBUF\n(3)\nBUF\n(3)\nBUF\n(4)\nBUF\n(4)\nBUF\n(4)\nBUF\n(5)\nBUF\n(5)\nBUF\n(6)\nBUF\n(6)\nBUF\n(6)\nBUF\n(7)\nBUF\n(7)\nBUF\n(7)\nBUF\n(7)\nBUF\n(8)\nBUF\n(8)\nBUF\n(8)\nBUF\n(8)\nBUF\n(9)\nBUF\n(9)\nBUF\n(9)\nBUF\n(10)\nBUF\n(10)\nBUF\n(10)\nBUF\n(10)\nBUF\n(10)\nBUF\n(12)\nBUF\n(12)\nBUF\n(13)\nBUF\n(13)\nBUF\n(13)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(14)\nBUF\n(15)\nBUF\n(15)\nBUF\n(15)\nBUF\n(15)\nBUF\n(15)\nBUF\n(15)\nBUF\n(16)\nBUF\n(16)\nDEN\n(1)\nDEN\n(1)\nDEN\n(1)\nDEN\n(1)\nDEN\n(1)\nDEN\n(2)\nDEN\n(3)\nDEN\n(6)\nDEN\n(6)\nDEN\n(8)\nDEN\n(11)\nDEN\n(11)\nDEN\n(12)\nDEN\n(12)\nDEN\n(13)\nDEN\n(13)\nDEN\n(13)\nDEN\n(14)\nDEN\n(15)\nCHI\n(2)\nCHI\n(2)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(3)\nCHI\n(4)\nCHI\n(4)\nCHI\n(5)\nCHI\n(7)\nCHI\n(7)\nCHI\n(8)\nCHI\n(8)\nCHI\n(8)\nCHI\n(8)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(9)\nCHI\n(10)\nCHI\n(10)\nCHI\n(10)\nCHI\n(11)\nCHI\n(11)\nCHI\n(11)\nCHI\n(12)\nCHI\n(12)\nCHI\n(12)\nCHI\n(12)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(13)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(14)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(15)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nCHI\n(16)\nGB\n(1)\nGB\n(1)\nGB\n(2)\nGB\n(3)\nGB\n(6)\nGB\n(7)\nGB\n(7)\nGB\n(8)\nGB\n(8)\nGB\n(10)\nGB\n(11)\nGB\n(15)\nGB\n(15)\nGB\n(15)\nGB\n(15)\nHOU\n(1)\nHOU\n(1)\nHOU\n(2)\nHOU\n(2)\nHOU\n(3)\nHOU\n(4)\nHOU\n(5)\nHOU\n(7)\nHOU\n(7)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(9)\nHOU\n(9)\nHOU\n(9)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(13)\nHOU\n(13)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nPHI\n(2)\nPHI\n(2)\nPHI\n(4)\nPHI\n(4)\nPHI\n(6)\nPHI\n(8)\nPHI\n(13)\nPHI\n(16)"
     }
   ]
 }
