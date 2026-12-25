@@ -6,7 +6,7 @@
   "week": 16,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-25T01:39:29.947299Z",
+  "exportedAt": "2026-12-25T02:24:24.219202Z",
   "source": "Public sanitized CBS and market inputs",
   "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
   "marketCapturedAt": null,
@@ -22,7 +22,7 @@
     {
       "away": "GB",
       "home": "CHI",
-      "awayML": 146,
+      "awayML": 145,
       "homeML": -173,
       "total": 48.5
     },
@@ -106,7 +106,7 @@
     {
       "away": "SF",
       "home": "KC",
-      "awayML": -178,
+      "awayML": -177,
       "homeML": 149,
       "total": 47.5
     },
@@ -121,7 +121,7 @@
       "away": "NYG",
       "home": "DET",
       "awayML": 224,
-      "homeML": -273,
+      "homeML": -274,
       "total": 50.5
     }
   ],
@@ -260,7 +260,7 @@
   ],
   "fieldModel": {
     "source": "Anonymous aggregate CBS observations",
-    "capturedAt": "2026-12-25T01:39:04.912835Z",
+    "capturedAt": "2026-12-25T02:24:01.572887Z",
     "observedEntries": 74,
     "locked": [
       {
@@ -574,13 +574,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-16",
-      "ts": "2026-12-25T01:38:58.591585Z",
+      "ts": "2026-12-25T02:23:54.977977Z",
       "text": "CBS Pickem sanitized ownership\n0-0\nHOU\n85%\n0-0\nPHI\n15%\n0-0\nGB\n11%\n0-0\nCHI\n89%\n0-0\nBUF\n78%\n0-0\nDEN\n22%\n0-0\nLAR\n15%\n0-0\nSEA\n85%\n0-0\nCIN\n98%\n0-0\nIND\n2%\n0-0\nWAS\n3%\n0-0\nMIN\n97%\n0-0\nTB\n69%\n0-0\nATL\n31%\n0-0\nLAC\n81%\n0-0\nMIA\n19%\n0-0\nARI\n11%\n0-0\nNO\n89%\n0-0\nNE\n81%\n0-0\nNYJ\n19%\n0-0\nCAR\n81%\n0-0\nPIT\n19%\n0-0\nCLE\n81%\n0-0\nBAL\n19%\n0-0\nTEN\n16%\n0-0\nLV\n84%\n0-0\nSF\n85%\n0-0\nKC\n15%\n0-0\nJAX\n92%\n0-0\nDAL\n8%\n0-0\nNYG\n5%\n0-0\nDET\n95%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-16/standings/weekly",
-      "ts": "2026-12-25T01:39:04.912835Z",
+      "ts": "2026-12-25T02:24:01.572887Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nHOU\nPHI\nSUN\nGB\nCHI\nSUN\nBUF\nDEN\nSUN\nLAR\nSEA\nSUN\nCIN\nIND\nSUN\nWAS\nMIN\nSUN\nTB\nATL\nSUN\nLAC\nMIA\nSUN\nARI\nNO\nSUN\nNE\nNYJ\nSUN\nCAR\nPIT\nSUN\nCLE\nBAL\nSUN\nTEN\nLV\nSUN\nSF\nKC\nSUN\nJAX\nDAL\nSUN\nNYG\nDET\nHOU\n(1)\nHOU\n(1)\nHOU\n(2)\nHOU\n(2)\nHOU\n(3)\nHOU\n(4)\nHOU\n(5)\nHOU\n(7)\nHOU\n(7)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(8)\nHOU\n(9)\nHOU\n(9)\nHOU\n(9)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(11)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(12)\nHOU\n(13)\nHOU\n(13)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(14)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(15)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nHOU\n(16)\nPHI\n(2)\nPHI\n(2)\nPHI\n(4)\nPHI\n(4)\nPHI\n(6)\nPHI\n(8)\nPHI\n(13)\nPHI\n(16)"
     }
   ]
