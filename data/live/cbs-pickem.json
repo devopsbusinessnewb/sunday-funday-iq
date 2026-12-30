@@ -6,38 +6,38 @@
   "week": 17,
   "slateSize": 16,
   "poolSize": 94,
-  "exportedAt": "2026-12-30T10:39:24.359855Z",
+  "exportedAt": "2026-12-30T12:54:23.266080Z",
   "source": "Public sanitized CBS and market inputs",
   "privacy": "Personal picks, confidence status, locked choices and individual season context stay on the private bridge.",
-  "marketCapturedAt": "2026-12-30T10:39:17.913472Z",
+  "marketCapturedAt": "2026-12-30T12:54:15.919773Z",
   "marketSource": "ESPN scoreboard odds - Week 17",
   "market": [
     {
       "away": "BAL",
       "home": "CIN",
-      "awayML": 394,
-      "homeML": -516,
+      "awayML": 409,
+      "homeML": -540,
       "total": 51.5
     },
     {
       "away": "WAS",
       "home": "JAX",
       "awayML": 239,
-      "homeML": -293,
+      "homeML": -292,
       "total": 43.5
     },
     {
       "away": "KC",
       "home": "LAC",
-      "awayML": -391,
-      "homeML": 310,
+      "awayML": -390,
+      "homeML": 309,
       "total": 43.5
     },
     {
       "away": "NO",
       "home": "ATL",
-      "awayML": -154,
-      "homeML": 130,
+      "awayML": -161,
+      "homeML": 136,
       "total": 44.5
     },
     {
@@ -51,7 +51,7 @@
       "away": "NYG",
       "home": "DAL",
       "awayML": 155,
-      "homeML": -183,
+      "homeML": -184,
       "total": 53.5
     },
     {
@@ -71,8 +71,8 @@
     {
       "away": "MIN",
       "home": "NYJ",
-      "awayML": -204,
-      "homeML": 171,
+      "awayML": -202,
+      "homeML": 169,
       "total": 37.5
     },
     {
@@ -85,7 +85,7 @@
     {
       "away": "SEA",
       "home": "CAR",
-      "awayML": -183,
+      "awayML": -184,
       "homeML": 154,
       "total": 45.5
     },
@@ -100,27 +100,27 @@
       "away": "DET",
       "home": "CHI",
       "awayML": 188,
-      "homeML": -226,
+      "homeML": -227,
       "total": 49.5
     },
     {
       "away": "PHI",
       "home": "SF",
-      "awayML": 880,
-      "homeML": -1520,
+      "awayML": 910,
+      "homeML": -1620,
       "total": 40.5
     },
     {
       "away": "DEN",
       "home": "NE",
-      "awayML": -142,
-      "homeML": 120,
+      "awayML": -146,
+      "homeML": 124,
       "total": 38.5
     },
     {
       "away": "HOU",
       "home": "GB",
-      "awayML": 149,
+      "awayML": 148,
       "homeML": -177,
       "total": 41.5
     }
@@ -258,7 +258,7 @@
   ],
   "fieldModel": {
     "source": "Anonymous aggregate CBS observations",
-    "capturedAt": "2026-12-30T10:39:02.700121Z",
+    "capturedAt": "2026-12-30T12:54:01.605679Z",
     "observedEntries": 0,
     "locked": []
   },
@@ -266,13 +266,13 @@
     {
       "title": "NFL Football Tourney | Picks",
       "url": "sanitized://cbs-pickem/week-17",
-      "ts": "2026-12-30T10:38:57.120036Z",
-      "text": "CBS Pickem sanitized ownership\n0-0\nBAL\n2%\n0-0\nCIN\n98%\n0-0\nWAS\n7%\n0-0\nJAX\n93%\n0-0\nKC\n99%\n0-0\nLAC\n1%\n0-0\nNO\n80%\n0-0\nATL\n20%\n0-0\nIND\n3%\n0-0\nCLE\n97%\n0-0\nNYG\n56%\n0-0\nDAL\n44%\n0-0\nPIT\n76%\n0-0\nTEN\n24%\n0-0\nBUF\n100%\n0-0\nMIA\n0%\n0-0\nMIN\n85%\n0-0\nNYJ\n15%\n0-0\nLAR\n87%\n0-0\nTB\n13%\n0-0\nSEA\n74%\n0-0\nCAR\n26%\n0-0\nLV\n94%\n0-0\nARI\n6%\n0-0\nDET\n22%\n0-0\nCHI\n78%\n0-0\nPHI\n1%\n0-0\nSF\n99%\n0-0\nDEN\n88%\n0-0\nNE\n12%\n0-0\nHOU\n6%\n0-0\nGB\n94%"
+      "ts": "2026-12-30T12:53:55.675579Z",
+      "text": "CBS Pickem sanitized ownership\n0-0\nBAL\n2%\n0-0\nCIN\n98%\n0-0\nWAS\n7%\n0-0\nJAX\n93%\n0-0\nKC\n99%\n0-0\nLAC\n1%\n0-0\nNO\n80%\n0-0\nATL\n20%\n0-0\nIND\n3%\n0-0\nCLE\n97%\n0-0\nNYG\n56%\n0-0\nDAL\n44%\n0-0\nPIT\n76%\n0-0\nTEN\n24%\n0-0\nBUF\n100%\n0-0\nMIA\n0%\n0-0\nMIN\n85%\n0-0\nNYJ\n15%\n0-0\nLAR\n86%\n0-0\nTB\n14%\n0-0\nSEA\n74%\n0-0\nCAR\n26%\n0-0\nLV\n94%\n0-0\nARI\n6%\n0-0\nDET\n22%\n0-0\nCHI\n78%\n0-0\nPHI\n1%\n0-0\nSF\n99%\n0-0\nDEN\n88%\n0-0\nNE\n12%\n0-0\nHOU\n6%\n0-0\nGB\n94%"
     },
     {
       "title": "NFL Football Tourney | Weekly Standings",
       "url": "sanitized://cbs-pickem/week-17/standings/weekly",
-      "ts": "2026-12-30T10:39:02.700121Z",
+      "ts": "2026-12-30T12:54:01.605679Z",
       "text": "Weekly Standings\nSanitized observations\nSUN\nBAL\nCIN\nSUN\nWAS\nJAX\nSUN\nKC\nLAC\nSUN\nNO\nATL\nSUN\nIND\nCLE\nSUN\nNYG\nDAL\nSUN\nPIT\nTEN\nSUN\nBUF\nMIA\nSUN\nMIN\nNYJ\nSUN\nLAR\nTB\nSUN\nSEA\nCAR\nSUN\nLV\nARI\nSUN\nDET\nCHI\nSUN\nPHI\nSF\nSUN\nDEN\nNE\nSUN\nHOU\nGB"
     }
   ]
