@@ -50,15 +50,18 @@
 .sandbox-controls .btn{padding:7px 10px;font-size:12px}.sandbox-controls .btn:disabled{opacity:.45}
 .sandbox-help{font-size:11px;color:var(--muted);margin:5px 0 8px;line-height:1.4}
 .decision-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.decision-box{gap:4px}.decision-box strong{font-size:clamp(17px,6vw,25px)}.decision-box span{font-size:10px}
+.decision-box{gap:3px;align-content:start}.decision-box strong{font-size:clamp(17px,6vw,25px)}.decision-box span{font-size:10px;flex-basis:100%;line-height:1.2}.decision-box:last-child strong{color:var(--muted)}
 .decision.sandbox-active{position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:80;box-shadow:0 6px 18px #07111f99}
 .decision.sandbox-active .decision-box small{display:block;order:3;flex-basis:100%;font-size:10px;margin:0}.delta-up{color:var(--accent)!important}.delta-down{color:var(--bad)!important}
 .pick-grip,.pick-team-button{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer}
-.pick-grip{display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;min-width:34px;min-height:42px;border-radius:7px;color:var(--accent);font-weight:850;font-size:19px;flex:none}
-.pick-grip:before{content:"⠿";font-size:12px;color:var(--muted);margin-right:3px}.pick-grip:focus-visible,.pick-team-button:focus-visible{outline:2px solid var(--accent)}
-.pick-team-button{font-size:16px;font-weight:850;min-height:36px;line-height:1.1;min-width:45px}.pick-team-button small{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:3px}
+.pick-grip{display:flex;align-items:center;justify-content:flex-start;gap:5px;touch-action:none;user-select:none;-webkit-user-select:none;min-width:0;min-height:48px;border-radius:8px;flex:1;padding:4px 6px;cursor:grab;align-self:stretch}
+.pick-grip:active{cursor:grabbing}.pick-grip:before{content:"⠿";font-size:12px;color:var(--muted);flex:none}.pick-grip:focus-visible,.pick-team-button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pick-grip .grip-weight{color:var(--accent);font-weight:850;font-size:19px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
+.pick-grip .grip-team{font-size:16px;font-weight:850;line-height:1.1;white-space:nowrap;min-width:0}
+.pick-team-button{font-size:11px;font-weight:750;min-width:46px;min-height:46px;flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-left:1px solid var(--line);padding:3px 5px;color:var(--muted);touch-action:pan-y}
+.pick-team-button .flip-icon{font-size:17px;color:var(--accent);line-height:1}.pick-team-button .flip-team{white-space:nowrap;line-height:1.1}
 .pick-grip:disabled,.pick-team-button:disabled{cursor:default;opacity:.6}.pick-row.sandbox-selected{outline:2px solid var(--accent)}.pick-row.sandbox-target{background:#1d3c47;border-color:var(--accent)}.pick-row.sandbox-edited{border-color:var(--warn)}
-.pick-grid .pick-row{min-width:0}.sandbox-grid .pick-row{padding:3px 6px;gap:5px}
+.pick-grid .pick-row{min-width:0}.sandbox-grid .pick-row{padding:0;gap:0;min-height:48px}
 @media(max-width:340px){.decision-box strong{font-size:17px}}
 @media(min-width:760px){.pick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.decision-box strong{font-size:27px}}
 </style>
@@ -67,7 +70,7 @@
 <main class="app">
   <header class="bar"><div><div class="eyebrow">SUNDAY FUNDAY IQ</div><h1>CBS Pick'em</h1></div><span class="week" id="week">Week —</span></header>
   <div class="refresh-row"><a class="btn primary" href="./apps/pickem/?action=refresh-simulate">Refresh &amp; simulate</a><span class="status" id="status" role="status">Checking last run…</span></div>
-  <section class="panel decision" id="decision" aria-label="IQ recommendation"><h2>Weekly outlook</h2><div class="decision-grid"><div class="decision-box"><span id="leftDecisionLabel">First</span><strong id="currentOdds">—</strong><small id="currentDetail">Top-2 outlook</small></div><div class="decision-box"><span id="secondLabel">Second</span><strong id="secondOdds">—</strong><small id="secondDetail"></small></div><div class="decision-box"><span id="rightDecisionLabel">Top 2</span><strong id="bestStrategy">—</strong><small id="bestOdds">Waiting for simulation</small></div></div><div class="read" id="modelRead"></div></section>
+  <section class="panel decision" id="decision" aria-label="IQ recommendation"><h2>Weekly outlook</h2><div class="decision-grid"><div class="decision-box"><span id="leftDecisionLabel">Win the week</span><strong id="currentOdds">—</strong><small id="currentDetail">Top-2 outlook</small></div><div class="decision-box"><span id="secondLabel">2nd only (not 1st)</span><strong id="secondOdds">—</strong><small id="secondDetail"></small></div><div class="decision-box"><span id="rightDecisionLabel">1st or 2nd combined</span><strong id="bestStrategy">—</strong><small id="bestOdds">Waiting for simulation</small></div></div><div class="read" id="modelRead"></div></section>
   <section class="panel tiebreaker" id="tiebreaker" aria-label="Tiebreaker candidate"><h2>Tiebreaker</h2><strong id="tiebreakerScore">—</strong><div class="status" id="tiebreakerDetail"></div></section>
   <div class="section-head"><h2>Recommended picks</h2><p>Highest confidence first</p></div>
   <section class="strategies" id="strategies" aria-label="Recommended CBS picks"><div class="empty">Loading your recommendation…</div></section>
@@ -360,10 +363,10 @@ function renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML})
     if(!editing){$('modelRead').textContent='';container.innerHTML=header+readOnlyHTML;$('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=true;render()};return}
     const current=homePickRows(state.games,draft,homeGameEvidence(live,scoreboard));
     const changed=(i)=>draft.choices[i]!==base.choices[i]||draft.weights[i]!==base.weights[i];
-    const prompt=selected===null?'Drag the confidence number or tap it, then tap another. Tap a winner to flip it.':'Tap the destination confidence to move '+esc(current.find(x=>x.index===selected)?.team||'the pick')+'.';
+    const prompt=selected===null?'Drag the large team area, or tap it and then another to move. Tap the arrow on the right to switch teams.':'Tap the destination team area to move '+esc(current.find(x=>x.index===selected)?.team||'the pick')+'.';
     container.innerHTML=header+'<p class="sandbox-help">What-if only · '+prompt+' Odds update instantly; edits are not submitted.</p><div class="pick-grid sandbox-grid" aria-label="Editable confidence card">'+current.map(r=>{
       const blocked=locked.includes(r.index),protectedPick=required.some(([i])=>i===r.index),opponent=r.team===r.away?r.home:r.away;
-      return `<div class="pick-row ${blocked?'locked':''} ${selected===r.index?'sandbox-selected':''} ${changed(r.index)?'sandbox-edited':''}" data-game-index="${r.index}" data-confidence="${r.confidence}"><button class="pick-grip" data-grip="${r.index}" aria-label="Move ${esc(r.team)} from confidence ${r.confidence}" ${blocked?'disabled':''}>${r.confidence}</button><div><button class="pick-team-button" data-flip="${r.index}" aria-label="Switch ${esc(r.team)} to ${esc(opponent)}" ${blocked||protectedPick?'disabled':''}>${esc(r.team)}<small>${blocked?'Locked':protectedPick?'Protected':'→ '+esc(opponent)}</small></button></div></div>`;
+      return `<div class="pick-row ${blocked?'locked':''} ${selected===r.index?'sandbox-selected':''} ${changed(r.index)?'sandbox-edited':''}" data-game-index="${r.index}" data-confidence="${r.confidence}"><button class="pick-grip" data-grip="${r.index}" aria-label="Move ${esc(r.team)} from confidence ${r.confidence}" ${blocked?'disabled':''}><span class="grip-weight">${r.confidence}</span><span class="grip-team">${esc(r.team)}</span></button><button class="pick-team-button" data-flip="${r.index}" aria-label="${blocked?'Locked':protectedPick?'Protected pick':'Switch '+esc(r.team)+' to '+esc(opponent)}" ${blocked||protectedPick?'disabled':''}>${blocked||protectedPick?'<span class="flip-team">'+(blocked?'Locked':'Protected')+'</span>':'<span class="flip-icon" aria-hidden="true">⇄</span><span class="flip-team">'+esc(opponent)+'</span>'}</button></div>`;
     }).join('')+'</div><p class="pick-note">Compare with the recommended card above. Reset restores the original; enter your final choices in CBS yourself.</p>';
     $('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=false;selected=null;history=[];draft=api.copy(base);render()};
     $('resetSandbox').onclick=()=>{if(!stillCurrent()){expire();return}history=[];draft=api.copy(base);selected=null;render()};
@@ -431,8 +434,8 @@ async function bootHome(){
     $('strategies').innerHTML='<div class="empty">No validated weekly recommendation. Refresh &amp; simulate to rebuild it.</div>';return;
   }
   $('decision').classList.add('show');
-  $('leftDecisionLabel').textContent='First';
-  $('rightDecisionLabel').textContent='Top 2';
+  $('leftDecisionLabel').textContent='Win the week';
+  $('rightDecisionLabel').textContent='1st or 2nd combined';
   $('currentOdds').textContent=pct(choice.eval.win);
   $('currentDetail').textContent='Estimated weekly win';
   if($('secondOdds'))$('secondOdds').textContent=pct(Math.max(0,choice.eval.top2-choice.eval.win));
