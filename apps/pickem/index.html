@@ -111,6 +111,7 @@ body.card-mode .app > :not(.header):not(#banner):not(#fullCardView){display:none
   <div class="footer">Freshness matters. CBS ownership and betting markets move during the week. Seed/fallback data is retained only so the app can continue to function, and is explicitly labeled when used.</div>
 </div>
 
+<script src="./weekly-sandbox.js?v=1"></script>
 <script>
 const TESTING=!!globalThis.__SFIQ_TESTING__;
 const STORAGE_KEY='sfiqPickemV04';
@@ -1960,6 +1961,7 @@ function renderFullCard(){
   document.body.classList.remove('scenario-mode');
   const params=new URLSearchParams(location.search),key=params.get('strategy'),details=params.get('details')==='1',lab=params.get('lab')==='1',compare=params.get('compare')==='1',scenario=params.get('scenario'),action=params.get('action'),view=$('fullCardView');
   if(action==='refresh-simulate'){renderRunProgress();return}
+  if(action==='prepare-sandbox'){document.body.classList.add('card-mode','run-mode');view.hidden=false;view.innerHTML='<h2>Preparing what-if mode…</h2>';return}
   if(compare){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Strategy Comparison</h2>';return}
   if(scenario&&['safest','balanced','aggressive','maxUpside','weekly'].includes(scenario)){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Scenario Lab</h2>';return}
   if(lab){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Full-Slate Model Lab</h2><p class="meta">Preparing full-slate strategy test…</p>';return}
@@ -2079,7 +2081,7 @@ async function runSimulation(){
   try{
     const result=runOptimizer(state.games,state.poolSize,{currentCard:current,blankSlate:blank,seasonContext:state.seasonContext||null,week:state.week,searchIters:SEARCH_ITERS,finalIters:FINAL_ITERS,seed:20260908,fieldModel:state.fieldModel||null,poolPrior:poolHistoryPrior});
     const actions=result.blankSlate?[]:cardActions(state.games,result.current,result.recommended,result.finalWorlds);
-    state.recommendedCard=result.recommended;state.optimization={modelBuild:MODEL_BUILD,currentSource:baseline.source,current:result.current,currentEval:result.currentEval,currentControl:result.currentControl,recommended:result.recommended,recommendedEval:result.recommendedEval,actions,diagnostics:result.diagnostics,strategies:result.strategies,selectedStrategy:result.selectedStrategy,weeklyDecision:result.weeklyDecision,blankDecision:result.blankDecision||null,neutralTop2:result.neutralTop2,neutralWin:result.neutralWin,fieldCalibration:result.fieldCalibration,fieldCalibrationError:result.fieldCalibrationError,poolPrior:result.poolPrior,ranAt:nowIso(),provisional:!(f.cbs.current&&f.market.current&&fieldModelComplete(state))};state.sim=result.currentEval;state.applied=false;recordDecision('simulation',{current:result.current,recommended:result.recommended,metrics:{current:result.currentEval,currentControl:result.currentControl,recommended:result.recommendedEval,diagnostics:result.diagnostics,strategies:result.strategies,fieldCalibration:result.fieldCalibration,poolPrior:result.poolPrior}});save();render();
+    state.recommendedCard=result.recommended;state.optimization={modelBuild:MODEL_BUILD,currentSource:baseline.source,current:result.current,currentEval:result.currentEval,currentControl:result.currentControl,recommended:result.recommended,recommendedEval:result.recommendedEval,actions,diagnostics:result.diagnostics,strategies:result.strategies,selectedStrategy:result.selectedStrategy,weeklyDecision:result.weeklyDecision,blankDecision:result.blankDecision||null,neutralTop2:result.neutralTop2,neutralWin:result.neutralWin,fieldCalibration:result.fieldCalibration,fieldCalibrationError:result.fieldCalibrationError,poolPrior:result.poolPrior,ranAt:nowIso(),provisional:!(f.cbs.current&&f.market.current&&fieldModelComplete(state))};state.sim=result.currentEval;state.applied=false;recordDecision('simulation',{current:result.current,recommended:result.recommended,metrics:{current:result.currentEval,currentControl:result.currentControl,recommended:result.recommendedEval,diagnostics:result.diagnostics,strategies:result.strategies,fieldCalibration:result.fieldCalibration,poolPrior:result.poolPrior}});save();if(typeof SFIQWeeklySandbox!=='undefined'&&typeof localStorage!=='undefined')SFIQWeeklySandbox.save(localStorage,state,result.finalWorlds);render();
     show(blank?`Simulation complete. Weekly recommendation built without a submitted CBS comparison for Week ${state.week}.`:`Simulation complete. Weekly recommendation compared with ${baseline.source==='submitted'?'your verified CBS card':'the local IQ baseline, not a CBS submission'}.`);
     if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate'){renderRunProgress('simulation','Your weekly recommendation is ready. Returning to Home…');location.replace('../../')}
   }catch(e){console.error(e);show('Optimizer error: '+e.message,'red');if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('simulation','IQ could not finish the simulation: '+e.message,true)}
@@ -2185,6 +2187,23 @@ async function loadPoolHistory(){
   try{const r=await fetch(POOL_HISTORY_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);poolHistoryPrior=normalizePoolHistory(await r.json(),state.games.length||16);return !!poolHistoryPrior}
   catch(error){console.warn('Pool history load failed',error);poolHistoryPrior=null;return false}
 }
+async function prepareWeeklySandbox(){
+  const view=$('fullCardView');document.body.classList.add('card-mode','run-mode');view.hidden=false;
+  view.innerHTML='<div class="run-screen"><h2>Preparing what-if mode</h2><p class="meta">Reusing this saved run’s simulation. No CBS picks are changed.</p></div>';
+  await new Promise(r=>setTimeout(r,40));
+  try{
+    await refreshResults(true);
+    const o=state.optimization,p=o?.strategies?.[o?.weeklyDecision?.key];
+    if(typeof SFIQWeeklySandbox==='undefined'||!p||o.modelBuild!==MODEL_BUILD||strategyFreshnessWarning(state)||!validWeeklyField(state.games,state.fieldModel)||lockedCardError(state.games,p.card)||requiredPickError(state.games,p.card)||Math.abs(o.fieldCalibrationError||0)>.006)throw Error('That saved simulation needs to be refreshed before what-if mode can use it.');
+    if(!SFIQWeeklySandbox.load(localStorage,state)){
+      const p=poolHistoryPrior,actualPrior=p?{weeks:p.weeks,participantWeeks:p.participantWeeks,reliability:p.reliability,averageContrarianPicks:p.averageContrarianPicks,top2AverageContrarianPicks:p.top2AverageContrarianPicks}:null;
+      if(JSON.stringify(o.poolPrior||null)!==JSON.stringify(actualPrior))throw Error('The pool-model inputs changed since this run.');
+      const worlds=buildWorldEnsemble(state.games,state.poolSize,FINAL_ITERS,20260908+991,state.fieldModel||null,poolHistoryPrior);
+      if(!SFIQWeeklySandbox.save(localStorage,state,worlds))throw Error('The saved estimates could not be matched exactly or local storage is unavailable. Run a current simulation first.');
+    }
+    location.replace('../../?whatif=1');
+  }catch(e){document.body.classList.remove('run-mode');view.innerHTML=`<h2>What-if mode needs a current simulation</h2><p class="meta">${htmlEscape(e.message)}</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; simulate</a><a class="btn" href="../../">Back to Home</a></div>`}
+}
 async function boot(){
   if($('buildLabel'))$('buildLabel').textContent=MODEL_BUILD;
   $('refreshBtn').onclick=async()=>{const btn=$('refreshBtn'),label=btn.textContent;btn.disabled=true;btn.textContent='Refreshing CBS…';try{await triggerMiniPcCbsRefresh()}catch(e){console.error(e);show(friendlyRefreshError(e),'red')}finally{btn.disabled=false;btn.textContent=label}};
@@ -2192,6 +2211,7 @@ async function boot(){
   render();
   await Promise.all([loadPublishedCbs({silent:true,onlyIfNewer:true}),loadPoolHistory()]);
   const routeParams=new URLSearchParams(location.search);
+  if(routeParams.get('action')==='prepare-sandbox'){await prepareWeeklySandbox();return}
   if(routeParams.get('action')==='check-locked'){
     await refreshResults(true);
     const pending=lockedCardError(state.games);

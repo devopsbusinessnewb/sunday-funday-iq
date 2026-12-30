@@ -45,13 +45,29 @@
 .tiebreaker.show{gap:5px 8px;padding:8px 12px;margin:8px 0}.tiebreaker h2{font-size:12px}.tiebreaker strong{font-size:17px}.tiebreaker .status{font-size:11px}
 .drilldown{margin-top:12px;padding:11px 12px}.tools{margin:10px 0}.old{margin-top:12px}
 @media(max-width:340px){.pick-grid{grid-template-columns:1fr}}
+
+.sandbox-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sandbox-controls .btn{padding:7px 10px;font-size:12px}.sandbox-controls .btn:disabled{opacity:.45}
+.sandbox-help{font-size:11px;color:var(--muted);margin:5px 0 8px;line-height:1.4}
+.decision-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.decision-box{gap:4px}.decision-box strong{font-size:clamp(17px,6vw,25px)}.decision-box span{font-size:10px}
+.decision.sandbox-active{position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:80;box-shadow:0 6px 18px #07111f99}
+.decision.sandbox-active .decision-box small{display:block;order:3;flex-basis:100%;font-size:10px;margin:0}.delta-up{color:var(--accent)!important}.delta-down{color:var(--bad)!important}
+.pick-grip,.pick-team-button{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer}
+.pick-grip{display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;min-width:34px;min-height:42px;border-radius:7px;color:var(--accent);font-weight:850;font-size:19px;flex:none}
+.pick-grip:before{content:"⠿";font-size:12px;color:var(--muted);margin-right:3px}.pick-grip:focus-visible,.pick-team-button:focus-visible{outline:2px solid var(--accent)}
+.pick-team-button{font-size:16px;font-weight:850;min-height:36px;line-height:1.1;min-width:45px}.pick-team-button small{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:3px}
+.pick-grip:disabled,.pick-team-button:disabled{cursor:default;opacity:.6}.pick-row.sandbox-selected{outline:2px solid var(--accent)}.pick-row.sandbox-target{background:#1d3c47;border-color:var(--accent)}.pick-row.sandbox-edited{border-color:var(--warn)}
+.pick-grid .pick-row{min-width:0}.sandbox-grid .pick-row{padding:3px 6px;gap:5px}
+@media(max-width:340px){.decision-box strong{font-size:17px}}
+@media(min-width:760px){.pick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.decision-box strong{font-size:27px}}
 </style>
 </head>
 <body>
 <main class="app">
   <header class="bar"><div><div class="eyebrow">SUNDAY FUNDAY IQ</div><h1>CBS Pick'em</h1></div><span class="week" id="week">Week —</span></header>
   <div class="refresh-row"><a class="btn primary" href="./apps/pickem/?action=refresh-simulate">Refresh &amp; simulate</a><span class="status" id="status" role="status">Checking last run…</span></div>
-  <section class="panel decision" id="decision" aria-label="IQ recommendation"><h2>Weekly outlook</h2><div class="decision-grid"><div class="decision-box"><span id="leftDecisionLabel">First</span><strong id="currentOdds">—</strong><small id="currentDetail">Top-2 outlook</small></div><div class="decision-box"><span id="rightDecisionLabel">Top 2</span><strong id="bestStrategy">—</strong><small id="bestOdds">Waiting for simulation</small></div></div><div class="read" id="modelRead"></div></section>
+  <section class="panel decision" id="decision" aria-label="IQ recommendation"><h2>Weekly outlook</h2><div class="decision-grid"><div class="decision-box"><span id="leftDecisionLabel">First</span><strong id="currentOdds">—</strong><small id="currentDetail">Top-2 outlook</small></div><div class="decision-box"><span id="secondLabel">Second</span><strong id="secondOdds">—</strong><small id="secondDetail"></small></div><div class="decision-box"><span id="rightDecisionLabel">Top 2</span><strong id="bestStrategy">—</strong><small id="bestOdds">Waiting for simulation</small></div></div><div class="read" id="modelRead"></div></section>
   <section class="panel tiebreaker" id="tiebreaker" aria-label="Tiebreaker candidate"><h2>Tiebreaker</h2><strong id="tiebreakerScore">—</strong><div class="status" id="tiebreakerDetail"></div></section>
   <div class="section-head"><h2>Recommended picks</h2><p>Highest confidence first</p></div>
   <section class="strategies" id="strategies" aria-label="Recommended CBS picks"><div class="empty">Loading your recommendation…</div></section>
@@ -59,6 +75,7 @@
   <details class="tools"><summary>Data &amp; model tools</summary><div class="actions"><a class="btn" href="./apps/pickem/?details=1">Data &amp; model details</a><a class="btn" href="./apps/pickem/?lab=1">Model Lab · Live Context</a></div></details>
   <div class="old"><a href="./legacy-home.html">Fantasy modules (paused)</a> · ESPN, Yahoo, and Sleeper remain accessible.</div>
 </main>
+<script src="./apps/pickem/weekly-sandbox.js?v=1"></script>
 <script>
 const TESTING=!!globalThis.__SFIQ_TESTING__;
 const STRATEGIES=[['safest','Safest'],['balanced','Balanced'],['aggressive','Aggressive'],['maxUpside','Max Upside']];
@@ -279,7 +296,94 @@ function homePickRows(games,card,evidence=new Map()){
   if(!Array.isArray(games)||!games.length||!card||!Array.isArray(card.choices)||!Array.isArray(card.weights)||card.choices.length!==games.length||card.weights.length!==games.length||!card.choices.every(x=>x===0||x===1)||![...card.weights].sort((a,b)=>a-b).every((w,i)=>Number.isInteger(w)&&w===i+1))return null;
   if(games.some(g=>typeof g.away!=='string'||typeof g.home!=='string'||!g.away||!g.home||g.away===g.home))return null;
   if(new Set(games.map(g=>homeGameKey(g.away,g.home))).size!==games.length)return null;
-  return games.map((g,i)=>({confidence:card.weights[i],team:card.choices[i]===0?g.away:g.home,away:g.away,home:g.home,locked:!!(g.locked||g.completed||evidence.get(homeGameKey(g.away,g.home))?.started)})).sort((a,b)=>b.confidence-a.confidence);
+  return games.map((g,i)=>({index:i,confidence:card.weights[i],team:card.choices[i]===0?g.away:g.home,away:g.away,home:g.home,locked:!!(g.locked||g.completed||evidence.get(homeGameKey(g.away,g.home))?.started)})).sort((a,b)=>b.confidence-a.confidence);
+}
+function homeSandboxCutoff(games,scoreboard,live){
+  // Known kickoff timestamps are required for interactive edits. A past
+  // scheduled kickoff is not proof of an actual lock: refresh instead.
+  const times=new Map();
+  for(const r of [...(Array.isArray(live?.gameState)?live.gameState:[]),...(Array.isArray(scoreboard)?scoreboard:[])]){
+    const t=Date.parse(r.scheduledAt||'');if(Number.isFinite(t))times.set(homeGameKey(r.away,r.home),t);
+  }
+  const open=games.filter(g=>!g.locked&&!g.completed);
+  if(!open.length)return null;
+  const stamps=open.map(g=>times.get(homeGameKey(g.away,g.home)));
+  return stamps.every(Number.isFinite)?Math.min(...stamps):null;
+}
+function renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML}){
+  const $=id=>document.getElementById(id),container=$('strategies'),api=globalThis.SFIQWeeklySandbox;
+  if(!api){container.innerHTML=readOnlyHTML;return}
+  const cutoff=homeSandboxCutoff(state.games,scoreboard,live);
+  const cache=api.load(localStorage,state);
+  const prepare='<div class="sandbox-controls"><a class="btn" href="./apps/pickem/?action=prepare-sandbox">Try what-if</a><span class="sandbox-help">Prepare once, then changes update instantly.</span></div>';
+  if(!Number.isFinite(cutoff)||Date.now()>=cutoff){container.innerHTML='<p class="sandbox-help">What-if is paused until upcoming kickoffs are verified.</p>'+readOnlyHTML;return}
+  if(!cache){container.innerHTML=prepare+readOnlyHTML;return}
+  const base=api.copy(choice.card),baseline=api.score(cache.rows,base,cache.n);
+  const locked=rows.filter(r=>r.locked||state.games[r.index].protectedConfidence).map(r=>r.index);
+  const requiredTeams=state.pickRules?.mustPick||['DET'],required=state.games.flatMap((g,i)=>{
+    const t=requiredTeams.find(x=>x===g.away||x===g.home);return t&&!locked.includes(i)?[[i,t===g.away?0:1]]:[];
+  });
+  let draft=api.copy(base),editing=typeof location!=='undefined'&&new URLSearchParams(location.search).get('whatif')==='1',selected=null,drag=null,expired=false,history=[];
+  const delta=(value,prior)=>(value>=prior?'+':'')+((value-prior)*100).toFixed(1)+' pp';
+  const updateMetric=(id,detail,val,prior)=>{
+    if($(id))$(id).textContent=pct(val);
+    if($(detail)){const el=$(detail);el.textContent=editing?delta(val,prior):'';el.classList.toggle('delta-up',val>prior);el.classList.toggle('delta-down',val<prior)}
+  };
+  const updateOdds=()=>{
+    const result=api.score(cache.rows,draft,cache.n);
+    if(!result)return false;
+    updateMetric('currentOdds','currentDetail',result.win,baseline.win);
+    updateMetric('secondOdds','secondDetail',result.second,baseline.second);
+    updateMetric('bestStrategy','bestOdds',result.top2,baseline.top2);
+    $('decision').classList.toggle('sandbox-active',editing);return true;
+  };
+  function stillCurrent(){
+    try{
+      const latest=JSON.parse(localStorage.getItem('sfiqPickemV04')||'null');
+      return !expired&&Date.now()<cutoff&&api.scope(latest)===cache.scope&&strategySnapshot(latest,live,Date.now(),scoreboard).status==='ready';
+    }catch{return false}
+  }
+  function expire(){
+    expired=true;editing=false;selected=null;
+    draft=api.copy(base);updateOdds();
+    container.innerHTML='<div class="empty">The saved simulation may no longer be current. Refresh before using this card.</div>';
+    $('decision').classList.remove('show');if($('tiebreaker'))$('tiebreaker').classList.remove('show');
+    $('status').textContent='Game or input status needs rechecking.';
+  }
+  function change(next){if(!stillCurrent()){expire();return}if(!next)return;history.push(api.copy(draft));draft=next;selected=null;render()}
+  function move(from,to){change(api.move(draft,from,to,locked,required,base))}
+  function choose(i){if(locked.includes(i))return;if(!stillCurrent()){expire();return}
+    if(selected===null){selected=i;render()}else if(selected===i){selected=null;render()}else move(selected,i)}
+  function render(){
+    if(!updateOdds()){expire();return}
+    const header='<div class="sandbox-controls"><button class="btn '+(!editing?'primary':'')+'" id="toggleSandbox">'+(editing?'Exit what-if':'Try what-if')+'</button>'+(editing?'<button class="btn" id="resetSandbox">Reset</button><button class="btn" id="undoSandbox" '+(!history.length?'disabled':'')+'>Undo</button>':'')+'</div>';
+    if(!editing){$('modelRead').textContent='';container.innerHTML=header+readOnlyHTML;$('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=true;render()};return}
+    const current=homePickRows(state.games,draft,homeGameEvidence(live,scoreboard));
+    const changed=(i)=>draft.choices[i]!==base.choices[i]||draft.weights[i]!==base.weights[i];
+    const prompt=selected===null?'Drag the confidence number or tap it, then tap another. Tap a winner to flip it.':'Tap the destination confidence to move '+esc(current.find(x=>x.index===selected)?.team||'the pick')+'.';
+    container.innerHTML=header+'<p class="sandbox-help">What-if only · '+prompt+' Odds update instantly; edits are not submitted.</p><div class="pick-grid sandbox-grid" aria-label="Editable confidence card">'+current.map(r=>{
+      const blocked=locked.includes(r.index),protectedPick=required.some(([i])=>i===r.index),opponent=r.team===r.away?r.home:r.away;
+      return `<div class="pick-row ${blocked?'locked':''} ${selected===r.index?'sandbox-selected':''} ${changed(r.index)?'sandbox-edited':''}" data-game-index="${r.index}" data-confidence="${r.confidence}"><button class="pick-grip" data-grip="${r.index}" aria-label="Move ${esc(r.team)} from confidence ${r.confidence}" ${blocked?'disabled':''}>${r.confidence}</button><div><button class="pick-team-button" data-flip="${r.index}" aria-label="Switch ${esc(r.team)} to ${esc(opponent)}" ${blocked||protectedPick?'disabled':''}>${esc(r.team)}<small>${blocked?'Locked':protectedPick?'Protected':'→ '+esc(opponent)}</small></button></div></div>`;
+    }).join('')+'</div><p class="pick-note">Compare with the recommended card above. Reset restores the original; enter your final choices in CBS yourself.</p>';
+    $('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=false;selected=null;history=[];draft=api.copy(base);render()};
+    $('resetSandbox').onclick=()=>{if(!stillCurrent()){expire();return}history=[];draft=api.copy(base);selected=null;render()};
+    $('undoSandbox').onclick=()=>{if(!stillCurrent()){expire();return}if(history.length){draft=history.pop();selected=null;render()}};
+    container.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>change(api.flip(draft,Number(b.dataset.flip),locked,required,base)));
+    const targetAt=(e)=>document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-game-index]');
+    const clearTarget=()=>container.querySelectorAll('.sandbox-target').forEach(x=>x.classList.remove('sandbox-target'));
+    container.querySelectorAll('[data-grip]').forEach(b=>{
+      const i=Number(b.dataset.grip);
+      b.onclick=e=>{if(e.detail===0)choose(i)}; // keyboard activation; pointer taps handled on pointerup
+      b.onpointerdown=e=>{if(b.disabled||e.button!==0||!e.isPrimary)return;if(!stillCurrent()){expire();return}drag={i,pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false};b.setPointerCapture(e.pointerId);e.preventDefault()};
+      b.onpointermove=e=>{if(!drag||drag.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7)drag.moved=true;if(drag.moved){clearTarget();const t=targetAt(e),j=Number(t?.dataset.gameIndex);if(t&&!locked.includes(j))t.classList.add('sandbox-target')}};
+      b.onpointerup=e=>{if(!drag||drag.pointer!==e.pointerId)return;const d=drag,t=targetAt(e);drag=null;clearTarget();e.preventDefault();if(d.moved){if(t)move(d.i,Number(t.dataset.gameIndex))}else choose(i)};
+      b.onpointercancel=()=>{drag=null;clearTarget()};
+    });
+  }
+  render();
+  const deadline=Math.min(cutoff,Date.parse(state.optimization.ranAt)+12*3600e3);
+  if(Number.isFinite(deadline))setTimeout(()=>{if(!stillCurrent())expire()},Math.max(0,Math.min(deadline-Date.now()+50,2147483647)));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!stillCurrent())expire()});
 }
 async function bootHome(){
   let state=null;try{state=JSON.parse(localStorage.getItem('sfiqPickemV04')||'null')}catch{}
@@ -331,6 +435,7 @@ async function bootHome(){
   $('rightDecisionLabel').textContent='Top 2';
   $('currentOdds').textContent=pct(choice.eval.win);
   $('currentDetail').textContent='Estimated weekly win';
+  if($('secondOdds'))$('secondOdds').textContent=pct(Math.max(0,choice.eval.top2-choice.eval.win));
   $('bestStrategy').textContent=pct(choice.eval.top2);
   $('bestOdds').textContent='Estimated Top 2';
   $('modelRead').textContent=rec.reason||'Weekly recommendation';
@@ -346,9 +451,10 @@ async function bootHome(){
   }
   const list='<div class="pick-grid" aria-label="Picks by confidence">'+rows.map(row=>`<div class="pick-row ${row.locked?'locked':''}" data-confidence="${row.confidence}"><span class="pick-weight">${row.confidence}</span><div><span class="pick-team">${esc(row.team)}</span>${row.locked?'<span class="pick-locked">LOCKED</span>':''}<span class="pick-match">${esc(row.away)} @ ${esc(row.home)}</span></div></div>`).join('')+'</div>';
   const altValid=valid(alt)&&homePickRows(state?.games,alt.card)&&alt.eval.top2-choice.eval.top2>=.005&&choice.eval.win-alt.eval.win>=.005;
-  $('strategies').innerHTML=list+'<div class="pick-links"><a href="'+choice.href+'">View pick details →</a><span class="pick-note">Enter in CBS · IQ does not submit picks.</span></div>'+(altValid?`<a class="alt-link" href="${alt.href}"><b>Top 2 alternative</b><small>${pct(alt.eval.win)} first · ${pct(alt.eval.top2)} Top 2 · ${(100*(alt.eval.top2-choice.eval.top2)).toFixed(1)} pts more Top 2; ${(100*(choice.eval.win-alt.eval.win)).toFixed(1)} pts less first</small></a>`:'');
+  const readOnlyHTML=list+'<div class="pick-links"><a href="'+choice.href+'">View pick details →</a><span class="pick-note">Enter in CBS · IQ does not submit picks.</span></div>'+(altValid?`<a class="alt-link" href="${alt.href}"><b>Top 2 alternative</b><small>${pct(alt.eval.win)} first · ${pct(alt.eval.top2)} Top 2 · ${(100*(alt.eval.top2-choice.eval.top2)).toFixed(1)} pts more Top 2; ${(100*(choice.eval.win-alt.eval.win)).toFixed(1)} pts less first</small></a>`:'');
+  renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML});
 }
-globalThis.SFIQ_HOME_TEST={homePickRows,inputAgeWarning,MODEL_BUILD,strategySnapshot,strategyAdvice,strategyRecommendation,dualGoalRecommendation,validSeasonContext,seasonAwareRecommendation,tiebreakerRecommendation,chooseFreshLive,liveVersionKey,scoreboardGameStates};
+globalThis.SFIQ_HOME_TEST={homeSandboxCutoff,renderInteractiveHome,homePickRows,inputAgeWarning,MODEL_BUILD,strategySnapshot,strategyAdvice,strategyRecommendation,dualGoalRecommendation,validSeasonContext,seasonAwareRecommendation,tiebreakerRecommendation,chooseFreshLive,liveVersionKey,scoreboardGameStates};
 if(!TESTING)bootHome();
 </script>
 </body>
