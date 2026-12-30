@@ -60,7 +60,7 @@ body.card-mode .app > :not(.header):not(#banner):not(#fullCardView){display:none
 
   <div class="card wide" style="margin-bottom:12px">
     <div class="hero">
-      <div><div class="headline" id="weekHeadline">Tournament card</div><div class="why">Primary objective: maximize your probability of finishing 1st or 2nd against approximately 102 entries. Probability first. Differentiation second.</div></div>
+      <div><div class="headline" id="weekHeadline">Tournament card</div><div class="why">Primary objective: weekly first place, with Top 2 also valuable. Season rank is not the default objective.</div></div>
       <span class="pill green" id="modePill">MARKET + FIELD</span>
     </div>
   </div>
@@ -147,7 +147,7 @@ const POOL_HISTORY_URL='../../data/analysis/cbs-pool-history-report.json';
 const SEARCH_ITERS=700;
 const FINAL_ITERS=3000;
 const VALIDATION_SEEDS=3;
-const MODEL_BUILD='1.16.16';
+const MODEL_BUILD='1.16.17';
 // User preference, independent of football probabilities and strategy objectives.
 const DEFAULT_PICK_RULES={mustPick:['DET']};
 const CONFIDENCE_TIE_BAND=.025;
@@ -901,7 +901,81 @@ function chooseBlankSlateStrategy(frontier,seasonContext,week=0){
   const choice=(eligible.length?eligible:cards).reduce((a,b)=>b.eval.top2>a.eval.top2?b:a);
   return{choice,max,safest,posture,seasonAware:Number.isFinite(rank),seasonContext:seasonContext||null};
 }
+// Weekly payouts, not season rank, are the default decision target. This extra
+// internal search is bounded and reuses the existing training/validation worlds.
+function weeklyFocusCard(games,current,frontier,training,validation){
+  const n=games.length,locked=lockedIndices(games),safe=frontier.safest.card,raw=new Map();
+  for(const key of ['safest','balanced','aggressive','maxUpside'])addCardCandidate(raw,frontier[key].card);
+  if(!lockedCardError(games,current)&&!requiredPickError(games,current))addCardCandidate(raw,current);
+  const flips=games.map((g,i)=>({i,e:strategyFlipEvidence(g,1-safe.choices[i],'maxUpside')}))
+    .filter(x=>!locked.has(x.i)&&!games[x.i].protectedPick&&!games[x.i].requiredPick&&x.e.eligible)
+    .sort((a,b)=>b.e.leverage*b.e.pickProbability-a.e.leverage*a.e.pickProbability).slice(0,10);
+  function visit(start,card){
+    addCardCandidate(raw,allocateConfidence(card,games,locked));
+    for(let j=start;j<flips.length;j++){const c=clone(card);c.choices[flips[j].i]=1-c.choices[flips[j].i];visit(j+1,c)}
+  }
+  visit(0,safe);
+  // Precompute fractional first and Top2 credit for each possible score, using
+  // the existing tie convention. No expected-points floor or mandatory upset.
+  const ceiling=sumConfidence(n),table=training.map(w=>{
+    const first=new Float64Array(ceiling+1),top2=new Float64Array(ceiling+1);
+    for(let p=0;p<=ceiling;p++){const o=scoreWorldOutcome(p,w);first[p]=o.win;top2[p]=o.top2}
+    return{first,top2,winners:w.winners};
+  });
+  function rank(card){
+    let win=0,top2=0;
+    for(const w of table){let p=0;for(let i=0;i<n;i++)if(card.choices[i]===w.winners[i])p+=card.weights[i];win+=w.first[p];top2+=w.top2[p]}
+    return{card,win:win/table.length,top2:top2/table.length};
+  }
+  const better=(a,b)=>a.win>b.win+1e-12||(Math.abs(a.win-b.win)<=1e-12&&a.top2>b.top2+1e-12);
+  const ranked=[...raw.values()].map(rank).sort((a,b)=>b.win-a.win||b.top2-a.top2);
+  let best=ranked[0];
+  // Keep the search cheap on mobile; freeze the candidate before validation.
+  for(const start of ranked.slice(0,4)){
+    let local=start;
+    for(let pass=0;pass<4;pass++){
+      let next=local;
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+        if(locked.has(i)||locked.has(j))continue;
+        const c=clone(local.card);[c.weights[i],c.weights[j]]=[c.weights[j],c.weights[i]];
+        const v=rank(c);if(better(v,next))next=v;
+      }
+      if(next===local)break;local=next;
+    }
+    if(better(local,best))best=local;
+  }
+  const card=best.card,ev=evaluateCard(card,validation);
+  return{key:'weekly',label:'Weekly win',objective:'weekly-first',card,eval:ev,comparison:compareCards(current,card,validation),stability:seedStability(card,validation),changes:cardChangeCost(current,card),flips:card.choices.filter((v,i)=>v!==safe.choices[i]).length,sameAsCurrent:cardKey(card)===cardKey(current),equivalentTo:['safest','balanced','aggressive','maxUpside'].find(k=>strategyEquivalent(card,frontier[k].card))||null};
+}
+function weeklyFocusDecision(frontier){
+  const profiles=['safest','balanced','aggressive','maxUpside','weekly'].map(k=>frontier[k]).filter(p=>p&&Number.isFinite(p.eval?.win)&&Number.isFinite(p.eval?.top2)&&p.eval.win>=0&&p.eval.top2>=p.eval.win&&p.eval.top2<=1);
+  const distinct=profiles.filter((p,i)=>!profiles.slice(0,i).some(q=>strategyEquivalent(p.card,q.card)));
+  if(!distinct.length)return null;
+  const order=[...distinct].sort((a,b)=>b.eval.win-a.eval.win||b.eval.top2-a.eval.top2);
+  const leader=order[0],threshold=.005;
+  // A near-tie is not an extra decision. Prefer the better chance of getting
+  // paid if first differences are negligible, with no invented prize ratio.
+  const close=order.filter(p=>leader.eval.win-p.eval.win<threshold);
+  const choice=[...close].sort((a,b)=>b.eval.top2-a.eval.top2||b.eval.win-a.eval.win)[0];
+  const consistent=(a,b,m)=>{
+    const ae=a.stability?.evaluations,be=b.stability?.evaluations;
+    return Array.isArray(ae)&&ae.length>=2&&ae.length===be?.length&&ae.every((v,i)=>Number.isFinite(v[m])&&Number.isFinite(be[i]?.[m])&&v[m]>=be[i][m]-1e-12)
+      &&a.eval.scenarios?.filter(Boolean).every(v=>{const w=b.eval.scenarios?.find(s=>s?.scenario===v.scenario);return w&&v[m]>=w[m]-1e-12});
+  };
+  const second=order.find(p=>p.key!==choice.key),firstClear=!!second&&choice.eval.win-second.eval.win>=threshold&&consistent(choice,second,'win');
+  const alt=distinct.filter(p=>p.key!==choice.key&&p.eval.top2-choice.eval.top2>=threshold&&choice.eval.win-p.eval.win>=threshold&&consistent(p,choice,'top2')&&consistent(choice,p,'win')).sort((a,b)=>b.eval.top2-a.eval.top2)[0];
+  return{key:choice.key,alternativeKey:alt?.key||null,firstClear,reason:firstClear?'Best modeled chance of winning the week.':distinct.length===1?'All tested cards are the same.':'Leading weekly card; no clear advantage over the next card in first-place odds.',alternativeReason:alt?'Higher Top 2 odds, but lower chance of first.':null};
+}
+function validWeeklyField(games,field){
+  if(field?.locked==null)return true;
+  if(!Array.isArray(field.locked))return false;
+  return field.locked.every(row=>{
+    const i=resolveFieldGameIndex(games,row),g=games[i];
+    return !!g&&Array.isArray(row.observations)&&row.observations.length>0&&row.observations.every(o=>(o.pick===g.away||o.pick===g.home)&&Number.isInteger(o.weight)&&o.weight>=1&&o.weight<=games.length);
+  });
+}
 function runOptimizer(games,poolSize,opts={}){
+  if(!validWeeklyField(games,opts.fieldModel))throw new Error('Revealed pool data is incomplete. Weekly odds withheld.');
   const blankSlate=!!opts.blankSlate;
   const current=ensureValidCard(opts.currentCard||cardFromGames(games),games.length);
   const lockedError=lockedCardError(games,current);if(lockedError)throw new Error(lockedError);
@@ -920,7 +994,10 @@ function runOptimizer(games,poolSize,opts={}){
     if(material&&cardObjective(e,games,safe,current)>cardObjective(best.eval,games,best.card,current)+1e-9)best={card:safe,eval:e,comparison};
   }
   const frontier=buildStrategyFrontier(games,current,finalWorlds,search.candidates.map(x=>x.card),poolSize,opts.poolPrior||null,searchWorlds);
-  for(const key of ['safest','balanced','aggressive','maxUpside']){
+  frontier.weekly=weeklyFocusCard(games,current,frontier,searchWorlds,finalWorlds);
+  const weeklyDecision=weeklyFocusDecision(frontier);
+  if(!weeklyDecision)throw new Error('No valid weekly recommendation');
+  for(const key of ['safest','balanced','aggressive','maxUpside','weekly']){
     const error=lockedCardError(games,frontier[key]?.card);if(error)throw new Error(error);
     const preferenceError=requiredPickError(games,frontier[key]?.card);if(preferenceError)throw new Error(preferenceError);
   }
@@ -928,14 +1005,14 @@ function runOptimizer(games,poolSize,opts={}){
   const blankDecision=blankSlate?chooseBlankSlateStrategy(frontier,opts.seasonContext||null,opts.week||0):null;
   // Blank-slate mode chooses among independently optimized complete cards.
   // Submitted-card mode retains the existing compare/change workflow.
-  const selected=blankDecision?.choice||frontier.balanced||{card:best.card,eval:best.eval,comparison:best.comparison};
-  const selectedKey=blankDecision?.choice?.key||'balanced';
+  const selected=frontier[weeklyDecision.key];
+  const selectedKey=weeklyDecision.key;
   const changes=blankSlate?{flips:0,confidenceMoves:0,confidenceDistance:0,cost:0}:cardChangeCost(current,selected.card);
   const diagnostics=blankSlate
     ?{...changes,material:true,neutralTop2:neutralTop2(poolSize),edge:selected.eval.top2-neutralTop2(poolSize)}
     :{...selected.comparison,...changes,material:cardKey(current)!==cardKey(selected.card),neutralTop2:neutralTop2(poolSize),edge:selected.eval.top2-neutralTop2(poolSize)};
   const fieldCalibration=evaluateProxyField(finalWorlds),fieldCalibrationError=fieldCalibration.top2-neutralTop2(poolSize);
-  return{blankSlate,blankDecision,current,currentEval,currentControl:{card:current,eval:currentEval,fieldImpact},recommended:selected.card,recommendedEval:selected.eval,finalWorlds,diagnostics,strategies:frontier,selectedStrategy:selectedKey,neutralTop2:neutralTop2(poolSize),neutralWin:neutralWin(poolSize),fieldCalibration,fieldCalibrationError,poolPrior:frontier.poolPrior};
+  return{blankSlate,blankDecision,weeklyDecision,current,currentEval,currentControl:{card:current,eval:currentEval,fieldImpact},recommended:selected.card,recommendedEval:selected.eval,finalWorlds,diagnostics,strategies:frontier,selectedStrategy:selectedKey,neutralTop2:neutralTop2(poolSize),neutralWin:neutralWin(poolSize),fieldCalibration,fieldCalibrationError,poolPrior:frontier.poolPrior};
 }
 function cardActions(games,current,recommended,worlds){
   const actions=[];
@@ -1743,9 +1820,10 @@ function labCardDiff(base,card){
   return{flips,confidenceMoves,confidenceDistance};
 }
 function renderModelLabResult(result,games){
-  const keys=['safest','balanced','aggressive','maxUpside'],labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside'};
-  const mandates={safest:'Protect expected score',balanced:'Risk-adjusted Top 2',aggressive:'Push Top-2 / win upside',maxUpside:'Highest rational ceiling'};
+  const keys=['safest','balanced','aggressive','maxUpside','weekly'].filter(k=>result.strategies[k]),labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside',weekly:'Weekly win'};
+  const mandates={safest:'Protect expected score',balanced:'Risk-adjusted Top 2',aggressive:'Push Top-2 / win upside',maxUpside:'Highest rational ceiling',weekly:'Weekly first, no season-score floor'};
   const safe=result.strategies.safest;
+  const weekChoice=result.weeklyDecision?.key&&result.strategies[result.weeklyDecision.key];
   const tbGame=[...games].map(g=>({g,rank:(()=>{const m=String(g?.statusText||'').match(/(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);if(!m)return null;let h=Number(m[3])%12;if(String(m[5]).toUpperCase()==='PM')h+=12;return Number(m[1])*1e6+Number(m[2])*1e4+h*100+Number(m[4])})()})).filter(x=>Number.isFinite(x.rank)).sort((a,b)=>b.rank-a.rank)[0]?.g||null,tbTotal=Number(tbGame?.total),tbScore=Number.isFinite(tbTotal)?Math.round(tbTotal):null;
   const cards=keys.map(key=>{
     const p=result.strategies[key];
@@ -1756,14 +1834,14 @@ function renderModelLabResult(result,games){
       : `<div class="lab-diff"><b>Tradeoff vs Safest</b><br><span class="good">+${top2Lift.toFixed(1)} pts Top-2</span> · <span class="good">+${winLift.toFixed(1)} pts Win</span><br>${avgCost>=0?'+':''}${avgCost.toFixed(1)} avg points · ${riskLift>=0?'+':''}${riskLift.toFixed(0)} pts bottom-half risk</div>`;
     return `<div class="lab-card"><h3>${labels[key]}</h3><div class="mandate">${mandates[key]}</div><div class="lab-metrics"><div class="lab-metric"><b>${pct(p.eval.top2)}</b><span>Top 2</span></div><div class="lab-metric"><b>${pct(p.eval.win)}</b><span>Win</span></div><div class="lab-metric"><b>${Number(p.eval.avg).toFixed(1)}</b><span>Avg score</span></div></div>${tradeoff}<details><summary>View all ${games.length} picks</summary><div class="lab-picks">${rows.map(r=>`${r.confidence} — <b>${htmlEscape(r.team)}</b> <span>(${htmlEscape(r.game.away)} @ ${htmlEscape(r.game.home)})</span>`).join('<br>')}</div></details><div class="actions"><a class="btn" href="?scenario=${encodeURIComponent(key)}">Open live Scenario Lab</a></div></div>`;
   }).join('');
-  return `<a class="btn" href="../../">← Back to CBS Home</a><h2>Live Model Lab</h2><p class="meta">Week ${state.week||'—'} · same live slate, locks, field model, and optimizer context used by Home. The headline probabilities should match Home until the underlying inputs change.</p>${tbScore!=null?`<div class="callout"><b>Recommended tiebreaker: ${tbScore} points</b><div class="note">${htmlEscape(tbGame.away)} @ ${htmlEscape(tbGame.home)} · market total ${tbTotal}. This is one shared tiebreaker recommendation for all four strategies.</div></div>`:''}<div class="callout" style="margin-top:12px"><b>What this tests</b><div class="note">Safest, Balanced, Aggressive, and Max Upside are evaluated against the same live simulated field used by Home. Strategy objectives may produce different cards, but the same card must carry the same probabilities everywhere. Cross-strategy pick comparisons belong in the comparison view.</div></div><div class="lab-grid">${cards}</div><div class="actions"><a class="btn primary" href="?lab=1&rerun=1">Rerun Model Lab</a><a class="btn" href="?compare=1">Compare strategies</a><a class="btn" href="../../">CBS Home</a></div>`;
+  return `<a class="btn" href="../../">← Back to CBS Home</a><h2>Live Model Lab</h2>${weekChoice?`<div class="callout"><b>Weekly recommendation</b> · First ${pct(weekChoice.eval.win)} · Top 2 ${pct(weekChoice.eval.top2)}<br><a class="btn" href="?strategy=${encodeURIComponent(weekChoice.key)}">View picks</a></div>`:''}<p class="meta">Week ${state.week||'—'} · same live slate, locks, field model, and optimizer context used by Home. The headline probabilities should match Home until the underlying inputs change.</p>${tbScore!=null?`<div class="callout"><b>Recommended tiebreaker: ${tbScore} points</b><div class="note">${htmlEscape(tbGame.away)} @ ${htmlEscape(tbGame.home)} · market total ${tbTotal}. Schedule candidate; verify the tiebreaker matchup in CBS.</div></div>`:''}<div class="callout" style="margin-top:12px"><b>What this tests</b><div class="note">The historical cards and weekly-win candidate are evaluated against the same modeled field. Strategy objectives may produce different cards, but the same card must carry the same probabilities everywhere. Cross-strategy pick comparisons belong in the comparison view.</div></div><div class="lab-grid">${cards}</div><div class="actions"><a class="btn primary" href="?lab=1&rerun=1">Rerun Model Lab</a><a class="btn" href="?compare=1">Compare strategies</a><a class="btn" href="../../">CBS Home</a></div>`;
 }
 async function buildFullSlateLabResult(){
   const games=clone(state.games);
   requireProjections(games);
   const saved=state.optimization;
-  const completeSaved=saved&&saved.modelBuild===MODEL_BUILD&&['safest','balanced','aggressive','maxUpside'].every(key=>saved.strategies?.[key]?.card&&saved.strategies[key]?.eval&&!lockedCardError(games,saved.strategies[key].card)&&!requiredPickError(games,saved.strategies[key].card));
-  if(completeSaved)return{games,result:{strategies:saved.strategies},source:'saved-live-simulation'};
+  const completeSaved=saved&&saved.modelBuild===MODEL_BUILD&&saved.weeklyDecision&&['safest','balanced','aggressive','maxUpside','weekly'].every(key=>saved.strategies?.[key]?.card&&saved.strategies[key]?.eval&&!lockedCardError(games,saved.strategies[key].card)&&!requiredPickError(games,saved.strategies[key].card));
+  if(completeSaved)return{games,result:{strategies:saved.strategies,weeklyDecision:saved.weeklyDecision},source:'saved-live-simulation'};
   const baseline=simulationCurrentCard(games);
   const result=runOptimizer(games,state.poolSize,{currentCard:baseline.card,searchIters:SEARCH_ITERS,finalIters:FINAL_ITERS,seed:20260908,fieldModel:state.fieldModel||null,poolPrior:poolHistoryPrior});
   return{games,result,source:'live-rerun'};
@@ -1778,14 +1856,14 @@ async function buildLiveScenarioResult(){
   return{games,result};
 }
 function renderStrategyComparison(result,games){
-  const keys=['safest','balanced','aggressive','maxUpside'];
-  const labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside'};
+  const keys=['safest','balanced','aggressive','maxUpside','weekly'].filter(k=>result.strategies[k]);
+  const labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside',weekly:'Weekly win'};
   const rows=games.map((g,i)=>{
     const picks=keys.map(k=>({team:teamFor(g,result.strategies[k].card.choices[i]),confidence:result.strategies[k].card.weights[i]}));
     return{g,picks,sameWinner:new Set(picks.map(x=>x.team)).size===1};
   }).sort((a,b)=>Number(a.sameWinner)-Number(b.sameWinner));
   const unanimous=rows.filter(r=>r.sameWinner).length;
-  return `<a class="btn" href="?lab=1">← Model Lab</a><h2>Strategy Comparison</h2><p class="meta">Week ${state.week||'—'} · ${unanimous}/${rows.length} games have the same winner across all four strategies. Split games are shown first. Confidence appears under each team.</p><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Game</th>${keys.map(k=>`<th>${labels[k]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.sameWinner?'consensus':'split'}"><td><b>${htmlEscape(r.g.away)} @ ${htmlEscape(r.g.home)}</b><span class="compare-conf">${r.sameWinner?'4/4 same winner':'Models split'}</span></td>${r.picks.map(x=>`<td><span class="compare-team">${htmlEscape(x.team)}</span><span class="compare-conf">${x.confidence} pts</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="actions"><a class="btn primary" href="?scenario=maxUpside">Experiment from Max Upside</a><a class="btn" href="?lab=1">Back to Model Lab</a></div>`;
+  return `<a class="btn" href="?lab=1">← Model Lab</a><h2>Strategy Comparison</h2><p class="meta">Week ${state.week||'—'} · ${unanimous}/${rows.length} games have the same winner across the tested cards. Split games are shown first. Confidence appears under each team.</p><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Game</th>${keys.map(k=>`<th>${labels[k]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.sameWinner?'consensus':'split'}"><td><b>${htmlEscape(r.g.away)} @ ${htmlEscape(r.g.home)}</b><span class="compare-conf">${r.sameWinner?keys.length+'/'+keys.length+' same winner':'Models split'}</span></td>${r.picks.map(x=>`<td><span class="compare-team">${htmlEscape(x.team)}</span><span class="compare-conf">${x.confidence} pts</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="actions"><a class="btn primary" href="?scenario=maxUpside">Experiment from Max Upside</a><a class="btn" href="?lab=1">Back to Model Lab</a></div>`;
 }
 function scenarioSwapConfidence(card,index,newValue){
   const old=Number(card.weights[index]),other=card.weights.findIndex((w,i)=>i!==index&&Number(w)===Number(newValue));
@@ -1801,7 +1879,7 @@ function scenarioMetricsHtml(m){
   return `<div class="scenario-results"><div class="lab-metric"><b>${pct(m.top2)}</b><span>Top 2 (${s(m.top2Delta)}${(m.top2Delta*100).toFixed(1)} pts)</span></div><div class="lab-metric"><b>${pct(m.win)}</b><span>Win (${s(m.winDelta)}${(m.winDelta*100).toFixed(1)} pts)</span></div><div class="lab-metric"><b>${Number(m.avg).toFixed(1)}</b><span>Avg score (${s(m.avgDelta)}${m.avgDelta.toFixed(1)})</span></div><div class="lab-metric"><b>${pct(m.bottomHalf,0)}</b><span>Bottom half (${s(m.bottomHalfDelta)}${(m.bottomHalfDelta*100).toFixed(1)} pts)</span></div></div>`;
 }
 function renderScenarioEditor(key,result,games){
-  const labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside'},base=result.strategies[key],view=$('fullCardView');
+  const labels={safest:'Safest',balanced:'Balanced',aggressive:'Aggressive',maxUpside:'Max Upside',weekly:'Weekly win'},base=result.strategies[key],view=$('fullCardView');
   if(!base){view.innerHTML='<h2>Scenario unavailable</h2>';return}
   document.body.classList.add('scenario-mode');
   let scenarioCard=clone(base.card),recalcTimer=null;
@@ -1861,7 +1939,7 @@ function renderRunProgress(stage='cbs',message='Loading your current CBS card…
   const view=$('fullCardView');if(!view)return;
   const steps=[['cbs','CBS data'],['market','Market odds'],['simulation','Simulation']],index=Math.max(0,steps.findIndex(([key])=>key===stage));
   document.body.classList.add('card-mode','run-mode');view.hidden=false;
-  view.innerHTML=`<div class="run-screen"><div class="meta">SUNDAY FUNDAY IQ · CBS PICK'EM</div><h2>Updating today’s cards</h2><p class="meta">IQ is rebuilding all four strategies from the latest available inputs. You will return to Home when they are ready.</p><div class="run-steps">${steps.map(([key,label],i)=>`<div class="run-step ${i<index?'done':i===index&&!error?'active':''}">${label}</div>`).join('')}</div><p class="meta run-message ${error?'error':''}">${htmlEscape(message)}</p>${error?'<div class="actions"><a class="btn primary" href="?action=refresh-simulate">Try again</a><a class="btn" href="../../">Back to strategies</a></div>':''}</div>`;
+  view.innerHTML=`<div class="run-screen"><div class="meta">SUNDAY FUNDAY IQ · CBS PICK'EM</div><h2>Updating today’s cards</h2><p class="meta">IQ is rebuilding all four strategies from the latest available inputs. You will return to Home when they are ready.</p><div class="run-steps">${steps.map(([key,label],i)=>`<div class="run-step ${i<index?'done':i===index&&!error?'active':''}">${label}</div>`).join('')}</div><p class="meta run-message ${error?'error':''}">${htmlEscape(message)}</p>${error?'<div class="actions"><a class="btn primary" href="?action=refresh-simulate">Try again</a><a class="btn" href="../../">Back to weekly recommendation</a></div>':''}</div>`;
 }
 function renderLockedPickRepair(message){
   document.body.classList.remove('run-mode');document.body.classList.add('card-mode');
@@ -1883,26 +1961,29 @@ function renderFullCard(){
   const params=new URLSearchParams(location.search),key=params.get('strategy'),details=params.get('details')==='1',lab=params.get('lab')==='1',compare=params.get('compare')==='1',scenario=params.get('scenario'),action=params.get('action'),view=$('fullCardView');
   if(action==='refresh-simulate'){renderRunProgress();return}
   if(compare){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Strategy Comparison</h2>';return}
-  if(scenario&&['safest','balanced','aggressive','maxUpside'].includes(scenario)){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Scenario Lab</h2>';return}
+  if(scenario&&['safest','balanced','aggressive','maxUpside','weekly'].includes(scenario)){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Scenario Lab</h2>';return}
   if(lab){document.body.classList.add('card-mode');view.hidden=false;if(!view.innerHTML.trim())view.innerHTML='<h2>Full-Slate Model Lab</h2><p class="meta">Preparing full-slate strategy test…</p>';return}
   document.body.classList.remove('run-mode');
-  if(!details&&(!key||!['safest','balanced','aggressive','maxUpside'].includes(key))){document.body.classList.remove('card-mode');view.hidden=true;return}
+  if(!details&&(!key||!['safest','balanced','aggressive','maxUpside','weekly'].includes(key))){document.body.classList.remove('card-mode');view.hidden=true;return}
   document.body.classList.add('card-mode');view.hidden=false;
-  if(details){view.innerHTML=renderDataDetails(['safest','balanced','aggressive','maxUpside'].includes(key)?key:null);return}
+  if(details){view.innerHTML=renderDataDetails(['safest','balanced','aggressive','maxUpside','weekly'].includes(key)?key:null);return}
   const o=state.optimization,p=o?.strategies?.[key];
   const preferenceError=p?.card&&requiredPickError(state.games,p.card);
   if(preferenceError){view.innerHTML=`<h2>Rebuild your protected-pick card</h2><p class="meta">${htmlEscape(preferenceError)}</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; rebuild</a></div>`;return}
   const lockedError=lockedCardError(state.games,p?.card);
   if(lockedError){renderLockedPickRepair(lockedError);return}
-  if(!p||!o||o.modelBuild!==MODEL_BUILD){view.innerHTML='<h2>Run a current-week simulation</h2><p class="meta">This browser has no saved complete card for this strategy. Refresh CBS and market data to generate one.</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; simulate</a><a class="btn" href="../../">Back to strategies</a></div>';return}
+  if(!p||!o||o.modelBuild!==MODEL_BUILD){view.innerHTML='<h2>Run a current-week simulation</h2><p class="meta">This browser has no saved complete card for this strategy. Refresh CBS and market data to generate one.</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; simulate</a><a class="btn" href="../../">Back to weekly recommendation</a></div>';return}
   const rows=strategyCardRows(state.games,p.card,o.current),runAt=Date.parse(o.ranAt||''),changed=Number.isFinite(runAt)&&(Date.parse(state.cbsUpdatedAt||'')>runAt||Date.parse(state.marketUpdatedAt||'')>runAt),f=dataFreshness(state),old=changed||!Number.isFinite(runAt)||Date.now()-runAt>12*3600e3||!f.cbs.current||!f.market.current;
-  if(!rows.length||rows.length!==state.games.length){view.innerHTML='<h2>Current slate mismatch</h2><p class="meta">The saved strategy does not match this week’s '+state.games.length+'-game slate. Refresh once to rebuild the four cards from the current CBS schedule.</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; rebuild</a><a class="btn" href="../../">Back to strategies</a></div>';return}
+  if(!rows.length||rows.length!==state.games.length){view.innerHTML='<h2>Current slate mismatch</h2><p class="meta">The saved strategy does not match this week’s '+state.games.length+'-game slate. Refresh once to rebuild the four cards from the current CBS schedule.</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; rebuild</a><a class="btn" href="../../">Back to weekly recommendation</a></div>';return}
   const inputWarning=strategyFreshnessWarning(state);
+  if(old||inputWarning||!validWeeklyField(state.games,state.fieldModel)||Math.abs(o.fieldCalibrationError||0)>.006){
+    view.innerHTML='<h2>Rebuild weekly recommendation</h2><p class="meta">Inputs or field evidence no longer support an actionable card. Your saved picks were not changed.</p><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Refresh &amp; simulate</a><a class="btn" href="../../">Back to weekly recommendation</a></div>';return;
+  }
   const currentEval=o.currentControl?.eval||o.currentEval,delta=o.currentSource==='submitted'&&verifiedCbsBaseline(state.games,o.current)&&currentEval?p.eval.top2-currentEval.top2:null,equivalent=p.equivalentTo?` This produced the same complete card as ${htmlEscape(o.strategies?.[p.equivalentTo]?.label||p.equivalentTo)}.`:'';
-  view.innerHTML=`<a class="btn" href="../../">← All strategies</a><h2>${htmlEscape(p.label||key)} card</h2><div class="meta">Week ${state.week||1} · ${rows.length} picks. ${inputWarning?`<b class="warn">${htmlEscape(inputWarning)}</b>`:''} ${o.provisional?'Future pool choices are estimated from CBS-wide data.':''}<br>Simulated ${Number.isFinite(runAt)?new Date(runAt).toLocaleString():'time unknown'}. IQ does not submit picks to CBS.</div><div class="numbers"><div><strong>${pct(p.eval.top2)}</strong><span>Top 2</span></div><div><strong>${pct(p.eval.win)}</strong><span>Win</span></div><div><strong>${pct(p.eval.bottomHalf,0)}</strong><span>Bottom half</span></div></div><div class="meta">Average score ${Number(p.eval.avg).toFixed(1)} confidence points${delta!==null?` · ${delta>=0?'+':''}${(delta*100).toFixed(1)} percentage points Top-2 versus your current card`:''}.${equivalent} Tap any game for its probability and rationale. Enter each pick and point value directly in CBS.</div><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Rerun strategy search</a><a class="btn" href="?strategy=${encodeURIComponent(key)}&amp;details=1">Data &amp; model details</a></div><h2 style="font-size:15px;margin-top:22px">Picks by confidence</h2>${rows.map(row=>{
+  view.innerHTML=`<a class="btn" href="../../">← Weekly recommendation</a><h2>${htmlEscape(key===o.weeklyDecision?.key?'Weekly recommendation':key===o.weeklyDecision?.alternativeKey?'Top 2 alternative':p.label||key)} card</h2><div class="meta">Week ${state.week||1} · ${rows.length} picks. ${inputWarning?`<b class="warn">${htmlEscape(inputWarning)}</b>`:''} ${o.provisional?'Future pool choices are estimated from CBS-wide data.':''}<br>Simulated ${Number.isFinite(runAt)?new Date(runAt).toLocaleString():'time unknown'}. IQ does not submit picks to CBS.</div><div class="numbers"><div><strong>${pct(p.eval.top2)}</strong><span>Top 2</span></div><div><strong>${pct(p.eval.win)}</strong><span>Win</span></div><div><strong>${pct(p.eval.bottomHalf,0)}</strong><span>Bottom half</span></div></div><div class="meta">Average score ${Number(p.eval.avg).toFixed(1)} confidence points${delta!==null?` · ${delta>=0?'+':''}${(delta*100).toFixed(1)} percentage points Top-2 versus your current card`:''}.${equivalent} Tap any game for its probability and rationale. Enter each pick and point value directly in CBS.</div><div class="actions"><a class="btn primary" href="?action=refresh-simulate">Rerun strategy search</a><a class="btn" href="?strategy=${encodeURIComponent(key)}&amp;details=1">Data &amp; model details</a></div><h2 style="font-size:15px;margin-top:22px">Picks by confidence</h2>${rows.map(row=>{
     const g=row.game,s=row.side,mp=marketProb(g,s),iq=iqProb(g,s),safe=confidenceSafetyProb(g,s),ownership=ownProb(g,s),favorite=iq!=null&&iq>=.5,minority=ownership!=null&&ownership<.5;
     const flag=g.locked?'LOCKED':g.requiredPick?'PICK PROTECTED':!favorite&&minority?'POOL LEVERAGE':favorite?'MODEL FAVORITE':'MODEL PICK';
-    const reason=g.locked?`Pick ${row.team} for ${row.confidence} points. This game's result and confidence are locked.`:g.requiredPick?`${row.team} is selected by your standing preference. Its ${row.confidence} confidence points are optimized; the preference does not increase its modeled win probability.`:!favorite&&minority?`Pick ${row.team} for ${row.confidence} points. This is a lower-probability pool leverage selection, kept at a controlled point value.`:`Pick ${row.team} for ${row.confidence} points. The point value reflects this game's conservative win chance relative to the rest of this card.`;
+    const reason=g.locked?`Pick ${row.team} for ${row.confidence} points. This game's result and confidence are locked.`:g.requiredPick?`${row.team} is selected by your standing preference. Its ${row.confidence} confidence points are optimized; the preference does not increase its modeled win probability.`:!favorite&&minority?`Pick ${row.team} for ${row.confidence} points. This is a lower-probability pool leverage selection. Confidence is optimized for the chosen strategy.`:`Pick ${row.team} for ${row.confidence} points. The point value is part of the card’s tested confidence allocation.`;
     return`<details class="row"><summary><span class="points">${row.confidence}</span><span class="pick">${htmlEscape(row.team)}<span class="match">${htmlEscape(g.away)} @ ${htmlEscape(g.home)}</span></span><span class="flag">${flag}</span></summary><div class="detail"><b>${htmlEscape(reason)}</b><br>IQ win ${pct(iq)} · Market win ${pct(mp)} · Conservative confidence win ${pct(safe)} · CBS-wide pick ${pct(ownership,0)}.</div></details>`;
   }).join('')}`;
 }
@@ -1911,9 +1992,9 @@ function renderDecision(){
   if(!o){$('decisionHeadline').textContent='WHAT SHOULD I DO?';$('decisionSub').textContent='Refresh the data, then Run Simulation. IQ will compare tested safety and upside strategies against the neutral field benchmark.';$('decisionPill').textContent=provisional?'REFRESH DATA':'READY';$('decisionPill').className='pill '+(provisional?'yellow':'blue');$('currentCardLabel').textContent='Comparison baseline';$('recommendedCardLabel').textContent='IQ balanced card';$('currentTop2').textContent='— Top 2';$('currentWin').textContent='Win —';$('recommendedTop2').textContent='— Top 2';$('recommendedWin').textContent='Win —';$('frontier').style.display='none';$('recommendations').innerHTML='<div class="note" style="margin-top:10px">No recommendation yet.</div>';$('applyBtn').disabled=true;$('revertBtn').disabled=!state.originalCard;return}
   const cur=o.currentEval,rec=o.recommendedEval,dt=rec.top2-cur.top2,dw=rec.win-cur.win,actions=o.actions||[];
   const submitted=o.currentSource==='submitted'&&verifiedCbsBaseline(state.games,o.current),comparisonLabel=submitted?'verified CBS card':'local IQ baseline',generated=o.currentSource==='generated_baseline',placeholder=state.originalConfidenceStatus==='placeholder'&&!state.applied,neutral=o.neutralTop2??neutralTop2(state.poolSize),edge=rec.top2-neutral,calibrationError=Math.abs(o.fieldCalibrationError||0),calibrationOk=calibrationError<=.006;
-  $('currentCardLabel').textContent=generated?'Season objective':(placeholder?'Neutral field benchmark':submitted?'Verified CBS card':'Local IQ baseline');$('recommendedCardLabel').textContent=`IQ ${(o.strategies?.[o.selectedStrategy]?.label||'balanced')} card`;
-  $('currentTop2').textContent=generated?(o.blankDecision?.seasonAware?`Overall #${o.blankDecision.seasonContext.rank}`:'Blank slate'):(pct(placeholder?neutral:cur.top2,1)+' Top 2');$('currentWin').textContent=generated?(o.blankDecision?.posture||'Weekly + season balance'):('Win '+pct(placeholder?(o.neutralWin??neutralWin(state.poolSize)):cur.win,1));$('recommendedTop2').textContent=pct(rec.top2,1)+' Top 2';$('recommendedWin').textContent='Win '+pct(rec.win,1);
-  const strategyOrder=['safest','balanced','aggressive','maxUpside'],strategies=o.strategies||{};$('frontier').style.display='block';
+  $('currentCardLabel').textContent=generated?'Weekly objective':(placeholder?'Neutral field benchmark':submitted?'Verified CBS card':'Local IQ baseline');$('recommendedCardLabel').textContent=`IQ ${(o.strategies?.[o.selectedStrategy]?.label||'balanced')} card`;
+  $('currentTop2').textContent=generated?'Blank slate':(pct(placeholder?neutral:cur.top2,1)+' Top 2');$('currentWin').textContent=generated?'Weekly win priority':('Win '+pct(placeholder?(o.neutralWin??neutralWin(state.poolSize)):cur.win,1));$('recommendedTop2').textContent=pct(rec.top2,1)+' Top 2';$('recommendedWin').textContent='Win '+pct(rec.win,1);
+  const strategyOrder=[o.weeklyDecision?.key,o.weeklyDecision?.alternativeKey].filter(Boolean),strategies=o.strategies||{};$('frontier').style.display='block';
   $('strategyGrid').innerHTML=strategyOrder.filter(k=>strategies[k]).map(k=>{const p=strategies[k],e=generated?p.eval.top2-neutral:p.eval.top2-cur.top2,selected=k===o.selectedStrategy,m=p.changes?.confidenceMoves||0,range=p.stability?`${pct(p.stability.top2Min,1)}–${pct(p.stability.top2Max,1)}`:'—',same=p.equivalentTo?`<br>Same card as ${strategies[p.equivalentTo]?.label||p.equivalentTo}`:'';return`<div class="strategy ${selected?'selected':''}"><div class="strategy-name">${p.label}${!generated&&p.sameAsCurrent?' · CURRENT CARD':''}</div><div class="strategy-top2">${pct(p.eval.top2,1)}</div><div class="strategy-edge ${e>=0?'good':'bad'}">${e>=0?'+':''}${(e*100).toFixed(1)} pts ${generated?'vs neutral':'vs current'}</div><div class="strategy-stats">Win ${pct(p.eval.win,1)} · Top 10% ${pct(p.eval.top10,0)}<br>Expected ${p.eval.avg.toFixed(1)} pts · Bottom half ${pct(p.eval.bottomHalf,0)}<br>${p.flips} leverage pick${p.flips===1?'':'s'}${generated?'':` · ${m} confidence difference${m===1?'':'s'}`}<br>Seed Top-2 range ${range}${same}</div><button class="btn ${selected?'primary':''}" data-strategy="${k}" ${selected?'disabled':''}>${selected?'Selected':'Review this card'}</button></div>`}).join('');
   const hp=o.poolPrior,historyText=hp?` Historical pool prior: ${hp.weeks} completed weeks / ${hp.participantWeeks} participant-weeks, weighted ${(hp.reliability*100).toFixed(0)}%; field averaged ${hp.averageContrarianPicks.toFixed(1)} minority picks and Top-2 cards ${hp.top2AverageContrarianPicks.toFixed(1)}.`:' Historical pool prior unavailable.';
   const coverage=o.strategies?` Search evaluated ${o.strategies.searchEvaluationCount||o.strategies.candidateCount||0} card variants, retained ${o.strategies.candidateCount||0} distinct finalists, and validated them across ${o.strategies.validationSeeds||1} independent simulation seeds.`:'';
@@ -1922,6 +2003,7 @@ function renderDecision(){
   document.querySelectorAll('[data-strategy]').forEach(b=>b.onclick=()=>selectStrategy(b.dataset.strategy));
   const d=o.diagnostics||{},material=d.material??dt>=MIN_MATERIAL_TOP2_GAIN;
   if(!calibrationOk){$('decisionHeadline').textContent='MODEL CALIBRATION WARNING';$('decisionSub').textContent=`The held-out synthetic-field entry did not reproduce the neutral ${pct(neutral,2)} Top-2 baseline closely enough. Treat absolute odds and card comparisons as diagnostic only.${provisional?provisionalNote:''}`;$('decisionPill').textContent='DO NOT TRUST ODDS';$('decisionPill').className='pill red'}
+  else if(o.weeklyDecision){$('decisionHeadline').textContent=o.selectedStrategy===o.weeklyDecision.key?'YOUR WEEKLY RECOMMENDATION':'COMPARISON CARD';$('decisionSub').textContent=(o.selectedStrategy===o.weeklyDecision.key?o.weeklyDecision.reason:'Exploring a different card.')+' Estimated first '+pct(rec.win,1)+' · Top 2 '+pct(rec.top2,1)+'. Season points are not the selection target.'+(provisional?provisionalNote:'');$('decisionPill').textContent=provisional?'MODELED FIELD':'WEEKLY FIRST';$('decisionPill').className='pill '+(provisional?'yellow':'green')}
   else if(generated){const bd=o.blankDecision,season=bd?.seasonAware?` Overall #${bd.seasonContext.rank}${Number.isFinite(Number(bd.seasonContext.pointsBehindLeader))?`, ${bd.seasonContext.pointsBehindLeader} points behind 1st`:''}.`:'';$('decisionHeadline').textContent=`${(o.strategies?.[o.selectedStrategy]?.label||'Balanced').toUpperCase()}: BEST CURRENT SEASON + WEEKLY FIT`;$('decisionSub').textContent=`${bd?.posture||'Balance season points with weekly-money upside.'}${season} This complete card tests at ${pct(rec.top2,1)} Top 2, ${pct(rec.win,1)} to win, ${rec.avg.toFixed(1)} expected points, and ${pct(rec.bottomHalf,0)} bottom-half risk. No fake current card is part of this recommendation.${provisional?provisionalNote:''}`;$('decisionPill').textContent=bd?.seasonAware?'SEASON-AWARE':'BLANK-SLATE';$('decisionPill').className='pill '+(provisional?'yellow':'green')}
   else if(dt<=0){$('decisionHeadline').textContent=submitted?'VERIFIED CBS CARD STILL LEADS':'LOCAL IQ BASELINE STILL LEADS';$('decisionSub').textContent=`The selected ${o.strategies?.[o.selectedStrategy]?.label||'balanced'} card did not improve Top-2 probability versus the ${comparisonLabel}. Its ${pct(rec.top2,1)} result is conditional on the games still available—not a declaration that Thursday eliminated you. Review the other independently optimized cards for a different risk target.${provisional?provisionalNote:''}`;$('decisionPill').textContent='NO GAIN VS CURRENT';$('decisionPill').className='pill red'}
   else if(actions.length&&material){$('decisionHeadline').textContent=`${(o.strategies?.[o.selectedStrategy]?.label||'Balanced').toUpperCase()}: ${pp(dt,1)} TOP-2 VS CURRENT`;$('decisionSub').textContent=`This strategy tests at ${pct(rec.top2,1)} Top 2 and ${pct(rec.win,1)} to win, with ${pct(rec.bottomHalf,0)} bottom-half risk. Expected points: ${rec.avg.toFixed(1)}. Versus the ${comparisonLabel}: ${pp(dt,1)} Top 2 and ${pp(dw,1)} Win.${provisional?provisionalNote:''}`;$('decisionPill').textContent=provisional?'PROVISIONAL GAIN':'TESTED GAIN';$('decisionPill').className='pill '+(provisional?'yellow':'green')}
@@ -1938,7 +2020,7 @@ function renderDecision(){
   actions.forEach((a,idx)=>{
     const i=a.games[0],g=state.games[i],[label,cls]=recommendationClass(a);
     if(a.type==='FLIP'){
-      const e=a.evidence||{},reason=e.contrarian?`This is a controlled leverage play, not the expected winner. Upset probability must remain credible and confidence stays probability-driven.`:`${a.toPick} is the model's expected winner; this corrects the selected side rather than manufacturing contrarian risk.`;
+      const e=a.evidence||{},reason=e.contrarian?`This is a credible leverage play, not the expected winner. Confidence is part of the tested whole-card allocation.`:`${a.toPick} is the model's expected winner; this corrects the selected side rather than manufacturing contrarian risk.`;
       html+=`<div class="rec"><div class="rec-head"><div><div class="rec-title">${idx+1}. FLIP PICK</div><div class="change-line">${a.fromPick} → ${a.toPick}</div><div class="change-sub">Confidence: ${a.fromConf} → ${a.toConf}</div></div><span class="pill ${cls}">${label}</span></div><div class="reason">Modeled win: ${pct(e.pickProbability,1)} · Conservative confidence probability: ${pct(e.confidenceProbability,1)} · CBS ownership: ${pct(e.ownership,0)} · Market/IQ disagreement: ${pct(e.disagreement,1)}. ${reason} Final IQ card: ${a.toPick} at ${a.toConf}.</div></div>`;
     }else{
       const delta=a.toConf-a.fromConf;
@@ -1992,14 +2074,14 @@ async function runSimulation(){
   const f=dataFreshness(state),baseline=simulationCurrentCard(state.games),current=baseline.card,blank=baseline.source==='generated_baseline';
   if(!blank&&!state.originalCard)state.originalCard=snapshotCard();
   $('optBtn').disabled=true;$('progress').classList.add('show');$('progressText').textContent=blank?'Building four Week '+(state.week||'')+' strategies from the blank CBS slate…':'Locking verified games and optimizing the remaining card…';
-  if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('simulation','Testing Safest, Balanced, Aggressive, and Max Upside cards…');
+  if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('simulation','Testing the weekly recommendation…');
   await new Promise(r=>setTimeout(r,50));
   try{
     const result=runOptimizer(state.games,state.poolSize,{currentCard:current,blankSlate:blank,seasonContext:state.seasonContext||null,week:state.week,searchIters:SEARCH_ITERS,finalIters:FINAL_ITERS,seed:20260908,fieldModel:state.fieldModel||null,poolPrior:poolHistoryPrior});
     const actions=result.blankSlate?[]:cardActions(state.games,result.current,result.recommended,result.finalWorlds);
-    state.recommendedCard=result.recommended;state.optimization={modelBuild:MODEL_BUILD,currentSource:baseline.source,current:result.current,currentEval:result.currentEval,currentControl:result.currentControl,recommended:result.recommended,recommendedEval:result.recommendedEval,actions,diagnostics:result.diagnostics,strategies:result.strategies,selectedStrategy:result.selectedStrategy,blankDecision:result.blankDecision||null,neutralTop2:result.neutralTop2,neutralWin:result.neutralWin,fieldCalibration:result.fieldCalibration,fieldCalibrationError:result.fieldCalibrationError,poolPrior:result.poolPrior,ranAt:nowIso(),provisional:!(f.cbs.current&&f.market.current&&fieldModelComplete(state))};state.sim=result.currentEval;state.applied=false;recordDecision('simulation',{current:result.current,recommended:result.recommended,metrics:{current:result.currentEval,currentControl:result.currentControl,recommended:result.recommendedEval,diagnostics:result.diagnostics,strategies:result.strategies,fieldCalibration:result.fieldCalibration,poolPrior:result.poolPrior}});save();render();
-    show(blank?`Simulation complete. Four strategies built without a submitted CBS comparison for Week ${state.week}.`:`Simulation complete. Four strategies compared with ${baseline.source==='submitted'?'your verified CBS card':'the local IQ baseline, not a CBS submission'}.`);
-    if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate'){renderRunProgress('simulation','Four strategy cards are ready. Returning to Home…');location.replace('../../')}
+    state.recommendedCard=result.recommended;state.optimization={modelBuild:MODEL_BUILD,currentSource:baseline.source,current:result.current,currentEval:result.currentEval,currentControl:result.currentControl,recommended:result.recommended,recommendedEval:result.recommendedEval,actions,diagnostics:result.diagnostics,strategies:result.strategies,selectedStrategy:result.selectedStrategy,weeklyDecision:result.weeklyDecision,blankDecision:result.blankDecision||null,neutralTop2:result.neutralTop2,neutralWin:result.neutralWin,fieldCalibration:result.fieldCalibration,fieldCalibrationError:result.fieldCalibrationError,poolPrior:result.poolPrior,ranAt:nowIso(),provisional:!(f.cbs.current&&f.market.current&&fieldModelComplete(state))};state.sim=result.currentEval;state.applied=false;recordDecision('simulation',{current:result.current,recommended:result.recommended,metrics:{current:result.currentEval,currentControl:result.currentControl,recommended:result.recommendedEval,diagnostics:result.diagnostics,strategies:result.strategies,fieldCalibration:result.fieldCalibration,poolPrior:result.poolPrior}});save();render();
+    show(blank?`Simulation complete. Weekly recommendation built without a submitted CBS comparison for Week ${state.week}.`:`Simulation complete. Weekly recommendation compared with ${baseline.source==='submitted'?'your verified CBS card':'the local IQ baseline, not a CBS submission'}.`);
+    if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate'){renderRunProgress('simulation','Your weekly recommendation is ready. Returning to Home…');location.replace('../../')}
   }catch(e){console.error(e);show('Optimizer error: '+e.message,'red');if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('action')==='refresh-simulate')renderRunProgress('simulation','IQ could not finish the simulation: '+e.message,true)}
   finally{$('optBtn').disabled=false;$('progress').classList.remove('show')}
 }
@@ -2129,7 +2211,7 @@ async function boot(){
   }
 
   if(routeParams.get('compare')==='1'){await runStrategyComparison();return}
-  if(['safest','balanced','aggressive','maxUpside'].includes(routeParams.get('scenario'))){await runScenarioLab(routeParams.get('scenario'));return}
+  if(['safest','balanced','aggressive','maxUpside','weekly'].includes(routeParams.get('scenario'))){await runScenarioLab(routeParams.get('scenario'));return}
   if(routeParams.get('lab')==='1'){await runModelLab();return}
   if(routeParams.get('action')==='refresh-simulate'){
     renderRunProgress('cbs','Refreshing CBS and market data on the mini-PC…');
@@ -2150,7 +2232,7 @@ async function boot(){
     await runSimulation();
   }
 }
-globalThis.SFIQ_TEST={publicCbsInput,applyCapturedGameState,applyPublishedLockedPicks,applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,missingProjectionMessage,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
+globalThis.SFIQ_TEST={weeklyFocusCard,weeklyFocusDecision,validWeeklyField,publicCbsInput,applyCapturedGameState,applyPublishedLockedPicks,applyPickRules,requiredPickError,lockedCardError,confirmLockedPick,applyConfirmedLockedPicks,strategyFreshnessWarning,partialCardBlocksSimulation,scenarioGameLocked,buildLiveScenarioResult,miniPcRefreshHandshake,MODEL_BUILD,missingProjectionMessage,simulationCurrentCard,validSeasonContext,fullSlateLabGames,labCardDiff,renderModelLabResult,renderStrategyComparison,scenarioSwapConfidence,scenarioMetrics,strategyCardRows,validConfidence,ensureValidCard,completeCard,cardImportIssues,dataFreshness,buildWorlds,buildWorldEnsemble,evaluateCard,evaluateProxyField,compareCards,lockedFieldImpact,robustMetrics,optimizeConfidence,optimizeTournamentConfidence,seedStability,searchCandidates,runOptimizer,chooseBlankSlateStrategy,buildStrategyFrontier,strategyObjective,strategyEquivalent,strategyFlipEvidence,strategyLaneConfig,cardStrategyDistance,chooseLaneCard,confidenceStrategyConfig,confidenceStrategyScore,safestExpectedCard,neutralTop2,neutralWin,cardActions,marketProb,iqProb,formProb,iqFormWeight,scenarioProbability,probabilityProfile,confidenceSafetyProb,confidenceCeilingFromProbability,confidenceCeiling,confidenceRiskPenalty,allocateConfidence,seedRiskCalibratedConfidence,expectedWinnerSide,strategicPickEvidence,upsidePickEvidence,cardChangeCost,ownProb,clone,refreshResults,refreshIqModel,isLocked,fixedWinner,parsePicks,extractStructuredCard,extractFieldModel,applyStructuredCard,normalizePoolHistory,poolConfidenceSignal,drawFieldPicks,SEED,normalizeTeam};
 if(!TESTING)boot();
 </script>
 </body></html>

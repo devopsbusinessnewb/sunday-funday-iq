@@ -19,7 +19,7 @@
 .tiebreaker{display:none}.tiebreaker.show{display:block}.tiebreaker strong{font-size:25px}.tiebreaker .status{margin-top:4px}
 @media(max-width:440px){.app{padding-left:12px;padding-right:12px}.strategies{gap:8px}.strategy{min-height:175px;padding:12px}.strategy .odds{font-size:25px}.bar{align-items:start}}
 
-.refresh-row{display:flex;align-items:center;gap:12px;margin:14px 0}.refresh-row .btn{padding:10px 14px;white-space:nowrap;font-size:13px}.refresh-row .status{font-size:11px;line-height:1.3;margin:0}.subtitle{display:none}.bar h1{font-size:23px}.panel{margin-top:12px;padding:14px}.decision h2{font-size:12px;color:var(--muted);font-weight:600}.decision-grid{display:block;margin-top:4px}.decision-box{padding:0;border:0;background:none}.decision-box span,.decision-box small,.decision-box+.decision-box{display:none}.decision-box strong{font-size:25px;margin:0;color:var(--accent)}.decision .read{border:0;margin:5px 0 0;padding:0;font-size:13px;line-height:1.45}.section-head{margin:16px 0 9px}.section-head h2{font-size:17px}.section-head p{margin:3px 0;font-size:12px}.strategies{gap:9px}.strategy{position:relative;min-height:155px!important;padding:12px!important}.strategy strong{font-size:17px}.strategy .odds{font-size:26px!important;margin-top:8px}.strategy .secondary{font-size:12px;line-height:1.5}.strategy .foot{font-size:12px;margin-top:10px}.strategy.recommended{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.rec-tag{display:block;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.04em;margin-top:3px}.tiebreaker.show{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;padding:10px 13px}.tiebreaker h2{font-size:12px;margin:0}.tiebreaker strong{font-size:17px}.tiebreaker .status{font-size:11px;margin:0}.drilldown summary,.tools summary{cursor:pointer;font-size:13px;font-weight:650;min-height:24px}.drilldown .read{font-size:13px}.tools{margin:14px 2px;color:var(--muted)}.tools .actions{margin-top:10px}.old{font-size:11px;margin-top:16px}
+.refresh-row{display:flex;align-items:center;gap:12px;margin:14px 0}.refresh-row .btn{padding:10px 14px;white-space:nowrap;font-size:13px}.refresh-row .status{font-size:11px;line-height:1.3;margin:0}.subtitle{display:none}.bar h1{font-size:23px}.panel{margin-top:12px;padding:14px}.decision h2{font-size:12px;color:var(--muted);font-weight:600}.decision-grid{display:block;margin-top:4px}.decision-box{padding:0;border:0;background:none}.decision-box span,.decision-box small,.decision-box+.decision-box{display:none}.decision-box strong{font-size:25px;margin:0;color:var(--accent)}.decision .read{border:0;margin:5px 0 0;padding:0;font-size:13px;line-height:1.45}.section-head{margin:16px 0 9px}.section-head h2{font-size:17px}.section-head p{margin:3px 0;font-size:12px}.strategies{gap:9px}.strategy{position:relative;min-height:155px!important;padding:12px!important}.strategy strong{font-size:17px}.strategy .odds{font-size:26px!important;margin-top:8px}.strategy .secondary{font-size:12px;line-height:1.5}.strategy .foot{font-size:12px;margin-top:10px}.strategy.recommended{grid-column:1/-1;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.rec-tag{display:block;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.04em;margin-top:3px}.tiebreaker.show{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;padding:10px 13px}.tiebreaker h2{font-size:12px;margin:0}.tiebreaker strong{font-size:17px}.tiebreaker .status{font-size:11px;margin:0}.drilldown summary,.tools summary{cursor:pointer;font-size:13px;font-weight:650;min-height:24px}.drilldown .read{font-size:13px}.tools{margin:14px 2px;color:var(--muted)}.tools .actions{margin-top:10px}.old{font-size:11px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -27,7 +27,7 @@
   <header class="bar"><div><div class="eyebrow">SUNDAY FUNDAY IQ</div><h1>CBS Pick'em</h1></div><span class="week" id="week">Week —</span></header>
   <div class="refresh-row"><a class="btn primary" href="./apps/pickem/?action=refresh-simulate">Refresh &amp; simulate</a><span class="status" id="status" role="status">Checking last run…</span></div>
   <section class="panel decision" id="decision" aria-label="IQ recommendation"><h2>Your best path this week</h2><div class="decision-grid"><div class="decision-box"><span id="leftDecisionLabel">Recommended this week</span><strong id="currentOdds">—</strong><small id="currentDetail">Top-2 outlook</small></div><div class="decision-box"><span id="rightDecisionLabel">Highest weekly Top 2</span><strong id="bestStrategy">—</strong><small id="bestOdds">Waiting for simulation</small></div></div><div class="read" id="modelRead"></div></section>
-  <div class="section-head"><h2>Choose your strategy</h2><p>Tap a card to see its picks.</p></div>
+  <div class="section-head"><h2>This week’s card</h2><p>Win the week. Second place still matters.</p></div>
   <section class="strategies" id="strategies" aria-label="CBS strategy cards"><div class="empty">Loading your strategy cards…</div></section>
   <section class="panel tiebreaker" id="tiebreaker" aria-label="Tiebreaker recommendation"><h2>Recommended tiebreaker</h2><strong id="tiebreakerScore">—</strong><div class="status" id="tiebreakerDetail">Based on the current market total for the Monday Night Football game.</div></section>
   <details class="panel drilldown"><summary>Why this card? Compare risk &amp; reward</summary><div id="analysisDetails" class="read"></div></details>
@@ -37,7 +37,7 @@
 <script>
 const TESTING=!!globalThis.__SFIQ_TESTING__;
 const STRATEGIES=[['safest','Safest'],['balanced','Balanced'],['aggressive','Aggressive'],['maxUpside','Max Upside']];
-const MODEL_BUILD='1.16.16';
+const MODEL_BUILD='1.16.17';
 function inputAgeWarning(state,now=Date.now()){
   const age=ts=>(now-Date.parse(ts||''))/36e5;
   const cbs=age(state?.cbsUpdatedAt),market=age(state?.marketUpdatedAt);
@@ -90,6 +90,7 @@ async function fetchHomeScoreboard(season,week){
 function strategySnapshot(state,live,now=Date.now(),scoreboard=[]){
   const opt=state?.optimization,week=Number(live?.week||state?.week||0),season=Number(live?.season||state?.season||2026);
   if(!opt||opt.modelBuild!==MODEL_BUILD||Number(state?.week)!==week||Number(state?.season||2026)!==season||!STRATEGIES.every(([key])=>opt.strategies?.[key]?.card&&opt.strategies[key]?.eval))return{status:'missing',week,cards:[]};
+  const activeStrategies=STRATEGIES.concat(opt.strategies.weekly?[['weekly','Weekly win']]:[]);
   const requiredTeams=Array.isArray(state.pickRules?.mustPick)?state.pickRules.mustPick:['DET'];
   const evidence=homeGameEvidence(live,scoreboard);
   const saved=state.verifiedCbsSubmission,n=state.games?.length||0;
@@ -103,7 +104,7 @@ function strategySnapshot(state,live,now=Date.now(),scoreboard=[]){
     const required=requiredTeams.find(t=>t===g.away||t===g.home);
     if(!required||started(g))continue;
     const side=required===g.away?0:1;
-    if(STRATEGIES.some(([key])=>opt.strategies[key].card.choices?.[i]!==side))return{status:'pick-rule-conflict',week,cards:[],message:`Your standing rule requires ${required}. Rebuild the four cards with that pick protected and its confidence optimized.`};
+    if(activeStrategies.some(([key])=>opt.strategies[key].card.choices?.[i]!==side))return{status:'pick-rule-conflict',week,cards:[],message:`Your standing rule requires ${required}. Rebuild the four cards with that pick protected and its confidence optimized.`};
   }
   for(const [i,g] of (state.games||[]).entries()){
     if(!started(g))continue;
@@ -115,13 +116,13 @@ function strategySnapshot(state,live,now=Date.now(),scoreboard=[]){
     const localActual=!state.publicOnly&&(g.locked||g.completed)&&!state.applied&&!['private','placeholder','model_applied','user_adjusted','user_final'].includes(state.confidenceStatus);
     const verifiedPick=verified?(verified.choices[i]===0?g.away:g.home):null;
     const pick=confirmed?.pick||verifiedPick||(localActual?g.pick:null),weight=Number(confirmed?.weight??verified?.weights[i]??(localActual?g.weight:null)),side=pick===g.away?0:pick===g.home?1:null;
-    const mismatch=side==null||!Number.isInteger(weight)||weight<1||weight>state.games.length||STRATEGIES.some(([key])=>opt.strategies[key].card.choices?.[i]!==side||opt.strategies[key].card.weights?.[i]!==weight);
+    const mismatch=side==null||!Number.isInteger(weight)||weight<1||weight>state.games.length||activeStrategies.some(([key])=>opt.strategies[key].card.choices?.[i]!==side||opt.strategies[key].card.weights?.[i]!==weight);
     if(mismatch)return{status:'locked-conflict',week,cards:[],message:side!=null&&Number.isInteger(weight)&&weight>0?`${pick} is locked at ${weight}. The saved strategy cards disagree; rebuild them before using their picks or probabilities.`:`Your locked pick for ${g.away} @ ${g.home} needs confirmation before IQ can build valid cards.`};
   }
   const ran=Date.parse(opt.ranAt||''),cbs=Date.parse(state.cbsUpdatedAt||''),market=Date.parse(state.marketUpdatedAt||'');
   const inputWarning=inputAgeWarning(state,now),published=Date.parse(live?.exportedAt||'');
   const stale=kickoffChanged||!!inputWarning||!Number.isFinite(ran)||now-ran>12*3600e3||now<ran||cbs>ran||market>ran||published>ran||live?.unavailable;
-  return{status:stale?'stale':'ready',inputWarning,kickoffChanged,week,ranAt:opt.ranAt,provisional:!!opt.provisional,currentSource:verified&&opt.currentSource==='submitted'?'submitted':opt.currentSource==='generated_baseline'?'generated_baseline':'iq_local',currentEval:opt.currentControl?.eval||opt.currentEval,fieldImpact:opt.currentControl?.fieldImpact||null,selectedStrategy:opt.selectedStrategy||'balanced',blankDecision:opt.blankDecision||null,cards:STRATEGIES.map(([key,label])=>({key,label,href:'./apps/pickem/?strategy='+key,eval:opt.strategies[key].eval,stability:opt.strategies[key].stability,changes:opt.strategies[key].changes,objective:opt.strategies[key].objective,equivalentTo:opt.strategies[key].equivalentTo}))};
+  return{status:stale?'stale':'ready',inputWarning,kickoffChanged,week,ranAt:opt.ranAt,provisional:!!opt.provisional,currentSource:verified&&opt.currentSource==='submitted'?'submitted':opt.currentSource==='generated_baseline'?'generated_baseline':'iq_local',currentEval:opt.currentControl?.eval||opt.currentEval,fieldImpact:opt.currentControl?.fieldImpact||null,selectedStrategy:opt.selectedStrategy||'balanced',blankDecision:opt.blankDecision||null,weeklyDecision:opt.weeklyDecision||null,fieldCalibrationError:opt.fieldCalibrationError,cards:activeStrategies.map(([key,label])=>({key,label,href:'./apps/pickem/?strategy='+key,eval:opt.strategies[key].eval,stability:opt.strategies[key].stability,changes:opt.strategies[key].changes,objective:opt.strategies[key].objective,equivalentTo:opt.strategies[key].equivalentTo}))};
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function pct(n,d=1){if(!Number.isFinite(n))return'—';if(n>0&&n<.001)return'<0.1%';return(n*100).toFixed(d)+'%'}
@@ -271,15 +272,15 @@ async function bootHome(){
     return;
   }
   if(snapshot.status==='missing'){
-    $('status').textContent='No saved simulation for this CBS week in this browser. Refresh the CBS data and market, then run the model to see four complete cards.';
-    $('strategies').innerHTML='<div class="empty">Your four strategies will appear here after a current-week simulation. IQ does not show last week’s card as a new recommendation.</div>';
+    $('status').textContent='No saved simulation for this CBS week in this browser. Refresh the CBS data and market, then run the model to see your weekly recommendation.';
+    $('strategies').innerHTML='<div class="empty">Your weekly recommendation will appear here after a current-week simulation. IQ does not show last week’s card as a new recommendation.</div>';
     return;
   }
   if(snapshot.status==='stale'){
     $('status').textContent=snapshot.kickoffChanged?'Game status changed since the saved simulation.':snapshot.inputWarning||'Saved simulation no longer matches current inputs.';
     const time=new Date(snapshot.ranAt).toLocaleString();
     const inputTime=state?.cbsUpdatedAt?new Date(state.cbsUpdatedAt).toLocaleString():'Unavailable';
-    $('strategies').innerHTML='<div class="empty">No current recommendation. '+esc(snapshot.inputWarning||'The run no longer matches current inputs.')+'<br>CBS data: '+esc(inputTime)+'</div>'+snapshot.cards.map(c=>`<div class="strategy stale"><strong>${esc(c.label)}</strong><span class="tag">PROVISIONAL</span><div class="odds">${pct(c.eval.top2)} <span style="font-size:12px;font-weight:600;color:var(--muted)">Top 2</span></div><div class="secondary">Expected ${Number(c.eval.avg).toFixed(1)} points · Bottom-half risk ${pct(c.eval.bottomHalf,0)}</div><span class="foot">Ran ${esc(time)}</span></div>`).join('');
+    $('strategies').innerHTML='<div class="empty">No current recommendation. '+esc(snapshot.inputWarning||'The run no longer matches current inputs.')+'<br>CBS data: '+esc(inputTime)+'</div><div class="empty">PROVISIONAL · Last run '+esc(time)+'. Refresh before using picks.</div>';
     return;
   }
   const tb=tiebreakerRecommendation(live,scoreboard,state);if(tb&&$('tiebreaker')){$('tiebreaker').classList.add('show');$('tiebreakerScore').textContent=tb.score==null?'Unavailable':tb.score+' points';$('tiebreakerDetail').textContent=`${tb.away} @ ${tb.home} · ${tb.total==null?'No current pregame total available.':`market total ${tb.total}. Same recommendation for all four strategy cards.`}`}
@@ -287,20 +288,23 @@ async function bootHome(){
   const impact=snapshot.fieldImpact,impactText=impact?.classification==='WIDELY_SHARED_LOSS'?` · ${pct(impact.samePickShare,0)} of observed entries shared the locked loss`:'';
   const protectedTeams=(state.pickRules?.mustPick||['DET']).filter(t=>state.games?.some(g=>g.away===t||g.home===t));
   $('status').textContent='Simulated '+time+(state.publicOnly?' · Public inputs; personal CBS card not checked':'')+(snapshot.inputWarning?' · '+snapshot.inputWarning:(snapshot.provisional?' · Estimated field':''))+(protectedTeams.length?' · '+protectedTeams.join('/')+' pick protected':'');
-  const recommendation=strategyAdvice(snapshot);
-  if(recommendation){
-    $('decision').classList.add('show');
-    $('leftDecisionLabel').textContent='Recommended this week';
-    $('rightDecisionLabel').textContent='Highest weekly Top 2';
-    $('currentOdds').textContent=recommendation.choice.label;
-    $('currentDetail').textContent=`${pct(recommendation.choice.eval.top2)} Top 2 · Avg ${Number(recommendation.choice.eval.avg).toFixed(1)} · Bottom-half risk ${pct(recommendation.choice.eval.bottomHalf,0)}`;
-    $('bestStrategy').textContent=recommendation.max.label;
-    $('bestOdds').textContent=`${pct(recommendation.max.eval.top2)} Top 2 · Win ${pct(recommendation.max.eval.win)}`;
-    if($('analysisDetails'))$('analysisDetails').innerHTML=recommendation.paragraphs.map((text,i)=>`<p${i===0?' style="margin-top:0"':''}>${i===0?'<b>':''}${esc(text)}${i===0?'</b>':''}</p>`).join('')+'<small>Recommendation rule: highest estimated weekly Top-2 chance within 2 expected points of Safest. The 2-point budget is a decision preference, not a statistical estimate of season risk. Weekly bottom-half risk is shown separately; it does not measure season-title odds. Reassess with each new slate.</small>';
-    $('modelRead').textContent=recommendation.summary;
+  const rec=snapshot.weeklyDecision,choice=snapshot.cards.find(c=>c.key===rec?.key);
+  const alt=snapshot.cards.find(c=>c.key===rec?.alternativeKey&&c.key!==choice?.key);
+  const valid=c=>c&&Number.isFinite(c.eval?.win)&&Number.isFinite(c.eval?.top2)&&c.eval.win>=0&&c.eval.top2>=c.eval.win&&c.eval.top2<=1;
+  if(!valid(choice)||(Number.isFinite(snapshot.fieldCalibrationError)&&Math.abs(snapshot.fieldCalibrationError)>.006)){
+    $('strategies').innerHTML='<div class="empty">No validated weekly recommendation. Refresh &amp; simulate to rebuild it.</div>';return;
   }
-  const safest=snapshot.cards.find(c=>c.key==='safest');
-  $('strategies').innerHTML=snapshot.cards.map(c=>{const equivalent=c.equivalentTo?`Same card as ${STRATEGIES.find(x=>x[0]===c.equivalentTo)?.[1]||c.equivalentTo}`:null,trade=safest&&c.key!=='safest'?{top2:(c.eval.top2-safest.eval.top2)*100,win:(c.eval.win-safest.eval.win)*100,avg:c.eval.avg-safest.eval.avg,risk:(c.eval.bottomHalf-safest.eval.bottomHalf)*100}:null;return`<a class="strategy ${c.key===recommendation?.choice.key?'recommended':''}" href="${c.href}"><strong>${c.label}</strong>${c.key===recommendation?.choice.key?'<span class="rec-tag">RECOMMENDED</span>':''}<div class="odds">${pct(c.eval.top2)} <span style="font-size:12px;font-weight:600;color:var(--muted)">Top 2</span></div><div class="secondary">Win ${pct(c.eval.win)} · Avg score ${Number(c.eval.avg).toFixed(1)}<br>Bottom-half risk ${pct(c.eval.bottomHalf,0)}${equivalent?`<br>${equivalent}`:''}</div><span class="foot">View picks →</span></a>`}).join('');
+  $('decision').classList.add('show');
+  $('leftDecisionLabel').textContent='Weekly objective';
+  $('rightDecisionLabel').textContent='Estimated first';
+  $('currentOdds').textContent='Win the week';
+  $('currentDetail').textContent='First preferred; Top 2 still valuable';
+  $('bestStrategy').textContent='Weekly recommendation';
+  $('bestOdds').textContent=pct(choice.eval.win);
+  $('modelRead').textContent=(rec.reason||'Weekly recommendation')+' Season points are not the selection target.';
+  if($('analysisDetails'))$('analysisDetails').innerHTML='<p>Modeled field, not guaranteed payout odds. The confidence values belong to the entire card. First and Top 2 are shown separately.</p><p>Historic strategies are available in Model Lab for comparison.</p>';
+  const tile=(c,primary)=>`<a class="strategy ${primary?'recommended':''}" href="${c.href}"><strong>${primary?'Recommended card':'Top 2 alternative'}</strong><span class="rec-tag">${primary?'WEEKLY FIRST':'TRADEOFF'}</span><div class="odds">${pct(c.eval.win)} <span style="font-size:12px;color:var(--muted)">First</span></div><div class="secondary">${pct(c.eval.top2)} Top 2${primary?'':' · '+(100*(c.eval.top2-choice.eval.top2)).toFixed(1)+' pts more Top 2; '+(100*(choice.eval.win-c.eval.win)).toFixed(1)+' pts less first'}</div><span class="foot">View picks →</span></a>`;
+  $('strategies').innerHTML=tile(choice,true)+(valid(alt)&&alt.eval.top2-choice.eval.top2>=.005&&choice.eval.win-alt.eval.win>=.005?tile(alt,false):'');
 }
 globalThis.SFIQ_HOME_TEST={inputAgeWarning,MODEL_BUILD,strategySnapshot,strategyAdvice,strategyRecommendation,dualGoalRecommendation,validSeasonContext,seasonAwareRecommendation,tiebreakerRecommendation,chooseFreshLive,liveVersionKey,scoreboardGameStates};
 if(!TESTING)bootHome();

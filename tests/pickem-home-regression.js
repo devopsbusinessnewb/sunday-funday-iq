@@ -18,7 +18,7 @@ if(/Build\s+1\.\d+\.\d+/.test(pickemHtml))throw new Error('Pickem header contain
 
 const cards=Object.fromEntries(['safest','balanced','aggressive','maxUpside'].map((key,i)=>[key,{label:key,card:{choices:[1],weights:[i+1]},eval:{top2:.02+i*.01,win:.01,bottomHalf:.4,avg:90},stability:{top2Min:.01,top2Max:.06}}]));
 const currentEval={top2:.041,win:.022,bottomHalf:.43,avg:91};
-const state={week:3,season:2026,optimization:{modelBuild:home.MODEL_BUILD,ranAt:'2026-09-27T12:00:00Z',strategies:cards,currentEval},cbsUpdatedAt:'2026-09-27T11:00:00Z',marketUpdatedAt:'2026-09-27T11:00:00Z'};
+const state={week:3,season:2026,optimization:{modelBuild:home.MODEL_BUILD,ranAt:'2026-09-27T12:00:00Z',strategies:cards,currentEval,weeklyDecision:{key:'maxUpside',alternativeKey:null,reason:'Weekly first priority'}},cbsUpdatedAt:'2026-09-27T11:00:00Z',marketUpdatedAt:'2026-09-27T11:00:00Z'};
 const result=home.strategySnapshot(state,{season:2026,week:3},Date.parse('2026-09-27T12:30:00Z'));
 if(result.status!=='ready'||result.cards.length!==4||result.cards[3].key!=='maxUpside')throw new Error('Current week four-strategy dashboard missing');
 if(!result.cards.every(x=>x.href.includes('strategy='+x.key)))throw new Error('Strategy tiles do not open corresponding full cards');
@@ -124,8 +124,17 @@ context.localStorage={getItem:()=>JSON.stringify(state)};
 context.fetch=async()=>({ok:true,json:async()=>({season:2026,week:3})});
 context.document={getElementById:id=>nodes[id]};
 vm.runInContext('bootHome()',context).then(async()=>{
-  if(nodes.week.textContent!=='Week 3'||(nodes.strategies.innerHTML.match(/View picks/g)||[]).length!==4)throw new Error('Home does not present four usable complete-card links');
-  if(!nodes.decision.shown||!nodes.currentOdds.textContent||nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent)throw new Error('Home does not show model-based season/weekly recommendation');
+  if(nodes.week.textContent!=='Week 3'||(nodes.strategies.innerHTML.match(/View picks/g)||[]).length!==1)throw new Error('Home must present one primary card');
+  if(!nodes.decision.shown||!nodes.currentOdds.textContent||nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent)throw new Error('Home does not show weekly recommendation');
+  if(!nodes.strategies.innerHTML.includes('strategy=maxUpside')||nodes.strategies.innerHTML.includes('strategy=balanced'))throw Error('Home primary card does not match the saved weekly decision');
+  const tradeoffState=JSON.parse(JSON.stringify(state));
+  tradeoffState.optimization.strategies.maxUpside.eval={win:.10,top2:.12,avg:80,bottomHalf:.7};
+  tradeoffState.optimization.strategies.aggressive.eval={win:.08,top2:.15,avg:90,bottomHalf:.4};
+  tradeoffState.optimization.weeklyDecision.alternativeKey='aggressive';
+  context.localStorage={getItem:()=>JSON.stringify(tradeoffState)};
+  await vm.runInContext('bootHome()',context);
+  if((nodes.strategies.innerHTML.match(/View picks/g)||[]).length!==2||!nodes.strategies.innerHTML.includes('Top 2 alternative'))throw Error('Material alternate must appear as one tradeoff');
+  context.localStorage={getItem:()=>JSON.stringify(state)};
   if(!html.includes('href="./apps/pickem/?action=refresh-simulate"')||!html.includes('href="./legacy-home.html"')||!html.includes('href="./apps/pickem/?details=1"'))throw new Error('Home lost simulation action, focused data details, or paused fantasy access');
   context.fetch=async()=>({ok:true,json:async()=>({...publish,exportedAt:'2026-09-27T12:10:00Z'})});
   await vm.runInContext('bootHome()',context);
