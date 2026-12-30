@@ -120,35 +120,41 @@ const seasonAware=home.seasonAwareRecommendation({week:9,cards:[
 if(!seasonAware?.seasonAware||seasonAware.choice.key!=='aggressive'||!seasonAware.reason.includes('Overall #3'))throw new Error('Home did not adapt recommendation to live season position');
 const nodes=Object.fromEntries(['week','status','strategies','leftDecisionLabel','rightDecisionLabel','currentOdds','currentDetail','bestStrategy','bestOdds','modelRead'].map(id=>[id,{textContent:'',innerHTML:''}]));
 nodes.decision={classList:{add:x=>nodes.decision.shown=x==='show',remove:()=>nodes.decision.shown=false}};
-context.localStorage={getItem:()=>JSON.stringify(state)};
+const displayState=JSON.parse(JSON.stringify(state));
+displayState.games=Array.from({length:16},(_,i)=>({away:'A'+i,home:'H'+i,locked:false}));
+for(const [k,p] of Object.entries(displayState.optimization.strategies))p.card={choices:Array(16).fill(k==='aggressive'?0:1),weights:Array.from({length:16},(_,i)=>i+1)};
+context.localStorage={getItem:()=>JSON.stringify(displayState)};
 context.fetch=async()=>({ok:true,json:async()=>({season:2026,week:3})});
 context.document={getElementById:id=>nodes[id]};
 vm.runInContext('bootHome()',context).then(async()=>{
-  if(nodes.week.textContent!=='Week 3'||(nodes.strategies.innerHTML.match(/View picks/g)||[]).length!==1)throw new Error('Home must present one primary card');
-  if(!nodes.decision.shown||!nodes.currentOdds.textContent||nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent)throw new Error('Home does not show weekly recommendation');
-  if(!nodes.strategies.innerHTML.includes('strategy=maxUpside')||nodes.strategies.innerHTML.includes('strategy=balanced'))throw Error('Home primary card does not match the saved weekly decision');
-  const tradeoffState=JSON.parse(JSON.stringify(state));
+  if(nodes.week.textContent!=='Week 3'||(nodes.strategies.innerHTML.match(/data-confidence=/g)||[]).length!==16)throw new Error('Home must present all 16 actual picks without another tap');
+  if(!nodes.decision.shown||!nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent.includes('%'))throw new Error('Home does not show compact first and Top 2 odds');
+  if(!nodes.strategies.innerHTML.includes('strategy=maxUpside')||nodes.strategies.innerHTML.includes('strategy=balanced')||nodes.strategies.innerHTML.indexOf('data-confidence="16"')>nodes.strategies.innerHTML.indexOf('data-confidence="1"'))throw Error('Home primary card is not the saved weekly decision in descending confidence order');
+  const malformed=JSON.parse(JSON.stringify(displayState));malformed.optimization.strategies.maxUpside.card.weights[0]=2;
+  context.localStorage={getItem:()=>JSON.stringify(malformed)};await vm.runInContext('bootHome()',context);
+  if(nodes.decision.shown||nodes.strategies.innerHTML.includes('data-confidence=')||!nodes.strategies.innerHTML.includes('No validated weekly recommendation'))throw Error('Malformed confidence must not be actionable on Home');
+  const tradeoffState=JSON.parse(JSON.stringify(displayState));
   tradeoffState.optimization.strategies.maxUpside.eval={win:.10,top2:.12,avg:80,bottomHalf:.7};
   tradeoffState.optimization.strategies.aggressive.eval={win:.08,top2:.15,avg:90,bottomHalf:.4};
   tradeoffState.optimization.weeklyDecision.alternativeKey='aggressive';
   context.localStorage={getItem:()=>JSON.stringify(tradeoffState)};
   await vm.runInContext('bootHome()',context);
-  if((nodes.strategies.innerHTML.match(/View picks/g)||[]).length!==2||!nodes.strategies.innerHTML.includes('Top 2 alternative'))throw Error('Material alternate must appear as one tradeoff');
-  context.localStorage={getItem:()=>JSON.stringify(state)};
+  if((nodes.strategies.innerHTML.match(/data-confidence=/g)||[]).length!==16||!nodes.strategies.innerHTML.includes('Top 2 alternative')||!nodes.strategies.innerHTML.includes('strategy=aggressive'))throw Error('Material alternate must be optional, primary picks still visible');
+  context.localStorage={getItem:()=>JSON.stringify(displayState)};
   if(!html.includes('href="./apps/pickem/?action=refresh-simulate"')||!html.includes('href="./legacy-home.html"')||!html.includes('href="./apps/pickem/?details=1"'))throw new Error('Home lost simulation action, focused data details, or paused fantasy access');
   context.fetch=async()=>({ok:true,json:async()=>({...publish,exportedAt:'2026-09-27T12:10:00Z'})});
   await vm.runInContext('bootHome()',context);
-  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('PROVISIONAL')||nodes.strategies.innerHTML.includes('RECOMMENDED')||nodes.strategies.innerHTML.includes('View picks'))throw Error('Stale Home must not promote or expose last-good picks as actionable');
+  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('PROVISIONAL')||nodes.strategies.innerHTML.includes('RECOMMENDED')||nodes.strategies.innerHTML.includes('data-confidence='))throw Error('Stale Home must not promote or expose last-good picks as actionable');
   context.localStorage={getItem:()=>JSON.stringify(newLock)};
   context.fetch=async url=>({ok:true,json:async()=>url.includes('site.api.espn.com')?startedRaw:publish});
   await vm.runInContext('bootHome()',context);
-  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('Verify locked picks')||nodes.strategies.innerHTML.includes('View picks'))throw Error('Home must block newly locked conflicts from the live scoreboard');
+  if(nodes.decision.shown||!nodes.strategies.innerHTML.includes('Verify locked picks')||nodes.strategies.innerHTML.includes('data-confidence='))throw Error('Home must block newly locked conflicts from the live scoreboard');
   context.Date=class extends Date{static now(){return fridayNow}};
   context.localStorage={getItem:()=>JSON.stringify(fridayDraft)};
   context.fetch=async url=>{if(url.includes('site.api.espn.com'))throw Error('Scoreboard unavailable');return{ok:true,json:async()=>fridayPublished}};
   await vm.runInContext('bootHome()',context);
-  if(nodes.week.textContent!=='Week 12'||nodes.decision.shown||!nodes.strategies.innerHTML.includes('Verify locked picks')||nodes.strategies.innerHTML.includes('View picks'))throw Error('Phone Home exposed pre-kickoff advice from a fresh draft during scoreboard outage');
-  console.log('CBS home regression passed: four strategies, freshness, and live kickoff locks.');
+  if(nodes.week.textContent!=='Week 12'||nodes.decision.shown||!nodes.strategies.innerHTML.includes('Verify locked picks')||nodes.strategies.innerHTML.includes('data-confidence='))throw Error('Phone Home exposed pre-kickoff advice from a fresh draft during scoreboard outage');
+  console.log('CBS home regression passed: direct recommendation, optional alternate, freshness, and live kickoff locks.');
 }).catch(e=>{console.error(e);process.exitCode=1});
 
 const screenshotAdvice=home.strategyAdvice({cards:[
@@ -205,3 +211,7 @@ for(const scores of [[sun,{...mon,marketTotal:null}],[]]){
 }
 if(home.tiebreakerRecommendation(tbLive,[sun,{...mon,started:true}],null,mondayNow)?.score!==null)
   throw Error('Home displayed Monday advice after kickoff');
+
+const inlineRows=home.homePickRows([{away:'BUF',home:'KC',locked:true},{away:'DET',home:'CHI'}],{choices:[0,0],weights:[2,1]});
+if(!inlineRows||inlineRows[0].team!=='BUF'||!inlineRows[0].locked||inlineRows[1].team!=='DET')throw Error('Inline picks lost the confirmed lock or protected pick');
+if(home.homePickRows([{away:'BUF',home:'KC'},{away:'DET',home:'CHI'}],{choices:[0,0],weights:[1,1]})!==null)throw Error('Duplicate confidence rendered inline');
