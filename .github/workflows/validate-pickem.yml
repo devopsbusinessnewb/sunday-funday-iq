@@ -76,6 +76,7 @@ jobs:
           node tests/pickem-regression.js
           node tests/pickem-home-regression.js
           node tests/pickem-strategy-regression.js
+          node tests/pickem-weekly-focus-regression.js
           node tests/cbs-history-regression.js
           node tests/cbs-pool-archive-regression.js
           python tests/cbs-market-parser-regression.py
