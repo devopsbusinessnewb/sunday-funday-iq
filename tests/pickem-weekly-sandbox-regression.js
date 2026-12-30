@@ -59,6 +59,12 @@ nodes.strategies.querySelectorAll=q=>q==='[data-grip]'?grip:q==='[data-flip]'?fl
 homeCtx.document={getElementById:id=>nodes[id],addEventListener(){},elementFromPoint:()=>hit===null?null:{closest:()=>({dataset:{gameIndex:String(hit)},classList:classes()})}};
 h.renderInteractiveHome({state:mockState,choice:mockState.optimization.strategies.weekly,rows:h.homePickRows(mockState.games,base),live:mockLive,scoreboard:sched,readOnlyHTML:'<p>Original recommendation</p>'});
 assert(markup.includes('Try what-if'));nodes.toggleSandbox.onclick();assert(markup.includes('Editable confidence card')&&markup.includes('Exit what-if'));
+// Both number and current team live inside the same flex-fill grip; the
+// other team is a distinct switch control, not another drag target.
+assert(homeHTML.includes('Win the week')&&homeHTML.includes('2nd only (not 1st)')&&homeHTML.includes('1st or 2nd combined'));
+assert(/data-grip="15"[^>]*><span class="grip-weight">16<\/span><span class="grip-team">H15<\/span><\/button><button class="pick-team-button" data-flip="15"/.test(markup));
+assert(homeHTML.includes('min-height:48px;border-radius:8px;flex:1')&&homeHTML.includes('min-width:46px;min-height:46px'));
+assert(markup.includes('Drag the large team area')&&markup.includes('Tap the arrow on the right'));
 const round=v=>(v*100).toFixed(1)+'%';
 assert.equal(nodes.currentOdds.textContent,round(ev.win));assert.equal(nodes.secondOdds.textContent,round(ev.top2-ev.win));
 assert(flip.find(x=>x.dataset.flip==='0').disabled);assert(grip.find(x=>x.dataset.grip==='3').disabled);
@@ -66,12 +72,15 @@ flip.find(x=>x.dataset.flip==='7').onclick();const switched=api.flip(base,7,[3],
 assert.equal(nodes.currentOdds.textContent,round(s2.win));assert.equal(nodes.bestStrategy.textContent,round(s2.top2));assert.equal(nodes.secondOdds.textContent,round(s2.second));
 nodes.undoSandbox.onclick();assert.equal(nodes.currentOdds.textContent,round(ev.win));
 const event=(x,y)=>({button:0,isPrimary:true,pointerId:1,clientX:x,clientY:y,preventDefault(){}});
-let handle=grip.find(b=>b.dataset.grip==='15');handle.onpointerdown(event(1,1));hit=2;handle.onpointermove(event(20,50));handle.onpointerup(event(20,50));
+let handle=grip.find(b=>b.dataset.grip==='15');handle.onpointerdown(event(100,25));hit=2;handle.onpointermove(event(120,80));handle.onpointerup(event(120,80));
 const expected=api.score(rows,moved,n);assert.equal(nodes.currentOdds.textContent,round(expected.win));
 assert(markup.includes('data-game-index="3" data-confidence="4"'));nodes.resetSandbox.onclick();
 assert.equal(nodes.currentDetail.textContent,'+0.0 pp');assert.equal(nodes.secondDetail.textContent,'+0.0 pp');assert.equal(nodes.bestOdds.textContent,'+0.0 pp');
 grip.find(b=>b.dataset.grip==='15').onclick({detail:0});grip.find(b=>b.dataset.grip==='2').onclick({detail:0});assert.equal(nodes.currentOdds.textContent,round(expected.win));
 nodes.resetSandbox.onclick();hit=3;handle=grip.find(b=>b.dataset.grip==='15');handle.onpointerdown(event(0,0));handle.onpointermove(event(20,50));handle.onpointerup(event(20,50));assert.equal(nodes.currentOdds.textContent,round(ev.win));
+// A canceled thumb drag must not change confidence or carry over to the next gesture.
+hit=2;handle=grip.find(b=>b.dataset.grip==='15');handle.onpointerdown(event(100,25));handle.onpointermove(event(120,80));handle.onpointercancel();handle.onpointerup(event(120,80));
+assert.equal(nodes.currentOdds.textContent,round(ev.win));
 assert.equal(JSON.stringify([...uiStorage]),originalStorage);
 now=Date.parse('2026-12-31T23:01:00Z');flip.find(b=>b.dataset.flip==='7').onclick();assert(markup.includes('may no longer be current')&&!markup.includes('Editable confidence card'));
 console.log('Actual Home handlers: edit, flip, drag, keyboard/tap reorder, undo/reset, locked/DET, immutable storage and expiry passed.');
