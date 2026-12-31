@@ -32,7 +32,7 @@
 .decision-box small,.decision .read{display:none}.decision-box strong{order:1}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 0 7px}
 .section-head h2{font-size:17px}.section-head p{font-size:11px;margin:0}
-.strategies{display:block}.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+.strategies{display:block}.pick-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .pick-row{display:flex;align-items:center;gap:8px;min-width:0;min-height:43px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .pick-weight{font-weight:850;font-size:19px;color:var(--accent);width:22px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
 .pick-team{font-size:16px;font-weight:850;white-space:nowrap;line-height:1.1}
@@ -44,7 +44,6 @@
 .alt-link small{display:block;color:var(--muted);margin-top:5px}.alt-link:focus-visible{outline:3px solid var(--accent)}
 .tiebreaker.show{gap:5px 8px;padding:8px 12px;margin:8px 0}.tiebreaker h2{font-size:12px}.tiebreaker strong{font-size:17px}.tiebreaker .status{font-size:11px}
 .drilldown{margin-top:12px;padding:11px 12px}.tools{margin:10px 0}.old{margin-top:12px}
-@media(max-width:340px){.pick-grid{grid-template-columns:1fr}}
 
 .sandbox-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .sandbox-controls .btn{padding:7px 10px;font-size:12px}.sandbox-controls .btn:disabled{opacity:.45}
@@ -65,7 +64,30 @@
 .pick-grip:disabled,.pick-team-button:disabled{cursor:default;opacity:.6}.pick-row.sandbox-selected{outline:2px solid var(--accent)}.pick-row.sandbox-target{background:#1d3c47;border-color:var(--accent)}.pick-row.sandbox-edited{border-color:var(--warn)}
 .pick-grid .pick-row{min-width:0}.sandbox-grid .pick-row{padding:0;gap:0;min-height:48px}
 @media(max-width:340px){.decision-box strong{font-size:17px}}
-@media(min-width:760px){.pick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.decision-box strong{font-size:27px}}
+@media(min-width:760px){.decision-box strong{font-size:27px}}
+/* Reference and editing follow the same vertical 16-to-1 order.
+   Keep confidence and selected team together at the left edge so the
+   iOS app-switcher preview can remain partly covered by CBS. */
+.reference-grid{gap:0;border-block:1px solid var(--line)}
+.reference-grid .pick-row{min-height:22px;padding:1px 4px;gap:6px;border:0;border-radius:0;border-bottom:1px solid #29415e80;background:none}
+.reference-grid .pick-row:last-child{border-bottom:0}
+.reference-grid .pick-row:nth-child(even){background:#0f1d3180}
+.reference-grid .pick-row.locked{box-shadow:inset 2px 0 var(--warn)}
+.reference-grid .pick-weight{width:25px;font-size:15px;line-height:1.2}
+.reference-grid .pick-team{font-size:15px;min-width:36px}
+.reference-details{display:flex;align-items:baseline;gap:7px;min-width:0}
+.reference-grid .pick-match{margin:0;font-size:11px;line-height:1.2;order:2}
+.reference-grid .pick-locked{margin:0;font-size:9px;order:3}
+@media(max-width:440px){
+  .app{padding-top:calc(env(safe-area-inset-top) + 8px)}
+  .refresh-row{margin:6px 0 8px;gap:6px}
+  .decision.show{padding:8px;margin-bottom:5px}
+  .tiebreaker.show{margin:5px 0;padding:5px 8px;gap:3px 6px}
+  .section-head{margin:8px 0 5px}
+  .section-head p{font-size:10px}
+  .sandbox-controls{margin:5px 0}
+  .pick-links{margin:5px 0}
+}
 </style>
 </head>
 <body>
@@ -458,7 +480,7 @@ async function bootHome(){
     const own=choice.eval,others=snapshot.cards.filter(c=>c.key!==choice.key&&valid(c)),runner=others.sort((a,b)=>b.eval.win-a.eval.win)[0];
     $('analysisDetails').innerHTML='<p>'+esc(rec.firstClear?'Highest modeled first-place chance among the tested cards.':'Similar first-place estimates; the recommendation also accounts for Top 2.')+'</p>'+(runner?'<p>Next-highest first estimate: '+pct(runner.eval.win)+' first / '+pct(runner.eval.top2)+' Top 2.</p>':'')+'<p>Modeled estimates, not guaranteed results. '+esc(protectedTeams.length?protectedTeams.join('/')+' protected by your pick rule.':'')+' <a href="./apps/pickem/?lab=1" style="color:var(--accent)">Model Lab</a> has the full comparisons.</p>';
   }
-  const list='<div class="pick-grid" aria-label="Picks by confidence">'+rows.map(row=>`<div class="pick-row ${row.locked?'locked':''}" data-confidence="${row.confidence}"><span class="pick-weight">${row.confidence}</span><div><span class="pick-team">${esc(row.team)}</span>${row.locked?'<span class="pick-locked">LOCKED</span>':''}<span class="pick-match">${esc(row.away)} @ ${esc(row.home)}</span></div></div>`).join('')+'</div>';
+  const list='<div class="pick-grid reference-grid" aria-label="Picks by confidence">'+rows.map(row=>`<div class="pick-row ${row.locked?'locked':''}" data-confidence="${row.confidence}"><span class="pick-weight">${row.confidence}</span><div class="reference-details"><span class="pick-team">${esc(row.team)}</span>${row.locked?'<span class="pick-locked">LOCKED</span>':''}<span class="pick-match">${esc(row.away)} @ ${esc(row.home)}</span></div></div>`).join('')+'</div>';
   const altValid=valid(alt)&&homePickRows(state?.games,alt.card)&&alt.eval.top2-choice.eval.top2>=.005&&choice.eval.win-alt.eval.win>=.005;
   const readOnlyHTML=list+'<div class="pick-links"><a href="'+choice.href+'">View pick details →</a><span class="pick-note">Enter in CBS · IQ does not submit picks.</span></div>'+(altValid?`<a class="alt-link" href="${alt.href}"><b>Top 2 alternative</b><small>${pct(alt.eval.win)} first · ${pct(alt.eval.top2)} Top 2 · ${(100*(alt.eval.top2-choice.eval.top2)).toFixed(1)} pts more Top 2; ${(100*(choice.eval.win-alt.eval.win)).toFixed(1)} pts less first</small></a>`:'');
   renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML});
