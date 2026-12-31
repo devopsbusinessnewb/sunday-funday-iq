@@ -128,6 +128,13 @@ context.fetch=async()=>({ok:true,json:async()=>({season:2026,week:3})});
 context.document={getElementById:id=>nodes[id]};
 vm.runInContext('bootHome()',context).then(async()=>{
   if(nodes.week.textContent!=='Week 3'||(nodes.strategies.innerHTML.match(/data-confidence=/g)||[]).length!==16)throw new Error('Home must present all 16 actual picks without another tap');
+  const confidenceOrder=[...nodes.strategies.innerHTML.matchAll(/data-confidence="(\d+)"/g)].map(m=>Number(m[1]));
+  if(confidenceOrder.join(',')!==Array.from({length:16},(_,i)=>16-i).join(','))throw new Error('Reference picks must appear consecutively from 16 down to 1');
+  if(!nodes.strategies.innerHTML.includes('pick-grid reference-grid')||!nodes.strategies.innerHTML.includes('reference-details'))throw new Error('Home needs compact reference rows');
+  const gridColumnRules=[...html.matchAll(/\.pick-grid\s*\{[^}]*?grid-template-columns:([^;}]+)/g)].map(m=>m[1].trim());
+  if(!gridColumnRules.length||gridColumnRules.some(rule=>rule!=='minmax(0,1fr)'))throw new Error('Home confidence order must not wrap across columns at any viewport');
+  if(!html.includes('.reference-grid .pick-row{min-height:22px')||!html.includes('.sandbox-grid .pick-row{padding:0;gap:0;min-height:48px}'))throw new Error('Compact reference rows and larger editing targets must remain distinct');
+
   if(!nodes.decision.shown||!nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent.includes('%'))throw new Error('Home does not show compact first and Top 2 odds');
   if(!nodes.strategies.innerHTML.includes('strategy=maxUpside')||nodes.strategies.innerHTML.includes('strategy=balanced')||nodes.strategies.innerHTML.indexOf('data-confidence="16"')>nodes.strategies.innerHTML.indexOf('data-confidence="1"'))throw Error('Home primary card is not the saved weekly decision in descending confidence order');
   const malformed=JSON.parse(JSON.stringify(displayState));malformed.optimization.strategies.maxUpside.card.weights[0]=2;
