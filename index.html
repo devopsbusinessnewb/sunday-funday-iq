@@ -74,10 +74,10 @@
 .reference-grid .pick-row:nth-child(even){background:#0f1d3180}
 .reference-grid .pick-row.locked{box-shadow:inset 2px 0 var(--warn)}
 .reference-grid .pick-weight{width:25px;font-size:15px;line-height:1.2}
-.reference-grid .pick-team{font-size:15px;min-width:36px}
+.reference-grid .pick-team{font-size:15px;flex:none;min-width:36px}
 .reference-details{display:flex;align-items:baseline;gap:7px;min-width:0}
-.reference-grid .pick-match{margin:0;font-size:11px;line-height:1.2;order:2}
-.reference-grid .pick-locked{margin:0;font-size:9px;order:3}
+.reference-grid .pick-match{margin:0;font-size:11px;line-height:1.2;order:2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.reference-grid .pick-locked{margin:0;font-size:9px;order:1;flex:none}
 @media(max-width:440px){
   .app{padding-top:calc(env(safe-area-inset-top) + 8px)}
   .refresh-row{margin:6px 0 8px;gap:6px}
@@ -114,6 +114,22 @@ function inputAgeWarning(state,now=Date.now()){
   if(state?.marketIncomplete)return 'Market odds incomplete · probabilities provisional';
   if(!Number.isFinite(market)||market>12)return 'Market odds need refreshing';
   return '';
+}
+// Display-only names: the optimizer, saved cards, game keys and lock checks
+// continue to use the original team codes.
+const HOME_TEAM_NAMES=Object.freeze({
+  ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',
+  CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',
+  DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',
+  KC:'Chiefs',LAC:'Chargers',LAR:'Rams',LV:'Raiders',MIA:'Dolphins',
+  MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',
+  PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',
+  TEN:'Titans',WAS:'Commanders'
+});
+function homeTeamName(team){
+  const code=String(team??'').trim().toUpperCase();
+  const alias={JAC:'JAX',LA:'LAR',WSH:'WAS',LVR:'LV',SFO:'SF',GNB:'GB',KAN:'KC',NOR:'NO',NWE:'NE',TAM:'TB'}[code]||code;
+  return Object.prototype.hasOwnProperty.call(HOME_TEAM_NAMES,alias)?HOME_TEAM_NAMES[alias]:code;
 }
 function homeGameKey(away,home){
   const aliases={JAC:'JAX',LA:'LAR',WSH:'WAS'};
@@ -391,10 +407,11 @@ function renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML})
     if(!editing){$('modelRead').textContent='';container.innerHTML=header+readOnlyHTML;$('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=true;render()};return}
     const current=homePickRows(state.games,draft,homeGameEvidence(live,scoreboard));
     const changed=(i)=>draft.choices[i]!==base.choices[i]||draft.weights[i]!==base.weights[i];
-    const prompt=selected===null?'Drag the large team area, or tap it and then another to move. Tap the arrow on the right to switch teams.':'Tap the destination team area to move '+esc(current.find(x=>x.index===selected)?.team||'the pick')+'.';
+    const selectedRow=current.find(x=>x.index===selected);
+    const prompt=selected===null?'Drag the large team area, or tap it and then another to move. Tap the arrow on the right to switch teams.':'Tap the destination team area to move '+esc(selectedRow?homeTeamName(selectedRow.team):'the pick')+'.';
     container.innerHTML=header+'<p class="sandbox-help">What-if only · '+prompt+' Odds update instantly; edits are not submitted.</p><div class="pick-grid sandbox-grid" aria-label="Editable confidence card">'+current.map(r=>{
       const blocked=locked.includes(r.index),protectedPick=required.some(([i])=>i===r.index),opponent=r.team===r.away?r.home:r.away;
-      return `<div class="pick-row ${blocked?'locked':''} ${selected===r.index?'sandbox-selected':''} ${changed(r.index)?'sandbox-edited':''}" data-game-index="${r.index}" data-confidence="${r.confidence}"><button class="pick-grip" data-grip="${r.index}" aria-label="Move ${esc(r.team)} from confidence ${r.confidence}" ${blocked?'disabled':''}><span class="grip-weight">${r.confidence}</span><span class="grip-team">${esc(r.team)}</span></button><button class="pick-team-button" data-flip="${r.index}" aria-label="${blocked?'Locked':protectedPick?'Protected pick':'Switch '+esc(r.team)+' to '+esc(opponent)}" ${blocked||protectedPick?'disabled':''}>${blocked||protectedPick?'<span class="flip-team">'+(blocked?'Locked':'Protected')+'</span>':'<span class="flip-icon" aria-hidden="true">⇄</span><span class="flip-team">'+esc(opponent)+'</span>'}</button></div>`;
+      return `<div class="pick-row ${blocked?'locked':''} ${selected===r.index?'sandbox-selected':''} ${changed(r.index)?'sandbox-edited':''}" data-game-index="${r.index}" data-confidence="${r.confidence}"><button class="pick-grip" data-grip="${r.index}" aria-label="Move ${esc(homeTeamName(r.team))} from confidence ${r.confidence}" ${blocked?'disabled':''}><span class="grip-weight">${r.confidence}</span><span class="grip-team">${esc(homeTeamName(r.team))}</span></button><button class="pick-team-button" data-flip="${r.index}" aria-label="${blocked?'Locked':protectedPick?'Protected pick':'Switch '+esc(homeTeamName(r.team))+' to '+esc(homeTeamName(opponent))}" ${blocked||protectedPick?'disabled':''}>${blocked||protectedPick?'<span class="flip-team">'+(blocked?'Locked':'Protected')+'</span>':'<span class="flip-icon" aria-hidden="true">⇄</span><span class="flip-team">'+esc(homeTeamName(opponent))+'</span>'}</button></div>`;
     }).join('')+'</div><p class="pick-note">Compare with the recommended card above. Reset restores the original; enter your final choices in CBS yourself.</p>';
     $('toggleSandbox').onclick=()=>{if(!stillCurrent()){expire();return}editing=false;selected=null;history=[];draft=api.copy(base);render()};
     $('resetSandbox').onclick=()=>{if(!stillCurrent()){expire();return}history=[];draft=api.copy(base);selected=null;render()};
@@ -474,18 +491,18 @@ async function bootHome(){
   if(tb&&$('tiebreaker')){
     $('tiebreaker').classList.add('show');$('tiebreakerScore').textContent=tb.score==null?'Unavailable':tb.score+' points';
     const confirmed=confirmedPrompt?.verified===true&&confirmedPrompt.away===tb.away&&confirmedPrompt.home===tb.home;
-    $('tiebreakerDetail').textContent=tb.score==null?`${tb.away} @ ${tb.home} · No current pregame total`:`${tb.away} @ ${tb.home}${confirmed?'':' · Confirm matchup in CBS'}`;
+    $('tiebreakerDetail').textContent=tb.score==null?`${homeTeamName(tb.away)} @ ${homeTeamName(tb.home)} · No current pregame total`:`${homeTeamName(tb.away)} @ ${homeTeamName(tb.home)}${confirmed?'':' · Confirm matchup in CBS'}`;
   }
   if($('analysisDetails')){
     const own=choice.eval,others=snapshot.cards.filter(c=>c.key!==choice.key&&valid(c)),runner=others.sort((a,b)=>b.eval.win-a.eval.win)[0];
-    $('analysisDetails').innerHTML='<p>'+esc(rec.firstClear?'Highest modeled first-place chance among the tested cards.':'Similar first-place estimates; the recommendation also accounts for Top 2.')+'</p>'+(runner?'<p>Next-highest first estimate: '+pct(runner.eval.win)+' first / '+pct(runner.eval.top2)+' Top 2.</p>':'')+'<p>Modeled estimates, not guaranteed results. '+esc(protectedTeams.length?protectedTeams.join('/')+' protected by your pick rule.':'')+' <a href="./apps/pickem/?lab=1" style="color:var(--accent)">Model Lab</a> has the full comparisons.</p>';
+    $('analysisDetails').innerHTML='<p>'+esc(rec.firstClear?'Highest modeled first-place chance among the tested cards.':'Similar first-place estimates; the recommendation also accounts for Top 2.')+'</p>'+(runner?'<p>Next-highest first estimate: '+pct(runner.eval.win)+' first / '+pct(runner.eval.top2)+' Top 2.</p>':'')+'<p>Modeled estimates, not guaranteed results. '+esc(protectedTeams.length?protectedTeams.map(homeTeamName).join('/')+' protected by your pick rule.':'')+' <a href="./apps/pickem/?lab=1" style="color:var(--accent)">Model Lab</a> has the full comparisons.</p>';
   }
-  const list='<div class="pick-grid reference-grid" aria-label="Picks by confidence">'+rows.map(row=>`<div class="pick-row ${row.locked?'locked':''}" data-confidence="${row.confidence}"><span class="pick-weight">${row.confidence}</span><div class="reference-details"><span class="pick-team">${esc(row.team)}</span>${row.locked?'<span class="pick-locked">LOCKED</span>':''}<span class="pick-match">${esc(row.away)} @ ${esc(row.home)}</span></div></div>`).join('')+'</div>';
+  const list='<div class="pick-grid reference-grid" aria-label="Picks by confidence">'+rows.map(row=>`<div class="pick-row ${row.locked?'locked':''}" data-confidence="${row.confidence}"><span class="pick-weight">${row.confidence}</span><div class="reference-details"><span class="pick-team">${esc(homeTeamName(row.team))}</span>${row.locked?'<span class="pick-locked">LOCKED</span>':''}<span class="pick-match">${esc(homeTeamName(row.away))} @ ${esc(homeTeamName(row.home))}</span></div></div>`).join('')+'</div>';
   const altValid=valid(alt)&&homePickRows(state?.games,alt.card)&&alt.eval.top2-choice.eval.top2>=.005&&choice.eval.win-alt.eval.win>=.005;
   const readOnlyHTML=list+'<div class="pick-links"><a href="'+choice.href+'">View pick details →</a><span class="pick-note">Enter in CBS · IQ does not submit picks.</span></div>'+(altValid?`<a class="alt-link" href="${alt.href}"><b>Top 2 alternative</b><small>${pct(alt.eval.win)} first · ${pct(alt.eval.top2)} Top 2 · ${(100*(alt.eval.top2-choice.eval.top2)).toFixed(1)} pts more Top 2; ${(100*(choice.eval.win-alt.eval.win)).toFixed(1)} pts less first</small></a>`:'');
   renderInteractiveHome({state,choice,rows,live,scoreboard,readOnlyHTML});
 }
-globalThis.SFIQ_HOME_TEST={homeSandboxCutoff,renderInteractiveHome,homePickRows,inputAgeWarning,MODEL_BUILD,strategySnapshot,strategyAdvice,strategyRecommendation,dualGoalRecommendation,validSeasonContext,seasonAwareRecommendation,tiebreakerRecommendation,chooseFreshLive,liveVersionKey,scoreboardGameStates};
+globalThis.SFIQ_HOME_TEST={homeTeamName,homeSandboxCutoff,renderInteractiveHome,homePickRows,inputAgeWarning,MODEL_BUILD,strategySnapshot,strategyAdvice,strategyRecommendation,dualGoalRecommendation,validSeasonContext,seasonAwareRecommendation,tiebreakerRecommendation,chooseFreshLive,liveVersionKey,scoreboardGameStates};
 if(!TESTING)bootHome();
 </script>
 </body>
