@@ -65,6 +65,7 @@ assert(homeHTML.includes('Win the week')&&homeHTML.includes('2nd only (not 1st)'
 assert(/data-grip="15"[^>]*><span class="grip-weight">16<\/span><span class="grip-team">H15<\/span><\/button><button class="pick-team-button" data-flip="15"/.test(markup));
 assert(homeHTML.includes('min-height:48px;border-radius:8px;flex:1')&&homeHTML.includes('min-width:46px;min-height:46px'));
 assert(markup.includes('Drag the large team area')&&markup.includes('Tap the arrow on the right'));
+assert(markup.includes('class="grip-team">Lions</span>')&&markup.includes('aria-label="Move Lions from confidence 1"'),'What-if names should match the reference without changing the protected team');
 const round=v=>(v*100).toFixed(1)+'%';
 assert.equal(nodes.currentOdds.textContent,round(ev.win));assert.equal(nodes.secondOdds.textContent,round(ev.top2-ev.win));
 assert(flip.find(x=>x.dataset.flip==='0').disabled);assert(grip.find(x=>x.dataset.grip==='3').disabled);

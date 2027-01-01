@@ -137,6 +137,22 @@ vm.runInContext('bootHome()',context).then(async()=>{
 
   if(!nodes.decision.shown||!nodes.currentOdds.textContent.includes('%')||!nodes.bestStrategy.textContent.includes('%'))throw new Error('Home does not show compact first and Top 2 odds');
   if(!nodes.strategies.innerHTML.includes('strategy=maxUpside')||nodes.strategies.innerHTML.includes('strategy=balanced')||nodes.strategies.innerHTML.indexOf('data-confidence="16"')>nodes.strategies.innerHTML.indexOf('data-confidence="1"'))throw Error('Home primary card is not the saved weekly decision in descending confidence order');
+  // Actual franchise names, not city abbreviations, in the same left-aligned order.
+  const pairs=[['CHI','DET'],['MIA','BUF'],['DAL','PHI'],['BAL','CIN'],['NYG','WAS'],['ATL','CAR'],['NO','TB'],['LAR','SF'],['ARI','SEA'],['LAC','KC'],['LV','DEN'],['NE','NYJ'],['HOU','JAX'],['IND','TEN'],['CLE','PIT'],['MIN','GB']];
+  const names=['Lions','Bills','Eagles','Bengals','Commanders','Panthers','Buccaneers','49ers','Seahawks','Chiefs','Broncos','Jets','Jaguars','Titans','Steelers','Packers'];
+  const named=JSON.parse(JSON.stringify(displayState));
+  named.games=pairs.map(([away,home],i)=>({away,home,locked:i===3,...(i===3?{pick:home,weight:i+1}:{})}));
+  for(const s of Object.values(named.optimization.strategies))s.card.choices=Array(16).fill(1);
+  const unchanged=JSON.stringify(named);
+  context.localStorage={getItem:()=>unchanged,setItem:()=>{throw Error('Display naming wrote a saved card')}};
+  await vm.runInContext('bootHome()',context);
+  const selectedNames=[...nodes.strategies.innerHTML.matchAll(/class="pick-team">([^<]+)</g)].map(m=>m[1]);
+  if(selectedNames.join(',')!==names.slice().reverse().join(','))throw Error('Reference team names do not preserve confidence ordering and selected sides');
+  if(!nodes.strategies.innerHTML.includes('Ravens @ Bengals')||!nodes.strategies.innerHTML.includes('LOCKED'))throw Error('Named reference lost matchup or lock label');
+  if(home.homeTeamName('JAC')!=='Jaguars'||home.homeTeamName('WSH')!=='Commanders'||home.homeTeamName('LA')!=='Rams'||home.homeTeamName('zzz')!=='ZZZ')throw Error('Alias or unknown team display failed');
+  if(new Set(pairs.flat().map(code=>home.homeTeamName(code))).size!==32||pairs.flat().some(code=>home.homeTeamName(code)===code))throw Error('All 32 NFL franchises need distinct names');
+  const originalRows=home.homePickRows(named.games,named.optimization.strategies.maxUpside.card);
+  if(originalRows[0].team!=='GB'||originalRows[15].team!=='DET'||!originalRows.find(r=>r.team==='CIN').locked||JSON.stringify(named)!==unchanged)throw Error('Display mapping altered team codes, locks, or saved state');
   const malformed=JSON.parse(JSON.stringify(displayState));malformed.optimization.strategies.maxUpside.card.weights[0]=2;
   context.localStorage={getItem:()=>JSON.stringify(malformed)};await vm.runInContext('bootHome()',context);
   if(nodes.decision.shown||nodes.strategies.innerHTML.includes('data-confidence=')||!nodes.strategies.innerHTML.includes('No validated weekly recommendation'))throw Error('Malformed confidence must not be actionable on Home');
